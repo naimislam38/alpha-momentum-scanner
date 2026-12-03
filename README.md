@@ -1,1 +1,1 @@
-alpha-momentum-scanner
+github/workflows/scan.yml
