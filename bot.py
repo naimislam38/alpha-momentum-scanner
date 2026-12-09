@@ -1,5 +1,4 @@
 
-
 import os
 import json
 import time
@@ -8,13 +7,13 @@ from statistics import mean, median
 from collections import Counter
 
 # ==========================================================
-# ALPHA PRO SCANNER V5.4
-# STRICT BUY ONLY + FILTER FAILURE ANALYTICS
+# ALPHA PRO SCANNER V5.5
+# BALANCED MTF + STRICT BUY + FILTER ANALYTICS
 # CMC RANK 1-800 | BINANCE USDT SPOT
 # NO EARLY WATCH | NO SEPARATE WHALE ALERT
 # ==========================================================
 
-VERSION = "V5.4 STRICT BUY + FILTER ANALYTICS"
+VERSION = "V5.5 BALANCED STRICT BUY"
 
 BINANCE_BASE = "https://data-api.binance.vision"
 CMC_URL = "https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest"
@@ -44,6 +43,11 @@ MIN_RECENT_15M_CANDLES_PASS = 2
 
 MAX_SUPPORT_FIB_DISTANCE = 0.025
 
+# Balanced smart-money proxy thresholds.
+# These are public order-book/trade estimates, not verified institutions.
+MIN_BOOK_RATIO = 0.55
+MIN_CVD_RATIO = 0.05
+
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 CMC_API_KEY = os.getenv("CMC_API_KEY", "").strip()
@@ -53,7 +57,7 @@ CMC_CACHE_FILE = "cmc_cache.json"
 CMC_REFRESH_SECONDS = 60 * 60
 
 session = requests.Session()
-session.headers.update({"User-Agent": "AlphaProScanner/5.4"})
+session.headers.update({"User-Agent": "AlphaProScanner/5.5"})
 
 
 # ==========================================================
@@ -130,8 +134,11 @@ def load_state():
 
 
 def save_state(state):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=2)
+    try:
+        with open(STATE_FILE, "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=2)
+    except Exception as exc:
+        print(f"STATE SAVE ERROR: {exc}")
 
 
 def alert_allowed(key, state):
@@ -158,7 +165,6 @@ def mark_alert(key, state):
 # ==========================================================
 
 def get_cmc_listings():
-
     cached = []
     cached_time = 0
 
@@ -226,7 +232,6 @@ def get_cmc_listings():
 # ==========================================================
 
 def get_binance_spot_data():
-
     info = api_get(
         f"{BINANCE_BASE}/api/v3/exchangeInfo"
     )
@@ -241,7 +246,6 @@ def get_binance_spot_data():
     allowed = {}
 
     for item in info.get("symbols", []):
-
         if (
             item.get("status") == "TRADING"
             and item.get("isSpotTradingAllowed")
@@ -254,7 +258,6 @@ def get_binance_spot_data():
     ticker_map = {}
 
     for ticker in tickers:
-
         symbol = ticker.get("symbol")
 
         if symbol not in allowed:
@@ -281,7 +284,6 @@ def get_binance_spot_data():
 
 
 def build_ranked_markets(cmc_listings, ticker_map):
-
     counts = {}
 
     for coin in cmc_listings:
@@ -298,10 +300,9 @@ def build_ranked_markets(cmc_listings, ticker_map):
     candidates = []
 
     for coin in cmc_listings:
-
         base = str(coin.get("symbol", "")).upper()
 
-        # Avoid ambiguous duplicate CMC symbols
+        # Avoid ambiguous duplicate CMC symbols.
         if counts.get(base, 0) > 1:
             continue
 
@@ -323,7 +324,6 @@ def build_ranked_markets(cmc_listings, ticker_map):
             "name": coin.get("name", base),
             "base": base,
             "market": market,
-
             "cmc": {
                 "market_cap": float(
                     quote.get("market_cap") or 0
@@ -357,7 +357,6 @@ def build_ranked_markets(cmc_listings, ticker_map):
 # ==========================================================
 
 def get_klines(symbol, interval, limit=100):
-
     data = api_get(
         f"{BINANCE_BASE}/api/v3/klines",
         params={
@@ -367,20 +366,18 @@ def get_klines(symbol, interval, limit=100):
         }
     )
 
-    if not data or len(data) < 35:
+    if not data or len(data) < 55:
         return []
 
-    # Exclude currently forming candle
+    # Exclude currently forming candle.
     return data[:-1]
 
 
 def ema(values, period):
-
     if len(values) < period:
         return None
 
     multiplier = 2 / (period + 1)
-
     result = mean(values[:period])
 
     for value in values[period:]:
@@ -393,7 +390,6 @@ def ema(values, period):
 
 
 def rsi(values, period=14):
-
     if len(values) <= period:
         return 50.0
 
@@ -409,7 +405,6 @@ def rsi(values, period=14):
     avg_loss = mean(losses[:period])
 
     for i in range(period, len(gains)):
-
         avg_gain = (
             avg_gain * (period - 1) + gains[i]
         ) / period
@@ -422,12 +417,10 @@ def rsi(values, period=14):
         return 100.0
 
     rs = avg_gain / avg_loss
-
     return 100 - 100 / (1 + rs)
 
 
 def volume_ratio(candles):
-
     if len(candles) < 22:
         return 0.0
 
@@ -444,7 +437,6 @@ def volume_ratio(candles):
 
 
 def validated_15m_volume(candles):
-
     if len(candles) < 25:
         return 0.0, 0
 
@@ -453,7 +445,6 @@ def validated_15m_volume(candles):
     ]
 
     baseline_values = volumes[-23:-3]
-
     baseline = (
         mean(baseline_values)
         if baseline_values else 0.0
@@ -463,20 +454,17 @@ def validated_15m_volume(candles):
         return 0.0, 0
 
     recent = volumes[-3:]
-
     ratio = mean(recent) / baseline
 
     passed = sum(
         1 for value in recent
-        if value / baseline
-        >= MIN_RECENT_15M_CANDLE_RATIO
+        if value / baseline >= MIN_RECENT_15M_CANDLE_RATIO
     )
 
     return ratio, passed
 
 
 def candle_reversal(candles):
-
     if len(candles) < 3:
         return False
 
@@ -490,7 +478,6 @@ def candle_reversal(candles):
     low = float(cur[3])
 
     body = abs(cl - op)
-
     lower_wick = min(op, cl) - low
 
     bullish_engulf = (
@@ -512,7 +499,6 @@ def candle_reversal(candles):
 
 
 def support_level(candles):
-
     lows = [
         float(row[3])
         for row in candles[-40:]
@@ -522,7 +508,6 @@ def support_level(candles):
 
 
 def fibonacci_level(candles, price):
-
     if len(candles) < 20:
         return 0.0, "Unavailable"
 
@@ -563,7 +548,6 @@ def fibonacci_level(candles, price):
 
 
 def market_structure(candles):
-
     if len(candles) < 12:
         return "Unavailable"
 
@@ -597,7 +581,6 @@ def market_structure(candles):
 # ==========================================================
 
 def fundamental_score(cmc):
-
     score = 35
 
     cap = cmc["market_cap"]
@@ -609,13 +592,10 @@ def fundamental_score(cmc):
 
     if cap >= 1_000_000_000:
         score += 25
-
     elif cap >= 250_000_000:
         score += 19
-
     elif cap >= 50_000_000:
         score += 12
-
     elif cap >= 10_000_000:
         score += 6
 
@@ -623,18 +603,15 @@ def fundamental_score(cmc):
 
     if 0.03 <= ratio <= 0.35:
         score += 20
-
     elif (
         0.01 <= ratio < 0.03
         or 0.35 < ratio <= 0.70
     ):
         score += 12
-
     elif ratio > 0.70:
         score += 5
 
     if maximum > 0 and circ > 0:
-
         score += (
             15 if circ / maximum >= 0.70
             else 9 if circ / maximum >= 0.40
@@ -642,7 +619,6 @@ def fundamental_score(cmc):
         )
 
     elif total > 0 and circ > 0:
-
         score += (
             12 if circ / total >= 0.70
             else 6
@@ -662,7 +638,6 @@ def fundamental_score(cmc):
 # ==========================================================
 
 def get_smart_money_data(symbol):
-
     depth = api_get(
         f"{BINANCE_BASE}/api/v3/depth",
         params={
@@ -683,7 +658,6 @@ def get_smart_money_data(symbol):
     ask_value = 0.0
 
     if depth:
-
         bid_value = sum(
             float(p) * float(q)
             for p, q in depth.get("bids", [])
@@ -708,9 +682,7 @@ def get_smart_money_data(symbol):
     parsed = []
 
     if trades:
-
         for trade in trades:
-
             try:
                 value = (
                     float(trade["p"])
@@ -719,10 +691,7 @@ def get_smart_money_data(symbol):
 
                 buyer_maker = bool(trade["m"])
 
-                parsed.append(
-                    (value, buyer_maker)
-                )
-
+                parsed.append((value, buyer_maker))
                 trade_values.append(value)
 
                 if buyer_maker:
@@ -745,8 +714,8 @@ def get_smart_money_data(symbol):
     )
 
     cvd = (
-        "Positive" if cvd_ratio > 0.05
-        else "Negative" if cvd_ratio < -0.05
+        "Positive" if cvd_ratio > MIN_CVD_RATIO
+        else "Negative" if cvd_ratio < -MIN_CVD_RATIO
         else "Neutral"
     )
 
@@ -754,16 +723,13 @@ def get_smart_money_data(symbol):
     large_sell = 0
 
     if trade_values:
-
         threshold = max(
             10000.0,
             median(trade_values) * 10
         )
 
         for value, buyer_maker in parsed:
-
             if value >= threshold:
-
                 if buyer_maker:
                     large_sell += 1
                 else:
@@ -783,10 +749,16 @@ def get_smart_money_data(symbol):
 
     score = max(0, min(100, score))
 
-    if book_ratio >= 0.60 and cvd_ratio >= 0.10:
+    if (
+        book_ratio >= MIN_BOOK_RATIO
+        and cvd_ratio >= MIN_CVD_RATIO
+    ):
         pressure = "Strong"
 
-    elif book_ratio >= 0.52 or cvd_ratio > 0.03:
+    elif (
+        book_ratio >= 0.52
+        or cvd_ratio > 0.03
+    ):
         pressure = "Moderate"
 
     else:
@@ -808,7 +780,6 @@ def get_smart_money_data(symbol):
 # ==========================================================
 
 def btc_market_filter():
-
     candles = get_klines(
         "BTCUSDT",
         "1h",
@@ -846,13 +817,11 @@ def btc_market_filter():
 # ==========================================================
 
 def analyze_coin(item, btc_filter):
-
     symbol = item["symbol"]
 
     candles = {}
 
     for tf in ("5m", "15m", "1h", "4h"):
-
         candles[tf] = get_klines(
             symbol,
             tf,
@@ -884,20 +853,30 @@ def analyze_coin(item, btc_filter):
     e20_4h = ema(closes["4h"], 20)
     e50_4h = ema(closes["4h"], 50)
 
-    # V5.4 BALANCED MTF
-    # 4H: Price > EMA20 > EMA50
-    # 1H: Price > EMA20
-    # 15M: Price > EMA20
+    # V5.5 BALANCED MTF
+    # 4H: Close above EMA50 (major trend)
+    # 1H: Close above EMA50 (trend confirmation)
+    # 15M: Close above EMA20 (entry momentum)
 
-    mtf_bullish = bool(
+    mtf_4h = bool(
+        e50_4h
+        and closes["4h"][-1] > e50_4h
+    )
+
+    mtf_1h = bool(
+        e50_1h
+        and closes["1h"][-1] > e50_1h
+    )
+
+    mtf_15m = bool(
         e20_15
-        and e20_1h
-        and e20_4h
-        and e50_4h
-
-        and closes["4h"][-1] > e20_4h > e50_4h
-        and closes["1h"][-1] > e20_1h
         and closes["15m"][-1] > e20_15
+    )
+
+    mtf_bullish = (
+        mtf_4h
+        and mtf_1h
+        and mtf_15m
     )
 
     # RSI
@@ -919,7 +898,6 @@ def analyze_coin(item, btc_filter):
     # Reversal
     reversal_5m = candle_reversal(candles["5m"])
     reversal_15m = candle_reversal(candles["15m"])
-
     reversal = reversal_5m or reversal_15m
 
     # Support and Fibonacci
@@ -949,7 +927,7 @@ def analyze_coin(item, btc_filter):
     # Fundamental
     fundamental = fundamental_score(item["cmc"])
 
-    # Smart Money
+    # Smart Money proxy
     smart = get_smart_money_data(symbol)
 
     time.sleep(REQUEST_DELAY)
@@ -978,7 +956,7 @@ def analyze_coin(item, btc_filter):
         structure == "Bullish"
     )
 
-    # Score
+    # Score: maximum 120
     score = 0
 
     score += 20 if mtf_bullish else 0
@@ -1001,25 +979,15 @@ def analyze_coin(item, btc_filter):
     # Confirmation list
     confirmations = {
         "MTF bullish (4H/1H/15M)": mtf_bullish,
-
         "Validated 15m volume >= 1.10x": volume_ok,
-
         "Bullish reversal (5m or 15m)": reversal,
-
         "Strong buying pressure": pressure_ok,
-
         "Positive Spot CVD": cvd_ok,
-
         "Large buys > large sells": whale_ok,
-
         "Bullish market structure": structure_ok,
-
         "Near support or Fibonacci": near_zone,
-
         "BTC market Bullish": btc_ok,
-
         "RSI within 45-70": rsi_ok,
-
         "Score >= 82": score >= MIN_BUY_SCORE
     }
 
@@ -1059,7 +1027,6 @@ def analyze_coin(item, btc_filter):
     total_count = len(confirmations)
 
     if not all_pass:
-
         failed = [
             name
             for name, passed in confirmations.items()
@@ -1082,37 +1049,26 @@ def analyze_coin(item, btc_filter):
         "symbol": symbol,
         "name": item["name"],
         "rank": item["rank"],
-
         "price": price,
         "score": score,
-
         "fundamental": fundamental,
         "smart": smart,
-
         "structure": structure,
         "rsi": rsi_value,
-
         "vol5": vol5,
         "vol15": vol15,
-
         "vol15_valid": vol15_valid,
         "vol15_passed": vol15_passed,
-
         "support": support,
         "near_support": near_support,
-
         "fib": fib,
         "fib_name": fib_name,
-
         "entry": price,
         "sl": stop,
-
         "tp1": price + risk_per_unit * REWARD_RISK_1,
         "tp2": price + risk_per_unit * REWARD_RISK_2,
-
         "risk_pct": risk_pct,
         "btc": btc_filter,
-
         "confirmations": confirmations
     }
 
@@ -1122,7 +1078,6 @@ def analyze_coin(item, btc_filter):
 # ==========================================================
 
 def fmt_price(value):
-
     if value >= 1000:
         return f"{value:.2f}"
 
@@ -1140,61 +1095,35 @@ def fmt_price(value):
 # ==========================================================
 
 def format_signal(result):
-
     smart = result["smart"]
 
     lines = [
         f"🚀 ALPHA PRO SCANNER {VERSION}",
         "━━━━━━━━━━━━━━━━━━",
-
         f"🪙 {result['symbol']} | CMC Rank #{result['rank']}",
-
         "📌 Status: STRICT CONFIRMED SPOT BUY",
-
         f"📊 Score: {result['score']}/120",
-
         f"🏛 CMC Market Fundamentals: {result['fundamental']}/100",
-
         f"🧠 Smart Money Proxy Score: {smart['score']}/100",
-
         f"💹 Buying Pressure: {smart['pressure']}",
-
         f"🐋 Large Buy/Sell Trades: {smart['large_buy']} / {smart['large_sell']}",
-
         f"📈 Binance Spot CVD: {smart['cvd']}",
-
         f"🏗 Market Structure: {result['structure']}",
-
         f"📉 RSI (1H): {result['rsi']:.1f}",
-
         f"🔊 Volume 5m/15m raw: {result['vol5']:.2f}x / {result['vol15']:.2f}x",
-
         f"🔊 15m validated volume: {result['vol15_valid']:.2f}x ({result['vol15_passed']}/3 candles passed)",
-
         f"🟦 BTC Market: {result['btc']}",
-
         f"📍 Support: {fmt_price(result['support'])}",
-
         f"📐 Fibonacci: {result['fib_name']} | {fmt_price(result['fib'])}",
-
         "━━━━━━━━━━━━━━━━━━",
-
         f"🟢 Reference Entry: {fmt_price(result['entry'])}",
-
         f"🔴 Reference SL: {fmt_price(result['sl'])}",
-
         f"🎯 TP1 (2R): {fmt_price(result['tp1'])}",
-
         f"🎯 TP2 (3R): {fmt_price(result['tp2'])}",
-
         f"⚠️ Estimated Risk: {result['risk_pct']:.2f}%",
-
         "━━━━━━━━━━━━━━━━━━",
-
         "✅ All strict confirmation conditions passed.",
-
         "ℹ️ Public exchange data are estimates, not verified institutional identity.",
-
         "⚠️ Not financial advice. Verify the chart before trading."
     ]
 
@@ -1215,10 +1144,9 @@ def print_analytics(
     sent,
     cooldown
 ):
-
     print("\n")
     print("=" * 55)
-    print("       ALPHA PRO V5.4 FILTER ANALYTICS")
+    print("       ALPHA PRO V5.5 FILTER ANALYTICS")
     print("=" * 55)
 
     print(f"Coins scanned: {scanned}")
@@ -1230,27 +1158,22 @@ def print_analytics(
     print("\n--- INDIVIDUAL FILTER FAILURE COUNT ---")
 
     if individual_failures:
-
         for name, count in individual_failures.most_common():
             print(f"{name}: {count}")
-
     else:
         print("No filter failures recorded.")
 
     print("\n--- PRIMARY FAILURE COUNT ---")
 
     if primary_failures:
-
         for name, count in primary_failures.most_common():
             print(f"{name}: {count}")
-
     else:
         print("No primary failures recorded.")
 
     print("\n--- NEAR-MISS COINS ---")
 
     if near_misses:
-
         for item in sorted(
             near_misses,
             key=lambda x: (
@@ -1259,7 +1182,6 @@ def print_analytics(
             ),
             reverse=True
         )[:10]:
-
             print(
                 f"{item['symbol']} | "
                 f"CMC #{item['rank']} | "
@@ -1268,7 +1190,6 @@ def print_analytics(
                 f"{item['total_count']} | "
                 f"Failed: {', '.join(item['failed'])}"
             )
-
     else:
         print("No near-miss coins.")
 
@@ -1282,7 +1203,6 @@ def print_analytics(
 # ==========================================================
 
 def main():
-
     print("=" * 55)
     print(f"STARTING ALPHA PRO SCANNER {VERSION}")
     print("=" * 55)
@@ -1356,7 +1276,6 @@ def main():
     scanned = 0
 
     for index, item in enumerate(batch, 1):
-
         scanned += 1
 
         print(
@@ -1365,24 +1284,17 @@ def main():
         )
 
         try:
-
             result = analyze_coin(
                 item,
                 btc_filter
             )
 
             if result is None:
-
                 unavailable += 1
-
-                print(
-                    f"DATA UNAVAILABLE: {item['symbol']}"
-                )
-
+                print(f"DATA UNAVAILABLE: {item['symbol']}")
                 continue
 
             if "failed" in result:
-
                 failed = result["failed"]
 
                 for name in failed:
@@ -1400,56 +1312,40 @@ def main():
                     f"Score {result['score']}/120"
                 )
 
-                print(
-                    "Failed: "
-                    + ", ".join(failed)
-                )
-
+                print("Failed: " + ", ".join(failed))
                 continue
 
-            # All strict conditions passed
+            # All strict conditions passed.
             key = "STRICT_BUY:" + result["symbol"]
 
             if not alert_allowed(key, state):
-
                 passed_but_cooldown += 1
 
                 print(
                     f"BUY conditions passed but cooldown active: "
                     f"{result['symbol']}"
                 )
-
                 continue
 
             if telegram_send(format_signal(result)):
-
                 mark_alert(key, state)
-
                 sent += 1
 
                 print(
-                    f"STRICT BUY ALERT SENT: "
-                    f"{result['symbol']}"
+                    f"STRICT BUY ALERT SENT: {result['symbol']}"
                 )
-
             else:
-
                 print(
-                    f"Telegram delivery failed: "
-                    f"{result['symbol']}"
+                    f"Telegram delivery failed: {result['symbol']}"
                 )
 
             time.sleep(REQUEST_DELAY)
 
         except Exception as exc:
-
             errors += 1
+            print(f"SCAN ERROR {item['symbol']}: {exc}")
 
-            print(
-                f"SCAN ERROR {item['symbol']}: {exc}"
-            )
-
-    # Analytics in GitHub Actions logs
+    # Analytics in GitHub Actions logs.
     print_analytics(
         individual_failures=individual_failures,
         primary_failures=primary_failures,
@@ -1461,7 +1357,6 @@ def main():
         cooldown=passed_but_cooldown
     )
 
-    # Save state
     save_state(state)
 
     summary = (
