@@ -1,1381 +1,769 @@
-
 import os
 import json
 import time
+import math
 import requests
-from statistics import mean, median
-from collections import Counter
+from datetime import datetime, timezone
 
-# ==========================================================
-# ALPHA PRO SCANNER V5.5
-# BALANCED MTF + STRICT BUY + FILTER ANALYTICS
-# CMC RANK 1-800 | BINANCE USDT SPOT
-# NO EARLY WATCH | NO SEPARATE WHALE ALERT
-# ==========================================================
+# ============================================================
+# ALPHA PRO SCANNER V6.0 - DUAL EXCHANGE / DUAL SIGNAL
+# Binance Spot + Gate Spot | CMC Rank 1-800
+# Signal A: STRICT BUY (all mandatory checks must pass)
+# Signal B: BOTTOM REVERSAL (separate, independent checks)
+#
+# GitHub Secrets required:
+# TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, CMC_API_KEY
+#
+# Public market-data endpoints only. No exchange API keys needed.
+# Smart-money / whale-like data are public-market proxies only.
+# This bot sends alerts; it does NOT place trades.
+# ============================================================
 
-VERSION = "V5.5 BALANCED STRICT BUY"
+VERSION = "6.0"
+CMC_LIMIT = 800
+BATCH_SIZE_PER_EXCHANGE = 20
+REQUEST_TIMEOUT = 15
+REQUEST_DELAY = 0.08
+COOLDOWN_HOURS = 6
+STATE_FILE = "alert_history.json"
+CACHE_FILE = "cmc_cache.json"
 
 BINANCE_BASE = "https://data-api.binance.vision"
-CMC_URL = "https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest"
+GATE_BASE = "https://api.gateio.ws/api/v4"
+CMC_BASE = "https://pro-api.coinmarketcap.com"
 
-CMC_LIMIT = 800
-BATCH_SIZE = 80
-
-MIN_VOLUME_RATIO = 1.10
+# Strict Buy thresholds (intentionally conservative)
 MIN_BUY_SCORE = 82
+MIN_VOLUME_RATIO = 1.10
 MAX_RISK_PERCENT = 4.0
-
-REWARD_RISK_1 = 2.0
-REWARD_RISK_2 = 3.0
-
-COOLDOWN_SECONDS = 6 * 60 * 60
-REQUEST_DELAY = 0.04
-TIMEOUT = 15
-
-# Strict filters
-RSI_MIN = 45.0
-RSI_MAX = 70.0
-
-MIN_LARGE_BUYS = 1
-MIN_VALIDATED_15M_VOLUME = 1.10
-MIN_RECENT_15M_CANDLE_RATIO = 0.80
-MIN_RECENT_15M_CANDLES_PASS = 2
-
-MAX_SUPPORT_FIB_DISTANCE = 0.025
-
-# Balanced smart-money proxy thresholds.
-# These are public order-book/trade estimates, not verified institutions.
+MIN_RSI = 45
+MAX_RSI = 70
 MIN_BOOK_RATIO = 0.55
 MIN_CVD_RATIO = 0.05
+MIN_LARGE_BUYS = 1
+MIN_SUPPORT_FIB_DISTANCE = 0.025
 
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-CMC_API_KEY = os.getenv("CMC_API_KEY", "").strip()
+# Bottom Reversal thresholds (heuristic; not a guaranteed bottom)
+BR_MIN_7D_CHANGE = -10.0       # must have fallen at least 10% over 7 days
+BR_MIN_1H_CHANGE = 0.50
+BR_MIN_24H_RVOL = 1.50
+BR_MIN_1H_RVOL = 1.50
+BR_MIN_4H_RVOL = 1.30
+BR_MIN_LOWER_WICK = 0.15
+BR_MAX_RSI_1H = 78
+BR_MAX_RSI_4H = 75
+BR_MIN_BTC_RS = -2.0
+BR_MIN_SCORE = 7               # out of 10
 
-STATE_FILE = "alert_history.json"
-CMC_CACHE_FILE = "cmc_cache.json"
-CMC_REFRESH_SECONDS = 60 * 60
-
-session = requests.Session()
-session.headers.update({"User-Agent": "AlphaProScanner/5.5"})
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": "AlphaProScanner/6.0"})
 
 
-# ==========================================================
-# API
-# ==========================================================
+def log(message):
+    print(f"[{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}] {message}", flush=True)
 
-def api_get(url, params=None, headers=None):
+
+def safe_float(value, default=0.0):
     try:
-        response = session.get(
-            url,
-            params=params,
-            headers=headers,
-            timeout=TIMEOUT
-        )
-        response.raise_for_status()
-        return response.json()
+        x = float(value)
+        return x if math.isfinite(x) else default
+    except (TypeError, ValueError):
+        return default
 
+
+def http_get(url, params=None, headers=None):
+    try:
+        response = SESSION.get(url, params=params, headers=headers, timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        data = response.json()
+        time.sleep(REQUEST_DELAY)
+        return data
     except Exception as exc:
-        print(f"API ERROR {url}: {exc}")
+        log(f"API error {url}: {exc}")
         return None
 
 
-def telegram_send(message):
-    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        print("Telegram credentials missing.")
-        return False
-
+def load_json(path, default):
     try:
-        response = session.post(
-            f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
-            data={
-                "chat_id": TELEGRAM_CHAT_ID,
-                "text": message,
-                "disable_web_page_preview": True
-            },
-            timeout=TIMEOUT
-        )
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
 
-        response.raise_for_status()
-        result = response.json()
 
+def save_json(path, data):
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    except Exception as exc:
+        log(f"Could not save {path}: {exc}")
+
+
+def send_telegram(message):
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        log("Telegram secrets missing; alert not sent.")
+        return False
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    try:
+        r = SESSION.post(url, data={
+            "chat_id": chat_id,
+            "text": message,
+            "disable_web_page_preview": True
+        }, timeout=REQUEST_TIMEOUT)
+        r.raise_for_status()
+        result = r.json()
         if not result.get("ok"):
-            print(f"TELEGRAM API ERROR: {result}")
+            log(f"Telegram response not OK: {result}")
             return False
-
         return True
-
     except Exception as exc:
-        print(f"TELEGRAM ERROR: {exc}")
+        log(f"Telegram send failed: {exc}")
         return False
 
 
-# ==========================================================
-# STATE
-# ==========================================================
+def get_cmc_assets():
+    api_key = os.getenv("CMC_API_KEY", "").strip()
+    if not api_key:
+        log("CMC_API_KEY missing.")
+        return []
+    cache = load_json(CACHE_FILE, {})
+    now = int(time.time())
+    if cache.get("timestamp", 0) + 3600 > now and cache.get("assets"):
+        log("Using cached CMC listings.")
+        return cache["assets"]
 
-def load_state():
-    try:
-        with open(STATE_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-
-        if isinstance(data, dict):
-            data.setdefault("alerts", {})
-            data.setdefault("batch_offset", 0)
-            return data
-
-    except Exception:
-        pass
-
-    return {
-        "alerts": {},
-        "batch_offset": 0
-    }
-
-
-def save_state(state):
-    try:
-        with open(STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump(state, f, indent=2)
-    except Exception as exc:
-        print(f"STATE SAVE ERROR: {exc}")
-
-
-def alert_allowed(key, state):
-    previous = state.get("alerts", {}).get(key, {})
-
-    try:
-        return (
-            time.time() - float(previous.get("time", 0))
-            >= COOLDOWN_SECONDS
-        )
-    except (TypeError, ValueError):
-        return True
-
-
-def mark_alert(key, state):
-    state.setdefault("alerts", {})[key] = {
-        "time": time.time(),
-        "status": "STRICT BUY"
-    }
-
-
-# ==========================================================
-# COINMARKETCAP
-# ==========================================================
-
-def get_cmc_listings():
-    cached = []
-    cached_time = 0
-
-    try:
-        with open(CMC_CACHE_FILE, "r", encoding="utf-8") as f:
-            cache = json.load(f)
-
-        cached = cache.get("data", [])
-        cached_time = float(cache.get("updated_at", 0))
-
-    except Exception:
-        pass
-
-    if cached and time.time() - cached_time < CMC_REFRESH_SECONDS:
-        print(f"Using hourly CMC cache: {len(cached)} assets")
-        return cached
-
-    if not CMC_API_KEY:
-        print("ERROR: CMC_API_KEY secret is missing.")
-        return cached
-
-    params = {
-        "start": 1,
-        "limit": CMC_LIMIT,
-        "convert": "USD",
-        "sort": "market_cap",
-        "sort_dir": "desc",
-        "cryptocurrency_type": "all"
-    }
-
-    result = api_get(
-        CMC_URL,
-        params=params,
-        headers={"X-CMC_PRO_API_KEY": CMC_API_KEY}
-    )
-
-    if not result or "data" not in result:
-        print("CMC unavailable; using saved cache if present.")
-        return cached
-
-    listings = []
-
-    for coin in result["data"]:
-        rank = coin.get("cmc_rank")
-        symbol = str(coin.get("symbol", "")).upper()
-
-        if rank and 1 <= int(rank) <= CMC_LIMIT and symbol:
-            listings.append(coin)
-
-    try:
-        with open(CMC_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump({
-                "updated_at": time.time(),
-                "data": listings
-            }, f)
-
-    except Exception as exc:
-        print(f"CMC cache save error: {exc}")
-
-    return listings
-
-
-# ==========================================================
-# BINANCE SPOT MARKETS
-# ==========================================================
-
-def get_binance_spot_data():
-    info = api_get(
-        f"{BINANCE_BASE}/api/v3/exchangeInfo"
-    )
-
-    tickers = api_get(
-        f"{BINANCE_BASE}/api/v3/ticker/24hr"
-    )
-
-    if not info or not tickers:
-        return {}
-
-    allowed = {}
-
-    for item in info.get("symbols", []):
-        if (
-            item.get("status") == "TRADING"
-            and item.get("isSpotTradingAllowed")
-            and item.get("quoteAsset") == "USDT"
-        ):
-            allowed[item["symbol"]] = (
-                item.get("baseAsset", "").upper()
-            )
-
-    ticker_map = {}
-
-    for ticker in tickers:
-        symbol = ticker.get("symbol")
-
-        if symbol not in allowed:
-            continue
-
-        try:
-            ticker_map[symbol] = {
-                "base": allowed[symbol],
-                "quote_volume": float(
-                    ticker.get("quoteVolume", 0)
-                ),
-                "change_24h": float(
-                    ticker.get("priceChangePercent", 0)
-                ),
-                "last_price": float(
-                    ticker.get("lastPrice", 0)
-                )
-            }
-
-        except (TypeError, ValueError):
-            continue
-
-    return ticker_map
-
-
-def build_ranked_markets(cmc_listings, ticker_map):
-    counts = {}
-
-    for coin in cmc_listings:
-        symbol = str(coin.get("symbol", "")).upper()
-        counts[symbol] = counts.get(symbol, 0) + 1
-
-    by_base = {}
-
-    for symbol, market in ticker_map.items():
-        by_base.setdefault(
-            market["base"], []
-        ).append((symbol, market))
-
-    candidates = []
-
-    for coin in cmc_listings:
-        base = str(coin.get("symbol", "")).upper()
-
-        # Avoid ambiguous duplicate CMC symbols.
-        if counts.get(base, 0) > 1:
-            continue
-
-        matches = by_base.get(base, [])
-
-        if not matches:
-            continue
-
-        symbol, market = max(
-            matches,
-            key=lambda x: x[1]["quote_volume"]
-        )
-
-        quote = coin.get("quote", {}).get("USD", {})
-
-        candidates.append({
-            "symbol": symbol,
-            "rank": int(coin["cmc_rank"]),
-            "name": coin.get("name", base),
-            "base": base,
-            "market": market,
-            "cmc": {
-                "market_cap": float(
-                    quote.get("market_cap") or 0
-                ),
-                "volume_24h": float(
-                    quote.get("volume_24h") or 0
-                ),
-                "change_24h": float(
-                    quote.get("percent_change_24h") or 0
-                ),
-                "circulating": float(
-                    coin.get("circulating_supply") or 0
-                ),
-                "total": float(
-                    coin.get("total_supply") or 0
-                ),
-                "max": float(
-                    coin.get("max_supply") or 0
-                )
-            }
-        })
-
-    return sorted(
-        candidates,
-        key=lambda x: x["rank"]
-    )
-
-
-# ==========================================================
-# TECHNICAL INDICATORS
-# ==========================================================
-
-def get_klines(symbol, interval, limit=100):
-    data = api_get(
-        f"{BINANCE_BASE}/api/v3/klines",
+    data = http_get(
+        f"{CMC_BASE}/v1/cryptocurrency/listings/latest",
         params={
-            "symbol": symbol,
-            "interval": interval,
-            "limit": limit
-        }
+            "start": 1, "limit": CMC_LIMIT, "convert": "USD",
+            "sort": "market_cap", "sort_dir": "desc"
+        },
+        headers={"X-CMC_PRO_API_KEY": api_key}
     )
-
-    if not data or len(data) < 55:
+    if not data or "data" not in data:
+        if cache.get("assets"):
+            log("CMC unavailable; using previous cache.")
+            return cache["assets"]
         return []
 
-    # Exclude currently forming candle.
-    return data[:-1]
+    assets = []
+    for item in data["data"]:
+        quote = (item.get("quote") or {}).get("USD") or {}
+        assets.append({
+            "rank": item.get("cmc_rank"),
+            "name": item.get("name", ""),
+            "symbol": str(item.get("symbol", "")).upper(),
+            "market_cap": safe_float(quote.get("market_cap")),
+            "volume_24h": safe_float(quote.get("volume_24h")),
+            "percent_24h": safe_float(quote.get("percent_change_24h")),
+            "percent_7d": safe_float(quote.get("percent_change_7d")),
+            "percent_30d": safe_float(quote.get("percent_change_30d"))
+        })
+    save_json(CACHE_FILE, {"timestamp": now, "assets": assets})
+    return assets
+
+
+def get_btc_dominance():
+    api_key = os.getenv("CMC_API_KEY", "").strip()
+    if not api_key:
+        return None
+    data = http_get(
+        f"{CMC_BASE}/v1/global-metrics/quotes/latest",
+        params={"convert": "USD"},
+        headers={"X-CMC_PRO_API_KEY": api_key}
+    )
+    try:
+        return safe_float(data["data"]["btc_dominance"])
+    except Exception:
+        return None
+
+
+def fundamental_score(asset):
+    rank = safe_float(asset.get("rank"), 1000)
+    cap = safe_float(asset.get("market_cap"))
+    vol = safe_float(asset.get("volume_24h"))
+    score = 0
+    if rank <= 50: score += 40
+    elif rank <= 200: score += 32
+    elif rank <= 500: score += 24
+    elif rank <= 800: score += 16
+    if cap > 5_000_000_000: score += 25
+    elif cap > 1_000_000_000: score += 20
+    elif cap > 100_000_000: score += 14
+    elif cap > 20_000_000: score += 8
+    turnover = vol / cap if cap > 0 else 0
+    if turnover >= 0.10: score += 20
+    elif turnover >= 0.04: score += 15
+    elif turnover >= 0.01: score += 10
+    if safe_float(asset.get("percent_30d")) > -20: score += 15
+    return min(100, score)
 
 
 def ema(values, period):
     if len(values) < period:
         return None
-
-    multiplier = 2 / (period + 1)
-    result = mean(values[:period])
-
-    for value in values[period:]:
-        result = (
-            value * multiplier
-            + result * (1 - multiplier)
-        )
-
-    return result
+    k = 2.0 / (period + 1)
+    value = sum(values[:period]) / period
+    for x in values[period:]:
+        value = x * k + value * (1 - k)
+    return value
 
 
 def rsi(values, period=14):
-    if len(values) <= period:
-        return 50.0
-
-    changes = [
-        values[i] - values[i - 1]
-        for i in range(1, len(values))
-    ]
-
-    gains = [max(x, 0) for x in changes]
-    losses = [max(-x, 0) for x in changes]
-
-    avg_gain = mean(gains[:period])
-    avg_loss = mean(losses[:period])
-
+    if len(values) < period + 1:
+        return None
+    gains, losses = [], []
+    for i in range(1, len(values)):
+        change = values[i] - values[i - 1]
+        gains.append(max(change, 0))
+        losses.append(max(-change, 0))
+    avg_gain = sum(gains[:period]) / period
+    avg_loss = sum(losses[:period]) / period
     for i in range(period, len(gains)):
-        avg_gain = (
-            avg_gain * (period - 1) + gains[i]
-        ) / period
-
-        avg_loss = (
-            avg_loss * (period - 1) + losses[i]
-        ) / period
-
+        avg_gain = (avg_gain * (period - 1) + gains[i]) / period
+        avg_loss = (avg_loss * (period - 1) + losses[i]) / period
     if avg_loss == 0:
         return 100.0
-
-    rs = avg_gain / avg_loss
-    return 100 - 100 / (1 + rs)
+    return 100 - (100 / (1 + avg_gain / avg_loss))
 
 
-def volume_ratio(candles):
-    if len(candles) < 22:
-        return 0.0
-
-    volumes = [
-        float(row[5]) for row in candles
-    ]
-
-    baseline = mean(volumes[-21:-1])
-
-    return (
-        volumes[-1] / baseline
-        if baseline > 0 else 0.0
-    )
-
-
-def validated_15m_volume(candles):
-    if len(candles) < 25:
-        return 0.0, 0
-
-    volumes = [
-        float(row[5]) for row in candles
-    ]
-
-    baseline_values = volumes[-23:-3]
-    baseline = (
-        mean(baseline_values)
-        if baseline_values else 0.0
-    )
-
-    if baseline <= 0:
-        return 0.0, 0
-
-    recent = volumes[-3:]
-    ratio = mean(recent) / baseline
-
-    passed = sum(
-        1 for value in recent
-        if value / baseline >= MIN_RECENT_15M_CANDLE_RATIO
-    )
-
-    return ratio, passed
+def macd_state(values):
+    if len(values) < 35:
+        return False, False
+    # MACD line and signal line using EMA series
+    def ema_series(seq, period):
+        out = []
+        k = 2 / (period + 1)
+        cur = sum(seq[:period]) / period
+        out.extend([None] * (period - 1))
+        out.append(cur)
+        for v in seq[period:]:
+            cur = v * k + cur * (1-k)
+            out.append(cur)
+        return out
+    e12, e26 = ema_series(values, 12), ema_series(values, 26)
+    line = [None if a is None or b is None else a-b for a,b in zip(e12,e26)]
+    valid = [x for x in line if x is not None]
+    if len(valid) < 10:
+        return False, False
+    signal = ema(valid, 9)
+    rising = len(valid) >= 2 and valid[-1] > valid[-2]
+    above_zero = valid[-1] > 0
+    return above_zero, rising
 
 
-def candle_reversal(candles):
-    if len(candles) < 3:
-        return False
-
-    prev = candles[-2]
-    cur = candles[-1]
-
-    po, pc = float(prev[1]), float(prev[4])
-    op, cl = float(cur[1]), float(cur[4])
-
-    high = float(cur[2])
-    low = float(cur[3])
-
-    body = abs(cl - op)
-    lower_wick = min(op, cl) - low
-
-    bullish_engulf = (
-        pc < po
-        and cl > op
-        and op <= pc
-        and cl >= po
-    )
-
-    pin_bar = (
-        cl > op
-        and lower_wick > max(
-            body * 1.5,
-            (high - low) * 0.35
-        )
-    )
-
-    return bullish_engulf or pin_bar
+def normalize_binance_klines(rows):
+    out = []
+    for r in rows or []:
+        try:
+            out.append({
+                "time": int(r[0]), "open": safe_float(r[1]),
+                "high": safe_float(r[2]), "low": safe_float(r[3]),
+                "close": safe_float(r[4]), "volume": safe_float(r[5]),
+                "quote_volume": safe_float(r[7]) if len(r) > 7 else safe_float(r[5])
+            })
+        except Exception:
+            continue
+    return out
 
 
-def support_level(candles):
-    lows = [
-        float(row[3])
-        for row in candles[-40:]
-    ]
+def normalize_gate_klines(rows):
+    # Gate row: [timestamp, quote_volume, close, high, low, open, base_volume, closed]
+    out = []
+    for r in rows or []:
+        try:
+            out.append({
+                "time": int(r[0]), "open": safe_float(r[5]),
+                "high": safe_float(r[3]), "low": safe_float(r[4]),
+                "close": safe_float(r[2]), "volume": safe_float(r[6]),
+                "quote_volume": safe_float(r[1])
+            })
+        except Exception:
+            continue
+    return sorted(out, key=lambda x: x["time"])
 
-    return min(lows) if lows else 0.0
+
+def get_klines(exchange, symbol, interval, limit=100):
+    if exchange == "BINANCE":
+        rows = http_get(f"{BINANCE_BASE}/api/v3/klines",
+                        {"symbol": symbol, "interval": interval, "limit": limit})
+        return normalize_binance_klines(rows)
+    rows = http_get(f"{GATE_BASE}/spot/candlesticks",
+                    {"currency_pair": symbol, "interval": interval, "limit": limit})
+    return normalize_gate_klines(rows)
 
 
-def fibonacci_level(candles, price):
-    if len(candles) < 20:
-        return 0.0, "Unavailable"
+def get_tickers(exchange):
+    if exchange == "BINANCE":
+        data = http_get(f"{BINANCE_BASE}/api/v3/ticker/24hr")
+        result = {}
+        for x in data or []:
+            sym = x.get("symbol", "")
+            if sym.endswith("USDT"):
+                result[sym] = {
+                    "last": safe_float(x.get("lastPrice")),
+                    "change24": safe_float(x.get("priceChangePercent")),
+                    "quote_volume": safe_float(x.get("quoteVolume"))
+                }
+        return result
+    data = http_get(f"{GATE_BASE}/spot/tickers")
+    result = {}
+    for x in data or []:
+        sym = x.get("currency_pair", "")
+        if sym.endswith("_USDT"):
+            result[sym] = {
+                "last": safe_float(x.get("last")),
+                "change24": safe_float(x.get("change_percentage")),
+                "quote_volume": safe_float(x.get("quote_volume"))
+            }
+    return result
 
-    recent = candles[-100:]
 
-    high = max(
-        float(row[2]) for row in recent
-    )
+def get_exchange_universe(exchange):
+    if exchange == "BINANCE":
+        data = http_get(f"{BINANCE_BASE}/api/v3/exchangeInfo")
+        valid = set()
+        for x in (data or {}).get("symbols", []):
+            if x.get("status") == "TRADING" and x.get("quoteAsset") == "USDT" and x.get("isSpotTradingAllowed", True):
+                valid.add(x.get("symbol"))
+        return valid
+    data = http_get(f"{GATE_BASE}/spot/currency_pairs")
+    valid = set()
+    for x in data or []:
+        if x.get("quote") == "USDT" and x.get("trade_status") == "tradable":
+            valid.add(x.get("id"))
+    return valid
 
-    low = min(
-        float(row[3]) for row in recent
-    )
 
-    if high <= low:
-        return 0.0, "Unavailable"
+def build_ranked_markets(assets, exchange, valid_pairs, tickers):
+    # Exclude ambiguous CMC symbols to avoid mapping the wrong asset.
+    counts = {}
+    for a in assets:
+        counts[a["symbol"]] = counts.get(a["symbol"], 0) + 1
+    markets = []
+    for a in assets:
+        sym = a["symbol"]
+        if not sym or counts.get(sym) != 1:
+            continue
+        pair = f"{sym}USDT" if exchange == "BINANCE" else f"{sym}_USDT"
+        if pair not in valid_pairs or pair not in tickers:
+            continue
+        if tickers[pair]["last"] <= 0 or tickers[pair]["quote_volume"] < 100_000:
+            continue
+        markets.append({"asset": a, "pair": pair, "ticker": tickers[pair]})
+    return markets
 
-    levels = {
-        "0.382": high - (high - low) * 0.382,
-        "0.500": high - (high - low) * 0.500,
-        "0.618": high - (high - low) * 0.618,
-        "0.786": high - (high - low) * 0.786
+
+def get_btc_market():
+    k1 = get_klines("BINANCE", "BTCUSDT", "1h", 100)
+    k4 = get_klines("BINANCE", "BTCUSDT", "4h", 100)
+    if len(k1) < 60 or len(k4) < 60:
+        return "UNKNOWN", 0.0
+    c1 = [x["close"] for x in k1]
+    c4 = [x["close"] for x in k4]
+    bull = c1[-1] > (ema(c1, 50) or c1[-1]) and c4[-1] > (ema(c4, 50) or c4[-1])
+    bear = c1[-1] < (ema(c1, 50) or c1[-1]) and c4[-1] < (ema(c4, 50) or c4[-1])
+    change = ((c1[-1] / c1[-25]) - 1) * 100 if len(c1) >= 25 and c1[-25] else 0
+    return ("BULLISH" if bull else "BEARISH" if bear else "NEUTRAL"), change
+
+
+def orderbook_and_flow(exchange, pair):
+    bids, asks = [], []
+    buy_volume = sell_volume = 0.0
+    large_buys = large_sells = 0
+    if exchange == "BINANCE":
+        ob = http_get(f"{BINANCE_BASE}/api/v3/depth", {"symbol": pair, "limit": 100})
+        if ob:
+            bids = [(safe_float(x[0]), safe_float(x[1])) for x in ob.get("bids", [])]
+            asks = [(safe_float(x[0]), safe_float(x[1])) for x in ob.get("asks", [])]
+        trades = http_get(f"{BINANCE_BASE}/api/v3/aggTrades", {"symbol": pair, "limit": 1000})
+        vals = []
+        for t in trades or []:
+            qty = safe_float(t.get("q"))
+            price = safe_float(t.get("p"))
+            is_buyer_maker = bool(t.get("m"))
+            side = "sell" if is_buyer_maker else "buy"
+            vals.append((side, qty * price))
+    else:
+        ob = http_get(f"{GATE_BASE}/spot/order_book", {"currency_pair": pair, "limit": 100})
+        if ob:
+            bids = [(safe_float(x[0]), safe_float(x[1])) for x in ob.get("bids", [])]
+            asks = [(safe_float(x[0]), safe_float(x[1])) for x in ob.get("asks", [])]
+        trades = http_get(f"{GATE_BASE}/spot/trades", {"currency_pair": pair, "limit": 1000})
+        vals = []
+        for t in trades or []:
+            qty = safe_float(t.get("amount"))
+            price = safe_float(t.get("price"))
+            side = str(t.get("side", "")).lower()
+            vals.append((side, qty * price))
+    for side, value in vals:
+        if side == "buy":
+            buy_volume += value
+        elif side == "sell":
+            sell_volume += value
+    total = buy_volume + sell_volume
+    cvd_ratio = (buy_volume - sell_volume) / total if total > 0 else 0
+    bid_value = sum(p*q for p,q in bids)
+    ask_value = sum(p*q for p,q in asks)
+    book_ratio = bid_value / (bid_value + ask_value) if bid_value + ask_value > 0 else 0
+    # "Large" means >= 95th percentile of sampled trade notional, not a known whale.
+    notionals = sorted(v for _,v in vals if v > 0)
+    threshold = notionals[int(0.95*(len(notionals)-1))] if len(notionals) >= 20 else float("inf")
+    for side, value in vals:
+        if value >= threshold:
+            if side == "buy": large_buys += 1
+            elif side == "sell": large_sells += 1
+    pressure = "STRONG" if cvd_ratio >= 0.12 and book_ratio >= MIN_BOOK_RATIO else "MODERATE" if cvd_ratio > 0 else "WEAK"
+    return {
+        "cvd": cvd_ratio, "book": book_ratio,
+        "large_buys": large_buys, "large_sells": large_sells,
+        "pressure": pressure
     }
 
-    name, value = min(
-        levels.items(),
-        key=lambda x: abs(x[1] - price)
-    )
 
-    distance = (
-        abs(value - price) / price
-        if price else 1
-    )
-
-    if distance <= MAX_SUPPORT_FIB_DISTANCE:
-        return value, name
-
-    return value, f"{name} (not nearby)"
+def candle_lower_wick(c):
+    span = c["high"] - c["low"]
+    if span <= 0:
+        return 0.0
+    body_low = min(c["open"], c["close"])
+    return max(0.0, (body_low - c["low"]) / span)
 
 
 def market_structure(candles):
     if len(candles) < 12:
-        return "Unavailable"
-
-    highs = [
-        float(row[2])
-        for row in candles[-12:]
-    ]
-
-    lows = [
-        float(row[3])
-        for row in candles[-12:]
-    ]
-
-    if (
-        highs[-1] > max(highs[:6])
-        and lows[-1] > min(lows[:6])
-    ):
-        return "Bullish"
-
-    if (
-        highs[-1] < max(highs[:6])
-        and lows[-1] < min(lows[:6])
-    ):
-        return "Bearish"
-
-    return "Sideways"
-
-
-# ==========================================================
-# FUNDAMENTAL SCORE
-# ==========================================================
-
-def fundamental_score(cmc):
-    score = 35
-
-    cap = cmc["market_cap"]
-    vol = cmc["volume_24h"]
-
-    circ = cmc["circulating"]
-    total = cmc["total"]
-    maximum = cmc["max"]
-
-    if cap >= 1_000_000_000:
-        score += 25
-    elif cap >= 250_000_000:
-        score += 19
-    elif cap >= 50_000_000:
-        score += 12
-    elif cap >= 10_000_000:
-        score += 6
-
-    ratio = vol / cap if cap > 0 else 0
-
-    if 0.03 <= ratio <= 0.35:
-        score += 20
-    elif (
-        0.01 <= ratio < 0.03
-        or 0.35 < ratio <= 0.70
-    ):
-        score += 12
-    elif ratio > 0.70:
-        score += 5
-
-    if maximum > 0 and circ > 0:
-        score += (
-            15 if circ / maximum >= 0.70
-            else 9 if circ / maximum >= 0.40
-            else 3
-        )
-
-    elif total > 0 and circ > 0:
-        score += (
-            12 if circ / total >= 0.70
-            else 6
-        )
-
-    else:
-        score += 5
-
-    if cmc["change_24h"] > 0:
-        score += 5
-
-    return max(0, min(100, int(score)))
-
-
-# ==========================================================
-# SMART MONEY / PUBLIC TRADE PROXY
-# ==========================================================
-
-def get_smart_money_data(symbol):
-    depth = api_get(
-        f"{BINANCE_BASE}/api/v3/depth",
-        params={
-            "symbol": symbol,
-            "limit": 20
-        }
-    )
-
-    trades = api_get(
-        f"{BINANCE_BASE}/api/v3/aggTrades",
-        params={
-            "symbol": symbol,
-            "limit": 1000
-        }
-    )
-
-    bid_value = 0.0
-    ask_value = 0.0
-
-    if depth:
-        bid_value = sum(
-            float(p) * float(q)
-            for p, q in depth.get("bids", [])
-        )
-
-        ask_value = sum(
-            float(p) * float(q)
-            for p, q in depth.get("asks", [])
-        )
-
-    book_total = bid_value + ask_value
-
-    book_ratio = (
-        bid_value / book_total
-        if book_total else 0.5
-    )
-
-    buy_quote = 0.0
-    sell_quote = 0.0
-
-    trade_values = []
-    parsed = []
-
-    if trades:
-        for trade in trades:
-            try:
-                value = (
-                    float(trade["p"])
-                    * float(trade["q"])
-                )
-
-                buyer_maker = bool(trade["m"])
-
-                parsed.append((value, buyer_maker))
-                trade_values.append(value)
-
-                if buyer_maker:
-                    sell_quote += value
-                else:
-                    buy_quote += value
-
-            except (
-                KeyError,
-                TypeError,
-                ValueError
-            ):
-                continue
-
-    total = buy_quote + sell_quote
-
-    cvd_ratio = (
-        (buy_quote - sell_quote) / total
-        if total else 0.0
-    )
-
-    cvd = (
-        "Positive" if cvd_ratio > MIN_CVD_RATIO
-        else "Negative" if cvd_ratio < -MIN_CVD_RATIO
-        else "Neutral"
-    )
-
-    large_buy = 0
-    large_sell = 0
-
-    if trade_values:
-        threshold = max(
-            10000.0,
-            median(trade_values) * 10
-        )
-
-        for value, buyer_maker in parsed:
-            if value >= threshold:
-                if buyer_maker:
-                    large_sell += 1
-                else:
-                    large_buy += 1
-
-    score = (
-        50
-        + int((book_ratio - 0.5) * 60)
-        + int(cvd_ratio * 35)
-    )
-
-    score += (
-        10 if large_buy > large_sell
-        else -10 if large_sell > large_buy
-        else 0
-    )
-
-    score = max(0, min(100, score))
-
-    if (
-        book_ratio >= MIN_BOOK_RATIO
-        and cvd_ratio >= MIN_CVD_RATIO
-    ):
-        pressure = "Strong"
-
-    elif (
-        book_ratio >= 0.52
-        or cvd_ratio > 0.03
-    ):
-        pressure = "Moderate"
-
-    else:
-        pressure = "Weak"
-
-    return {
-        "score": score,
-        "pressure": pressure,
-        "cvd": cvd,
-        "cvd_ratio": cvd_ratio,
-        "large_buy": large_buy,
-        "large_sell": large_sell,
-        "book_ratio": book_ratio
-    }
-
-
-# ==========================================================
-# BTC MARKET FILTER
-# ==========================================================
-
-def btc_market_filter():
-    candles = get_klines(
-        "BTCUSDT",
-        "1h",
-        100
-    )
-
-    if len(candles) < 55:
-        return "Unavailable"
-
-    closes = [
-        float(row[4])
-        for row in candles
-    ]
-
-    e20 = ema(closes, 20)
-    e50 = ema(closes, 50)
-
-    if (
-        e20 and e50
-        and closes[-1] > e20 > e50
-    ):
-        return "Bullish"
-
-    if (
-        e20 and e50
-        and closes[-1] < e20 < e50
-    ):
-        return "Bearish"
-
-    return "Neutral"
-
-
-# ==========================================================
-# COIN ANALYSIS
-# ==========================================================
-
-def analyze_coin(item, btc_filter):
-    symbol = item["symbol"]
-
-    candles = {}
-
-    for tf in ("5m", "15m", "1h", "4h"):
-        candles[tf] = get_klines(
-            symbol,
-            tf,
-            100
-        )
-
-        time.sleep(REQUEST_DELAY)
-
-        if len(candles[tf]) < 55:
-            return None
-
-    closes = {
-        tf: [
-            float(row[4])
-            for row in rows
-        ]
-        for tf, rows in candles.items()
-    }
-
-    price = closes["5m"][-1]
-
-    # EMA
-    e20_15 = ema(closes["15m"], 20)
-    e50_15 = ema(closes["15m"], 50)
-
-    e20_1h = ema(closes["1h"], 20)
-    e50_1h = ema(closes["1h"], 50)
-
-    e20_4h = ema(closes["4h"], 20)
-    e50_4h = ema(closes["4h"], 50)
-
-    # V5.5 BALANCED MTF
-    # 4H: Close above EMA50 (major trend)
-    # 1H: Close above EMA50 (trend confirmation)
-    # 15M: Close above EMA20 (entry momentum)
-
-    mtf_4h = bool(
-        e50_4h
-        and closes["4h"][-1] > e50_4h
-    )
-
-    mtf_1h = bool(
-        e50_1h
-        and closes["1h"][-1] > e50_1h
-    )
-
-    mtf_15m = bool(
-        e20_15
-        and closes["15m"][-1] > e20_15
-    )
-
-    mtf_bullish = (
-        mtf_4h
-        and mtf_1h
-        and mtf_15m
-    )
-
-    # RSI
-    rsi_value = rsi(closes["1h"])
-
-    # Volume
-    vol5 = volume_ratio(candles["5m"])
-    vol15 = volume_ratio(candles["15m"])
-
-    vol15_valid, vol15_passed = (
-        validated_15m_volume(candles["15m"])
-    )
-
-    volume_ok = (
-        vol15_valid >= MIN_VALIDATED_15M_VOLUME
-        and vol15_passed >= MIN_RECENT_15M_CANDLES_PASS
-    )
-
-    # Reversal
-    reversal_5m = candle_reversal(candles["5m"])
-    reversal_15m = candle_reversal(candles["15m"])
-    reversal = reversal_5m or reversal_15m
-
-    # Support and Fibonacci
-    support = support_level(candles["1h"])
-
-    fib, fib_name = fibonacci_level(
-        candles["4h"],
-        price
-    )
-
-    structure = market_structure(candles["1h"])
-
-    near_support = (
-        support > 0
-        and abs(price - support) / price
-        <= MAX_SUPPORT_FIB_DISTANCE
-    )
-
-    near_fib = (
-        fib > 0
-        and abs(price - fib) / price
-        <= MAX_SUPPORT_FIB_DISTANCE
-    )
-
-    near_zone = near_support or near_fib
-
-    # Fundamental
-    fundamental = fundamental_score(item["cmc"])
-
-    # Smart Money proxy
-    smart = get_smart_money_data(symbol)
-
-    time.sleep(REQUEST_DELAY)
-
-    # Strict confirmations
-    btc_ok = btc_filter == "Bullish"
-
-    rsi_ok = (
-        RSI_MIN <= rsi_value <= RSI_MAX
-    )
-
-    whale_ok = (
-        smart["large_buy"] >= MIN_LARGE_BUYS
-        and smart["large_buy"] > smart["large_sell"]
-    )
-
-    pressure_ok = (
-        smart["pressure"] == "Strong"
-    )
-
-    cvd_ok = (
-        smart["cvd"] == "Positive"
-    )
-
-    structure_ok = (
-        structure == "Bullish"
-    )
-
-    # Score: maximum 120
+        return False
+    highs = [x["high"] for x in candles[-12:]]
+    lows = [x["low"] for x in candles[-12:]]
+    return highs[-1] > max(highs[-6:-1]) and lows[-1] > min(lows[-6:-1])
+
+
+def volume_ratio(candles, period=20):
+    if len(candles) < period + 1:
+        return 0.0
+    base = sum(x["quote_volume"] for x in candles[-period-1:-1]) / period
+    return candles[-1]["quote_volume"] / base if base > 0 else 0.0
+
+
+def find_support_and_fib(candles, price):
+    lows = [x["low"] for x in candles[-50:]]
+    highs = [x["high"] for x in candles[-50:]]
+    support = min(lows) if lows else price
+    swing_high = max(highs) if highs else price
+    swing_low = support
+    fib382 = swing_high - (swing_high - swing_low) * 0.382
+    distances = []
+    if price > 0:
+        distances = [abs(price-support)/price, abs(price-fib382)/price]
+    near = min(distances) <= MIN_SUPPORT_FIB_DISTANCE if distances else False
+    return support, fib382, near
+
+
+def score_strict(mtf, vol15, reversal, structure, near_zone, rsi15, fundamentals, flow):
     score = 0
+    if mtf: score += 20
+    if vol15 >= MIN_VOLUME_RATIO: score += 15
+    if reversal: score += 12
+    if structure: score += 10
+    if near_zone: score += 8
+    if rsi15 is not None and MIN_RSI <= rsi15 <= MAX_RSI: score += 10
+    score += round(fundamentals * 0.15)
+    smart = 0
+    if flow["book"] >= MIN_BOOK_RATIO: smart += 10
+    if flow["cvd"] >= MIN_CVD_RATIO: smart += 10
+    score += smart
+    if flow["large_buys"] > flow["large_sells"] and flow["cvd"] > 0 and flow["pressure"] == "STRONG":
+        score += 10
+    return min(120, score)
 
-    score += 20 if mtf_bullish else 0
-    score += 15 if volume_ok else 0
-    score += 12 if reversal else 0
-    score += 10 if structure_ok else 0
-    score += 8 if near_zone else 0
-    score += 10 if rsi_ok else 0
 
-    score += int(fundamental * 0.15)
-    score += int(smart["score"] * 0.20)
+def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
+    asset, pair, ticker = market["asset"], market["pair"], market["ticker"]
+    c5 = get_klines(exchange, pair, "5m", 80)
+    c15 = get_klines(exchange, pair, "15m", 80)
+    c1 = get_klines(exchange, pair, "1h", 80)
+    c4 = get_klines(exchange, pair, "4h", 80)
+    c1d = get_klines(exchange, pair, "1d", 40)
+    if min(len(c5), len(c15), len(c1), len(c4), len(c1d)) < 35:
+        return None
 
-    score += (
-        10 if whale_ok and cvd_ok and pressure_ok
-        else 0
-    )
+    price = ticker["last"]
+    close5 = [x["close"] for x in c5]
+    close15 = [x["close"] for x in c15]
+    close1 = [x["close"] for x in c1]
+    close4 = [x["close"] for x in c4]
+    close1d = [x["close"] for x in c1d]
 
-    score = min(120, score)
+    rsi5, rsi15 = rsi(close5), rsi(close15)
+    rsi1, rsi4, rsi1d = rsi(close1), rsi(close4), rsi(close1d)
+    ema15_20, ema1_50, ema4_50 = ema(close15,20), ema(close1,50), ema(close4,50)
+    ema15_bull = bool(ema15_20 and price > ema15_20)
+    mtf = bool(ema1_50 and ema4_50 and ema15_20 and close1[-1] > ema1_50 and close4[-1] > ema4_50 and close15[-1] > ema15_20)
 
-    # Confirmation list
-    confirmations = {
-        "MTF bullish (4H/1H/15M)": mtf_bullish,
-        "Validated 15m volume >= 1.10x": volume_ok,
-        "Bullish reversal (5m or 15m)": reversal,
-        "Strong buying pressure": pressure_ok,
-        "Positive Spot CVD": cvd_ok,
-        "Large buys > large sells": whale_ok,
-        "Bullish market structure": structure_ok,
-        "Near support or Fibonacci": near_zone,
-        "BTC market Bullish": btc_ok,
-        "RSI within 45-70": rsi_ok,
-        "Score >= 82": score >= MIN_BUY_SCORE
+    vr5, vr15 = volume_ratio(c5), volume_ratio(c15)
+    vr1, vr4, vr1d = volume_ratio(c1), volume_ratio(c4), volume_ratio(c1d)
+    reversal = candle_lower_wick(c5[-1]) >= 0.25 and c5[-1]["close"] > c5[-1]["open"]
+    reversal = reversal or (c15[-1]["close"] > c15[-1]["open"] and candle_lower_wick(c15[-1]) >= 0.25)
+    structure = market_structure(c15)
+    support, fib382, near_zone = find_support_and_fib(c15, price)
+
+    flow = orderbook_and_flow(exchange, pair)
+    fundamentals = fundamental_score(asset)
+    score = score_strict(mtf, vr15, reversal, structure, near_zone, rsi15, fundamentals, flow)
+
+    # ATR approximation and risk calculation
+    ranges = [x["high"] - x["low"] for x in c15[-14:]]
+    atr = sum(ranges)/len(ranges) if ranges else price*0.02
+    entry = price
+    stop = min(support, entry - 1.5*atr)
+    if stop <= 0 or stop >= entry:
+        stop = entry - 1.5*atr
+    risk = ((entry-stop)/entry)*100 if entry > 0 else 99
+    tp1, tp2 = entry + (entry-stop)*2, entry + (entry-stop)*3
+
+    checks = {
+        "MTF bullish": mtf,
+        "15m volume >=1.10x": vr15 >= MIN_VOLUME_RATIO,
+        "Bullish reversal candle": reversal,
+        "Strong buying pressure": flow["pressure"] == "STRONG",
+        "Positive Spot CVD": flow["cvd"] >= MIN_CVD_RATIO,
+        "Large buys > sells": flow["large_buys"] >= MIN_LARGE_BUYS and flow["large_buys"] > flow["large_sells"],
+        "Bullish market structure": structure,
+        "Near support/Fibonacci": near_zone,
+        "BTC market bullish": btc_state == "BULLISH",
+        "RSI 45-70": rsi15 is not None and MIN_RSI <= rsi15 <= MAX_RSI,
+        f"Score >={MIN_BUY_SCORE}": score >= MIN_BUY_SCORE,
+        f"Stop risk <={MAX_RISK_PERCENT}%": risk <= MAX_RISK_PERCENT
     }
+    strict_pass = all(checks.values())
 
-    # Stop loss only from nearby support/Fibonacci
-    stop_candidates = []
-
-    if near_support and 0 < support < price:
-        stop_candidates.append(support)
-
-    if near_fib and 0 < fib < price:
-        stop_candidates.append(fib)
-
-    stop = (
-        max(stop_candidates) * 0.995
-        if stop_candidates else 0
-    )
-
-    risk_pct = (
-        ((price - stop) / price) * 100
-        if stop > 0 and price > stop
-        else 99
-    )
-
-    risk_ok = (
-        0 < risk_pct <= MAX_RISK_PERCENT
-    )
-
-    confirmations["Stop risk <= 4%"] = risk_ok
-
-    all_pass = all(confirmations.values())
-
-    passed_count = sum(
-        1 for value in confirmations.values()
-        if value
-    )
-
-    total_count = len(confirmations)
-
-    if not all_pass:
-        failed = [
-            name
-            for name, passed in confirmations.items()
-            if not passed
-        ]
-
-        return {
-            "symbol": symbol,
-            "rank": item["rank"],
-            "score": score,
-            "passed_count": passed_count,
-            "total_count": total_count,
-            "failed": failed
-        }
-
-    # Entry and targets
-    risk_per_unit = price - stop
+    # Bottom reversal signal: pullback + fresh momentum/volume turn.
+    change7 = ((close1d[-1] / close1d[-8]) - 1) * 100 if len(close1d) >= 8 and close1d[-8] else safe_float(asset.get("percent_7d"))
+    change1h = ((close1[-1] / close1[-2]) - 1) * 100 if close1[-2] else 0
+    macd1_above, macd1_rising = macd_state(close1)
+    macdD_above, macdD_rising = macd_state(close1d)
+    btc_rs = safe_float(ticker["change24"]) - btc_change
+    lower_wick = max(candle_lower_wick(c5[-1]), candle_lower_wick(c15[-1]))
+    br_checks = [
+        change7 <= BR_MIN_7D_CHANGE,
+        change1h >= BR_MIN_1H_CHANGE,
+        ticker["change24"] > 0,
+        vr1d >= BR_MIN_24H_RVOL,
+        vr1 >= BR_MIN_1H_RVOL,
+        vr4 >= BR_MIN_4H_RVOL,
+        ema15_bull,
+        macd1_rising,
+        lower_wick >= BR_MIN_LOWER_WICK,
+        rsi1 is not None and rsi1 <= BR_MAX_RSI_1H,
+        rsi4 is not None and rsi4 <= BR_MAX_RSI_4H,
+        btc_rs >= BR_MIN_BTC_RS
+    ]
+    br_score = sum(1 for x in br_checks if x)
+    br_pass = (change7 <= BR_MIN_7D_CHANGE and change1h >= BR_MIN_1H_CHANGE
+               and ticker["change24"] > 0 and ema15_bull and macd1_rising
+               and vr1 >= BR_MIN_1H_RVOL and vr4 >= BR_MIN_4H_RVOL
+               and lower_wick >= BR_MIN_LOWER_WICK and br_score >= BR_MIN_SCORE)
 
     return {
-        "symbol": symbol,
-        "name": item["name"],
-        "rank": item["rank"],
-        "price": price,
-        "score": score,
-        "fundamental": fundamental,
-        "smart": smart,
-        "structure": structure,
-        "rsi": rsi_value,
-        "vol5": vol5,
-        "vol15": vol15,
-        "vol15_valid": vol15_valid,
-        "vol15_passed": vol15_passed,
-        "support": support,
-        "near_support": near_support,
-        "fib": fib,
-        "fib_name": fib_name,
-        "entry": price,
-        "sl": stop,
-        "tp1": price + risk_per_unit * REWARD_RISK_1,
-        "tp2": price + risk_per_unit * REWARD_RISK_2,
-        "risk_pct": risk_pct,
-        "btc": btc_filter,
-        "confirmations": confirmations
+        "exchange": exchange, "pair": pair, "asset": asset, "price": price,
+        "change5": ((close5[-1]/close5[-2])-1)*100 if close5[-2] else 0,
+        "change1h": change1h, "change24": ticker["change24"], "change7": change7,
+        "vr5": vr5, "vr15": vr15, "vr1": vr1, "vr4": vr4, "vr1d": vr1d,
+        "rsi1": rsi1, "rsi4": rsi4, "rsi1d": rsi1d,
+        "ema15_bull": ema15_bull, "macd1_above": macd1_above,
+        "macd1_rising": macd1_rising, "macdD_above": macdD_above,
+        "macdD_rising": macdD_rising, "lower_wick": lower_wick,
+        "btc_rs": btc_rs, "btc_state": btc_state, "btc_dominance": btc_dominance,
+        "fundamentals": fundamentals, "flow": flow, "score": score,
+        "checks": checks, "strict_pass": strict_pass,
+        "support": support, "fib382": fib382, "entry": entry,
+        "stop": stop, "tp1": tp1, "tp2": tp2, "risk": risk,
+        "br_score": br_score, "br_pass": br_pass
     }
 
 
-# ==========================================================
-# PRICE FORMAT
-# ==========================================================
-
-def fmt_price(value):
-    if value >= 1000:
-        return f"{value:.2f}"
-
-    if value >= 1:
-        return f"{value:.5f}"
-
-    if value >= 0.01:
-        return f"{value:.6f}"
-
-    return f"{value:.8f}"
+def fmt_price(x):
+    if x >= 1000: return f"{x:,.2f}"
+    if x >= 1: return f"{x:.5f}".rstrip("0").rstrip(".")
+    if x >= 0.01: return f"{x:.6f}".rstrip("0").rstrip(".")
+    return f"{x:.8f}".rstrip("0").rstrip(".")
 
 
-# ==========================================================
-# TELEGRAM SIGNAL FORMAT
-# ==========================================================
-
-def format_signal(result):
-    smart = result["smart"]
-
-    lines = [
-        f"🚀 ALPHA PRO SCANNER {VERSION}",
-        "━━━━━━━━━━━━━━━━━━",
-        f"🪙 {result['symbol']} | CMC Rank #{result['rank']}",
-        "📌 Status: STRICT CONFIRMED SPOT BUY",
-        f"📊 Score: {result['score']}/120",
-        f"🏛 CMC Market Fundamentals: {result['fundamental']}/100",
-        f"🧠 Smart Money Proxy Score: {smart['score']}/100",
-        f"💹 Buying Pressure: {smart['pressure']}",
-        f"🐋 Large Buy/Sell Trades: {smart['large_buy']} / {smart['large_sell']}",
-        f"📈 Binance Spot CVD: {smart['cvd']}",
-        f"🏗 Market Structure: {result['structure']}",
-        f"📉 RSI (1H): {result['rsi']:.1f}",
-        f"🔊 Volume 5m/15m raw: {result['vol5']:.2f}x / {result['vol15']:.2f}x",
-        f"🔊 15m validated volume: {result['vol15_valid']:.2f}x ({result['vol15_passed']}/3 candles passed)",
-        f"🟦 BTC Market: {result['btc']}",
-        f"📍 Support: {fmt_price(result['support'])}",
-        f"📐 Fibonacci: {result['fib_name']} | {fmt_price(result['fib'])}",
-        "━━━━━━━━━━━━━━━━━━",
-        f"🟢 Reference Entry: {fmt_price(result['entry'])}",
-        f"🔴 Reference SL: {fmt_price(result['sl'])}",
-        f"🎯 TP1 (2R): {fmt_price(result['tp1'])}",
-        f"🎯 TP2 (3R): {fmt_price(result['tp2'])}",
-        f"⚠️ Estimated Risk: {result['risk_pct']:.2f}%",
-        "━━━━━━━━━━━━━━━━━━",
-        "✅ All strict confirmation conditions passed.",
-        "ℹ️ Public exchange data are estimates, not verified institutional identity.",
-        "⚠️ Not financial advice. Verify the chart before trading."
-    ]
-
-    return "\n".join(lines)
+def strict_message(d):
+    a, f = d["asset"], d["flow"]
+    return (
+        f"🟢 ALPHA PRO SCANNER V{VERSION}\\n"
+        f"🚨 STRICT BUY SIGNAL\\n"
+        f"━━━━━━━━━━━━━━━━━━\\n"
+        f"Exchange: {d['exchange']} SPOT\\n"
+        f"🪙 {a['name']} ({d['pair']}) | CMC Rank #{a['rank']}\\n"
+        f"💰 Price: {fmt_price(d['price'])}\\n"
+        f"📊 Score: {d['score']}/120\\n"
+        f"🏛 CMC Fundamentals: {d['fundamentals']}/100\\n"
+        f"🧠 Smart Money Proxy: Book {f['book']:.2f} | CVD {f['cvd']:+.2f}\\n"
+        f"🐋 Large trade proxy: Buy {f['large_buys']} / Sell {f['large_sells']}\\n"
+        f"💹 Buying Pressure: {f['pressure']}\\n"
+        f"📈 Volume 5m/15m: {d['vr5']:.2f}x / {d['vr15']:.2f}x\\n"
+        f"₿ BTC Market: {d['btc_state']}\\n"
+        f"📍 Support: {fmt_price(d['support'])}\\n"
+        f"🌀 Fib 0.382: {fmt_price(d['fib382'])}\\n"
+        f"🎯 Entry: {fmt_price(d['entry'])}\\n"
+        f"🛑 Stop Loss: {fmt_price(d['stop'])} (Risk {d['risk']:.2f}%)\\n"
+        f"🎯 TP1 (2R): {fmt_price(d['tp1'])}\\n"
+        f"🎯 TP2 (3R): {fmt_price(d['tp2'])}\\n"
+        f"━━━━━━━━━━━━━━━━━━\\n"
+        f"✅ All 12 mandatory checks passed.\\n"
+        f"⚠️ Public-data proxies only; not verified institutional activity."
+    )
 
 
-# ==========================================================
-# FILTER FAILURE ANALYTICS
-# ==========================================================
-
-def print_analytics(
-    individual_failures,
-    primary_failures,
-    near_misses,
-    scanned,
-    unavailable,
-    errors,
-    sent,
-    cooldown
-):
-    print("\n")
-    print("=" * 55)
-    print("       ALPHA PRO V5.5 FILTER ANALYTICS")
-    print("=" * 55)
-
-    print(f"Coins scanned: {scanned}")
-    print(f"Data unavailable: {unavailable}")
-    print(f"Scan errors: {errors}")
-    print(f"Strict Buy signals: {sent}")
-    print(f"Cooldown blocked: {cooldown}")
-
-    print("\n--- INDIVIDUAL FILTER FAILURE COUNT ---")
-
-    if individual_failures:
-        for name, count in individual_failures.most_common():
-            print(f"{name}: {count}")
-    else:
-        print("No filter failures recorded.")
-
-    print("\n--- PRIMARY FAILURE COUNT ---")
-
-    if primary_failures:
-        for name, count in primary_failures.most_common():
-            print(f"{name}: {count}")
-    else:
-        print("No primary failures recorded.")
-
-    print("\n--- NEAR-MISS COINS ---")
-
-    if near_misses:
-        for item in sorted(
-            near_misses,
-            key=lambda x: (
-                x["passed_count"],
-                x["score"]
-            ),
-            reverse=True
-        )[:10]:
-            print(
-                f"{item['symbol']} | "
-                f"CMC #{item['rank']} | "
-                f"Score {item['score']}/120 | "
-                f"Passed {item['passed_count']}/"
-                f"{item['total_count']} | "
-                f"Failed: {', '.join(item['failed'])}"
-            )
-    else:
-        print("No near-miss coins.")
-
-    print("=" * 55)
-    print("END FILTER ANALYTICS")
-    print("=" * 55)
+def bottom_message(d):
+    a = d["asset"]
+    btc_dom = f"{d['btc_dominance']:.2f}%" if d["btc_dominance"] is not None else "Unavailable"
+    return (
+        f"🚨 BOTTOM REVERSAL WATCH\\n"
+        f"━━━━━━━━━━━━━━━━━━\\n"
+        f"Exchange: {d['exchange']} SPOT\\n"
+        f"Pair: {d['pair']} | CMC #{a['rank']} ({a['name']})\\n"
+        f"PRICE CHANGE\\n"
+        f"5M: {d['change5']:+.2f}% | 1H: {d['change1h']:+.2f}%\\n"
+        f"24H: {d['change24']:+.2f}% | 7D: {d['change7']:+.2f}%\\n"
+        f"RELATIVE VOLUME\\n"
+        f"1H: {d['vr1']:.2f}x | 4H: {d['vr4']:.2f}x | 1D: {d['vr1d']:.2f}x\\n"
+        f"INDICATORS\\n"
+        f"EMA 15M: {'Bullish' if d['ema15_bull'] else 'Bearish'}\\n"
+        f"RSI 1H/4H/1D: {d['rsi1']:.1f}/{d['rsi4']:.1f}/{d['rsi1d']:.1f}\\n"
+        f"MACD 1H: {'Above zero' if d['macd1_above'] else 'Below zero'} + "
+        f"{'Rising' if d['macd1_rising'] else 'Falling'}\\n"
+        f"MACD 1D: {'Above zero' if d['macdD_above'] else 'Below zero'} + "
+        f"{'Rising' if d['macdD_rising'] else 'Falling'}\\n"
+        f"BTC Relative Strength: {d['btc_rs']:+.2f}%\\n"
+        f"Lower Wick: {d['lower_wick']*100:.1f}%\\n"
+        f"BTC Dominance: {btc_dom}\\n"
+        f"Confirmation Score: {d['br_score']}/12\\n"
+        f"━━━━━━━━━━━━━━━━━━\\n"
+        f"⚠️ সম্ভাব্য রিভার্সাল; নিশ্চিত Bottom নয়। Entry নেওয়ার আগে নিজে chart confirmation নাও।"
+    )
 
 
-# ==========================================================
-# MAIN
-# ==========================================================
+def can_alert(state, key):
+    last = safe_float(state.get("alerts", {}).get(key), 0)
+    return time.time() - last >= COOLDOWN_HOURS * 3600
+
+
+def mark_alert(state, key):
+    state.setdefault("alerts", {})[key] = int(time.time())
+
 
 def main():
-    print("=" * 55)
-    print(f"STARTING ALPHA PRO SCANNER {VERSION}")
-    print("=" * 55)
-
-    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        print("ERROR: Telegram secrets missing.")
+    log(f"ALPHA PRO SCANNER V{VERSION} starting...")
+    assets = get_cmc_assets()
+    if not assets:
+        log("No CMC assets; stopping.")
         return
+    btc_state, btc_change = get_btc_market()
+    btc_dominance = get_btc_dominance()
+    log(f"CMC assets={len(assets)} | BTC={btc_state} ({btc_change:+.2f}%) | BTC dominance={btc_dominance}")
 
-    if not CMC_API_KEY:
-        print("ERROR: CMC_API_KEY secret missing.")
-        return
+    state = load_json(STATE_FILE, {})
+    state.setdefault("alerts", {})
+    state.setdefault("offsets", {})
+    stats = {"scanned": 0, "errors": 0, "strict": 0, "bottom": 0, "cooldown": 0}
+    strict_failures = {}
+    bottom_failures = {}
 
-    state = load_state()
+    for exchange in ("BINANCE", "GATE"):
+        log(f"Loading {exchange} markets...")
+        valid_pairs = get_exchange_universe(exchange)
+        tickers = get_tickers(exchange)
+        markets = build_ranked_markets(assets, exchange, valid_pairs, tickers)
+        if not markets:
+            log(f"No eligible {exchange} markets.")
+            continue
 
-    listings = get_cmc_listings()
+        offset = int(state["offsets"].get(exchange, 0)) % len(markets)
+        batch = []
+        for i in range(min(BATCH_SIZE_PER_EXCHANGE, len(markets))):
+            batch.append(markets[(offset + i) % len(markets)])
+        state["offsets"][exchange] = (offset + len(batch)) % len(markets)
+        log(f"{exchange}: eligible={len(markets)}, batch={len(batch)}, offset={offset}")
 
-    if not listings:
-        print("CMC listings unavailable.")
-        return
+        for market in batch:
+            stats["scanned"] += 1
+            try:
+                d = analyze_market(exchange, market, btc_state, btc_change, btc_dominance)
+                if not d:
+                    stats["errors"] += 1
+                    continue
 
-    ticker_map = get_binance_spot_data()
+                # Filter-failure analytics: see what is blocking Strict Buy signals.
+                for check_name, passed in d["checks"].items():
+                    if not passed:
+                        strict_failures[check_name] = strict_failures.get(check_name, 0) + 1
+                br_names = [
+                    "7D pullback", "1H positive momentum", "24H positive",
+                    "1D relative volume", "1H relative volume", "4H relative volume",
+                    "15M EMA bullish", "1H MACD rising", "lower-wick confirmation",
+                    "1H RSI acceptable", "4H RSI acceptable", "BTC relative strength"
+                ]
+                br_values = [
+                    d["change7"] <= BR_MIN_7D_CHANGE,
+                    d["change1h"] >= BR_MIN_1H_CHANGE,
+                    d["change24"] > 0,
+                    d["vr1d"] >= BR_MIN_24H_RVOL,
+                    d["vr1"] >= BR_MIN_1H_RVOL,
+                    d["vr4"] >= BR_MIN_4H_RVOL,
+                    d["ema15_bull"],
+                    d["macd1_rising"],
+                    d["lower_wick"] >= BR_MIN_LOWER_WICK,
+                    d["rsi1"] is not None and d["rsi1"] <= BR_MAX_RSI_1H,
+                    d["rsi4"] is not None and d["rsi4"] <= BR_MAX_RSI_4H,
+                    d["btc_rs"] >= BR_MIN_BTC_RS
+                ]
+                for check_name, passed in zip(br_names, br_values):
+                    if not passed:
+                        bottom_failures[check_name] = bottom_failures.get(check_name, 0) + 1
 
-    if not ticker_map:
-        print("Binance Spot market data unavailable.")
-        return
+                # Each signal type has its own exchange+pair cooldown.
+                strict_key = f"STRICT:{exchange}:{d['pair']}"
+                bottom_key = f"BOTTOM:{exchange}:{d['pair']}"
 
-    markets = build_ranked_markets(
-        listings,
-        ticker_map
+                if d["strict_pass"]:
+                    if can_alert(state, strict_key):
+                        if send_telegram(strict_message(d)):
+                            mark_alert(state, strict_key)
+                            stats["strict"] += 1
+                            log(f"STRICT BUY sent: {exchange} {d['pair']}")
+                    else:
+                        stats["cooldown"] += 1
+
+                if d["br_pass"]:
+                    if can_alert(state, bottom_key):
+                        if send_telegram(bottom_message(d)):
+                            mark_alert(state, bottom_key)
+                            stats["bottom"] += 1
+                            log(f"BOTTOM REVERSAL sent: {exchange} {d['pair']}")
+                    else:
+                        stats["cooldown"] += 1
+
+            except Exception as exc:
+                stats["errors"] += 1
+                log(f"Scan error {exchange} {market.get('pair')}: {exc}")
+
+    save_json(STATE_FILE, state)
+    log(
+        "RUN SUMMARY | "
+        f"scanned={stats['scanned']} errors={stats['errors']} "
+        f"strict_buy={stats['strict']} bottom_reversal={stats['bottom']} "
+        f"cooldown_blocked={stats['cooldown']}"
     )
-
-    if not markets:
-        print("No unambiguous CMC-ranked Binance USDT Spot pairs.")
-        return
-
-    # Rotating batch
-    offset = (
-        int(state.get("batch_offset", 0))
-        % len(markets)
-    )
-
-    batch = markets[
-        offset:offset + BATCH_SIZE
-    ]
-
-    if len(batch) < BATCH_SIZE:
-        batch += markets[
-            :BATCH_SIZE - len(batch)
-        ]
-
-    state["batch_offset"] = (
-        offset + BATCH_SIZE
-    ) % len(markets)
-
-    btc_filter = btc_market_filter()
-
-    print(f"CMC assets received: {len(listings)}")
-    print(f"Binance USDT Spot matches: {len(markets)}")
-    print(f"Deep scan this run: {len(batch)}")
-    print(f"BTC Market: {btc_filter}")
-
-    sent = 0
-    errors = 0
-    unavailable = 0
-    passed_but_cooldown = 0
-
-    individual_failures = Counter()
-    primary_failures = Counter()
-    near_misses = []
-
-    scanned = 0
-
-    for index, item in enumerate(batch, 1):
-        scanned += 1
-
-        print(
-            f"\n[{index}/{len(batch)}] "
-            f"{item['symbol']} CMC #{item['rank']}"
-        )
-
-        try:
-            result = analyze_coin(
-                item,
-                btc_filter
-            )
-
-            if result is None:
-                unavailable += 1
-                print(f"DATA UNAVAILABLE: {item['symbol']}")
-                continue
-
-            if "failed" in result:
-                failed = result["failed"]
-
-                for name in failed:
-                    individual_failures[name] += 1
-
-                if failed:
-                    primary_failures[failed[0]] += 1
-
-                near_misses.append(result)
-
-                print(
-                    f"NO SIGNAL {result['symbol']}: "
-                    f"Passed {result['passed_count']}/"
-                    f"{result['total_count']} | "
-                    f"Score {result['score']}/120"
-                )
-
-                print("Failed: " + ", ".join(failed))
-                continue
-
-            # All strict conditions passed.
-            key = "STRICT_BUY:" + result["symbol"]
-
-            if not alert_allowed(key, state):
-                passed_but_cooldown += 1
-
-                print(
-                    f"BUY conditions passed but cooldown active: "
-                    f"{result['symbol']}"
-                )
-                continue
-
-            if telegram_send(format_signal(result)):
-                mark_alert(key, state)
-                sent += 1
-
-                print(
-                    f"STRICT BUY ALERT SENT: {result['symbol']}"
-                )
-            else:
-                print(
-                    f"Telegram delivery failed: {result['symbol']}"
-                )
-
-            time.sleep(REQUEST_DELAY)
-
-        except Exception as exc:
-            errors += 1
-            print(f"SCAN ERROR {item['symbol']}: {exc}")
-
-    # Analytics in GitHub Actions logs.
-    print_analytics(
-        individual_failures=individual_failures,
-        primary_failures=primary_failures,
-        near_misses=near_misses,
-        scanned=scanned,
-        unavailable=unavailable,
-        errors=errors,
-        sent=sent,
-        cooldown=passed_but_cooldown
-    )
-
-    save_state(state)
-
-    summary = (
-        f"🔒 ALPHA PRO SCANNER {VERSION}\n"
-        f"CMC rank coverage: 1-{CMC_LIMIT}\n"
-        f"CMC assets received: {len(listings)}\n"
-        f"Binance USDT Spot matches: {len(markets)}\n"
-        f"Deep scan this run: {len(batch)} coins\n"
-        f"BTC Market: {btc_filter}\n"
-        f"Strict Buy alerts sent: {sent}\n"
-        f"Passed but cooldown active: {passed_but_cooldown}\n"
-        f"Data unavailable: {unavailable}\n"
-        f"Errors: {errors}\n"
-        "Early Watch: OFF | Separate Whale Watch: OFF\n"
-        "Telegram summary: OFF\n"
-        "Filter Analytics: GitHub Actions Logs"
-    )
-
-    print("\n" + summary)
+    if strict_failures:
+        top = sorted(strict_failures.items(), key=lambda x: x[1], reverse=True)[:12]
+        log("STRICT FILTER FAILURES | " + " | ".join(f"{k}={v}" for k, v in top))
+    if bottom_failures:
+        top = sorted(bottom_failures.items(), key=lambda x: x[1], reverse=True)[:12]
+        log("BOTTOM FILTER FAILURES | " + " | ".join(f"{k}={v}" for k, v in top))
 
 
 if __name__ == "__main__":
