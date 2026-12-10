@@ -7,13 +7,13 @@ import requests
 from datetime import datetime, timezone
 
 # ============================================================
-# ALPHA PRO SCANNER V6.1
+# ALPHA PRO SCANNER V6.2
 # SMART BUY + BOTTOM REVERSAL
 # BINANCE SPOT + GATE SPOT | CMC RANK 1-800
-# NO EARLY WATCH | NO FUTURES | TELEGRAM ALERTS
+# CLOSED-CANDLE RVOL FIX | NO EARLY WATCH
 # ============================================================
 
-VERSION = "6.1"
+VERSION = "6.2"
 
 CMC_LIMIT = 800
 BATCH_SIZE_PER_EXCHANGE = 20
@@ -49,7 +49,7 @@ BR_MAX_RSI_4H = 75
 BR_MIN_BTC_RS = -1.50
 
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "AlphaProScanner/6.1"})
+SESSION.headers.update({"User-Agent": f"AlphaProScanner/{VERSION}"})
 
 
 # ============================================================
@@ -124,7 +124,6 @@ def send_telegram(message):
             timeout=REQUEST_TIMEOUT
         )
         response.raise_for_status()
-
         result = response.json()
 
         if not result.get("ok"):
@@ -352,23 +351,27 @@ def macd_state(values):
     if len(valid) < 10:
         return False, False
 
-    rising = valid[-1] > valid[-2]
-    above_zero = valid[-1] > 0
-
-    return above_zero, rising
+    return valid[-1] > 0, valid[-1] > valid[-2]
 
 
 def volume_ratio(candles, period=20):
+    # candles must contain CLOSED candles only
     if len(candles) < period + 1:
         return 0.0
 
     previous = candles[-period-1:-1]
 
+    if len(previous) != period:
+        return 0.0
+
     base = sum(
-        x["quote_volume"] for x in previous
+        safe_float(x.get("quote_volume"))
+        for x in previous
     ) / period
 
-    current = candles[-1]["quote_volume"]
+    current = safe_float(
+        candles[-1].get("quote_volume")
+    )
 
     return current / base if base > 0 else 0.0
 
@@ -470,6 +473,18 @@ def normalize_gate_klines(rows):
     return sorted(result, key=lambda x: x["time"])
 
 
+def interval_seconds(interval):
+    mapping = {
+        "5m": 300,
+        "15m": 900,
+        "1h": 3600,
+        "4h": 14400,
+        "1d": 86400
+    }
+
+    return mapping.get(interval, 0)
+
+
 def get_klines(exchange, symbol, interval, limit=100):
     if exchange == "BINANCE":
         rows = http_get(
@@ -481,18 +496,32 @@ def get_klines(exchange, symbol, interval, limit=100):
             }
         )
 
-        return normalize_binance_klines(rows)
+        candles = normalize_binance_klines(rows)
 
-    rows = http_get(
-        f"{GATE_BASE}/spot/candlesticks",
-        {
-            "currency_pair": symbol,
-            "interval": interval,
-            "limit": limit
-        }
-    )
+    else:
+        rows = http_get(
+            f"{GATE_BASE}/spot/candlesticks",
+            {
+                "currency_pair": symbol,
+                "interval": interval,
+                "limit": limit
+            }
+        )
 
-    return normalize_gate_klines(rows)
+        candles = normalize_gate_klines(rows)
+
+    seconds = interval_seconds(interval)
+
+    if not seconds:
+        return candles
+
+    now = int(time.time())
+
+    # Exclude the currently forming candle.
+    return [
+        candle for candle in candles
+        if candle["time"] + seconds <= now
+    ]
 
 
 def get_tickers(exchange):
@@ -588,6 +617,7 @@ def build_ranked_markets(assets, exchange, valid_pairs, tickers):
     for asset in assets:
         symbol = asset["symbol"]
 
+        # Skip ambiguous CMC symbols.
         if not symbol or counts.get(symbol) != 1:
             continue
 
@@ -633,6 +663,9 @@ def get_btc_market():
 
     e1 = ema(c1, 50)
     e4 = ema(c4, 50)
+
+    if e1 is None or e4 is None:
+        return "UNKNOWN", 0.0
 
     bull = c1[-1] > e1 and c4[-1] > e4
     bear = c1[-1] < e1 and c4[-1] < e4
@@ -690,12 +723,7 @@ def orderbook_and_flow(exchange, pair):
         for trade in trades or []:
             qty = safe_float(trade.get("q"))
             price = safe_float(trade.get("p"))
-
-            side = (
-                "sell" if trade.get("m")
-                else "buy"
-            )
-
+            side = "sell" if trade.get("m") else "buy"
             values.append((side, qty * price))
 
     else:
@@ -729,7 +757,6 @@ def orderbook_and_flow(exchange, pair):
             qty = safe_float(trade.get("amount"))
             price = safe_float(trade.get("price"))
             side = str(trade.get("side", "")).lower()
-
             values.append((side, qty * price))
 
     for side, value in values:
@@ -808,7 +835,10 @@ def smart_buy_score(d):
     if d["near_zone"]:
         score += 8
 
-    if d["rsi15"] is not None and MIN_RSI <= d["rsi15"] <= MAX_RSI:
+    if (
+        d["rsi15"] is not None
+        and MIN_RSI <= d["rsi15"] <= MAX_RSI
+    ):
         score += 10
 
     score += round(d["fundamentals"] * 0.10)
@@ -887,15 +917,20 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
     ema1_50 = ema(close1, 50)
     ema4_50 = ema(close4, 50)
 
-    ema15_bull = bool(ema15_20 and close15[-1] > ema15_20)
+    ema15_bull = bool(
+        ema15_20 is not None and close15[-1] > ema15_20
+    )
 
     mtf = bool(
-        ema1_50 and ema4_50 and ema15_20
+        ema1_50 is not None
+        and ema4_50 is not None
+        and ema15_20 is not None
         and close1[-1] > ema1_50
         and close4[-1] > ema4_50
         and close15[-1] > ema15_20
     )
 
+    # RVOL uses only completed candles.
     vr5 = volume_ratio(c5)
     vr15 = volume_ratio(c15)
     vr1 = volume_ratio(c1)
@@ -1031,10 +1066,7 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
     }
 
     data["smart_checks"] = smart_checks
-
-    data["smart_pass"] = (
-        all(smart_checks.values())
-    )
+    data["smart_pass"] = all(smart_checks.values())
 
     # BOTTOM REVERSAL
     data["br_score"], data["br_checks"] = bottom_score(data)
@@ -1049,6 +1081,7 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
         or reversal
     )
 
+    # In bearish BTC conditions, require stronger relative strength.
     br_btc_ok = (
         btc_state != "BEARISH"
         or btc_rs >= 1.0
@@ -1161,6 +1194,9 @@ def bottom_message(d):
         f"MACD 1H: "
         f"{'Above zero' if d['macd1_above'] else 'Below zero'} | "
         f"{'Rising' if d['macd1_rising'] else 'Falling'}\n"
+        f"MACD 1D: "
+        f"{'Above zero' if d['macdD_above'] else 'Below zero'} | "
+        f"{'Rising' if d['macdD_rising'] else 'Falling'}\n"
         f"Lower Wick: {d['lower_wick']*100:.1f}%\n"
         f"BTC Relative Strength: {d['btc_rs']:+.2f}%\n"
         f"BTC Market: {d['btc_state']}\n"
@@ -1220,7 +1256,6 @@ def main():
     )
 
     state = load_json(STATE_FILE, {})
-
     state.setdefault("alerts", {})
     state.setdefault("offsets", {})
 
