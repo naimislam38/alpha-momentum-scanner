@@ -8,10 +8,10 @@ from datetime import datetime, timezone
 # ============================================================
 # ALPHA PRO SCANNER V6.3 - PRACTICAL SIGNAL EDITION
 # BINANCE SPOT + GATE SPOT | CMC TOP 800
-# NO EARLY WATCH | SMART BUY + BOTTOM REVERSAL
+# NO EARLY WATCH | BTC-BEARISH ALTCOIN RELATIVE-STRENGTH FILTER | SMART BUY + BOTTOM REVERSAL
 # ============================================================
 
-VERSION = "6.3"
+VERSION = "6.4"
 CMC_LIMIT = 800
 BATCH_SIZE_PER_EXCHANGE = 20
 REQUEST_TIMEOUT = 15
@@ -43,7 +43,7 @@ BR_MIN_1D_RVOL = 1.00
 BR_MIN_LOWER_WICK = 0.15
 BR_MAX_RSI_1H = 75
 BR_MAX_RSI_4H = 75
-BR_MIN_BTC_RS = -1.50
+BR_MIN_BTC_RS = 1.00  # Altcoin must outperform BTC by at least 1% when BTC is bearish
 
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": f"AlphaProScanner/{VERSION}"})
@@ -562,7 +562,8 @@ def bottom_checks(data):
     # These are the actual gates used by br_pass, so analytics match decisions.
     momentum_ok = data["macd1_rising"] or data["close1_above_ema20"]
     candle_ok = data["lower_wick"] >= BR_MIN_LOWER_WICK or data["reversal"]
-    btc_ok = data["btc_state"] != "BEARISH" or data["btc_rs"] >= 1.0
+    btc_ok = (data["btc_state"] in ("BULLISH", "NEUTRAL") or
+               (data["btc_state"] == "BEARISH" and data["btc_rs"] >= BR_MIN_BTC_RS))
 
     checks = {
         "7D pullback": data["change7"] <= BR_MIN_7D_CHANGE,
@@ -663,7 +664,10 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
         "Bullish structure or reversal": structure or reversal,
         "Positive CVD": flow["cvd"] >= MIN_CVD_RATIO,
         "Book ratio >=0.45": flow["book"] >= MIN_BOOK_RATIO,
-        "BTC not bearish": btc_state in ("BULLISH", "NEUTRAL"),
+        "BTC regime / altcoin relative strength": (
+            btc_state in ("BULLISH", "NEUTRAL") or
+            (btc_state == "BEARISH" and btc_rs >= BR_MIN_BTC_RS)
+        ),
         "RSI acceptable": rsi15 is not None and MIN_RSI <= rsi15 <= MAX_RSI,
         "Stop risk <=4%": risk <= MAX_RISK_PERCENT,
         "15m EMA bullish": ema15_bull
@@ -681,7 +685,8 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
         lower_wick >= BR_MIN_LOWER_WICK or reversal,
         rsi1 is not None and rsi1 <= BR_MAX_RSI_1H,
         rsi4 is not None and rsi4 <= BR_MAX_RSI_4H,
-        (btc_state != "BEARISH" or btc_rs >= 1.0),
+        (btc_state in ("BULLISH", "NEUTRAL") or
+         (btc_state == "BEARISH" and btc_rs >= BR_MIN_BTC_RS)),
         flow["cvd"] > 0
     ])
     data["br_checks"] = bottom_checks(data)
@@ -703,7 +708,7 @@ def strict_message(data):
         f"🐋 Large Trades: Buy {flow['large_buys']} / Sell {flow['large_sells']}\n"
         f"💹 Buying Pressure: {flow['pressure']}\n"
         f"📊 Volume 5m/15m: {data['vr5']:.2f}x / {data['vr15']:.2f}x\n"
-        f"📉 RSI 15m: {fmt_indicator(data['rsi15'])}\nBTC Market: {data['btc_state']}\n"
+        f"📉 RSI 15m: {fmt_indicator(data['rsi15'])}\nBTC Market: {data['btc_state']} | Alt/BTC RS: {data['btc_rs']:+.2f}%\n"
         f"Market Structure: {'Bullish' if data['structure'] else 'Not confirmed'}\n"
         f"📍 Support: {fmt_price(data['support'])}\n🌀 Fib 0.382: {fmt_price(data['fib382'])}\n"
         f"━━━━━━━━━━━━━━━━━━\n🎯 Entry: {fmt_price(data['entry'])}\n"
@@ -731,7 +736,7 @@ def bottom_message(data):
         f"MACD 1H: {'Above zero' if data['macd1_above'] else 'Below zero'} | "
         f"{'Rising' if data['macd1_rising'] else 'Falling'}\n"
         f"Lower Wick: {data['lower_wick']*100:.1f}%\nBTC Relative Strength: {data['btc_rs']:+.2f}%\n"
-        f"BTC Market: {data['btc_state']}\nBTC Dominance: {dominance}\n"
+        f"BTC Market: {data['btc_state']}\nBTC Relative Strength: {data['btc_rs']:+.2f}%\nBTC Dominance: {dominance}\n"
         f"Confirmation Score: {data['br_score']}/12\n━━━━━━━━━━━━━━━━━━\n"
         f"🎯 Entry: {fmt_price(data['entry'])}\n🛑 Stop Loss: {fmt_price(data['stop'])}\n"
         f"Risk: {data['risk']:.2f}%\n🎯 TP1 (2R): {fmt_price(data['tp1'])}\n"
