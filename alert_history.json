@@ -22,7 +22,7 @@
     "PREPUMP:BINANCE:RADUSDT": 1798733017
   },
   "offsets": {
-    "BINANCE": 280,
-    "GATE": 280
+    "BINANCE": 300,
+    "GATE": 300
   }
 }
