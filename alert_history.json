@@ -20,7 +20,7 @@
     "PREPUMP:BINANCE:BERAUSDT": 1798724106
   },
   "offsets": {
-    "BINANCE": 160,
-    "GATE": 160
+    "BINANCE": 180,
+    "GATE": 180
   }
 }
