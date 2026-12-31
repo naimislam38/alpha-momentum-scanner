@@ -1,0 +1,9 @@
+{
+  "alerts": {
+    "PREPUMP:GATE:MAGMA_USDT": 1798706117
+  },
+  "offsets": {
+    "BINANCE": 20,
+    "GATE": 20
+  }
+}

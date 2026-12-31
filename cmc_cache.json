@@ -1,0 +1,7205 @@
+{
+  "timestamp": 1798706066,
+  "assets": [
+    {
+      "rank": 1,
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "market_cap": 1028103384538.0475,
+      "volume_24h": 27983594605.584286,
+      "percent_7d": 6.127970155477,
+      "percent_30d": -15.972691590323
+    },
+    {
+      "rank": 2,
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "market_cap": 200498105753.47992,
+      "volume_24h": 9603367177.143274,
+      "percent_7d": 4.681247834705,
+      "percent_30d": -3.593474566797
+    },
+    {
+      "rank": 3,
+      "name": "Tether USDt",
+      "symbol": "USDT",
+      "market_cap": 169276837071.8401,
+      "volume_24h": 49478304173.319725,
+      "percent_7d": -0.003290132291,
+      "percent_30d": -0.004034853426
+    },
+    {
+      "rank": 4,
+      "name": "USDC",
+      "symbol": "USDC",
+      "market_cap": 68941138794.81845,
+      "volume_24h": 13558356808.247042,
+      "percent_7d": -0.003849091673,
+      "percent_30d": 0.002599236655
+    },
+    {
+      "rank": 5,
+      "name": "BNB",
+      "symbol": "BNB",
+      "market_cap": 62468853728.82908,
+      "volume_24h": 804989831.8754922,
+      "percent_7d": 2.516528836514,
+      "percent_30d": -15.532958103787
+    },
+    {
+      "rank": 6,
+      "name": "XRP",
+      "symbol": "XRP",
+      "market_cap": 48686352556.98733,
+      "volume_24h": 1352863706.5920138,
+      "percent_7d": -3.63375518528,
+      "percent_30d": -19.763598920579
+    },
+    {
+      "rank": 7,
+      "name": "Solana",
+      "symbol": "SOL",
+      "market_cap": 36347048332.70083,
+      "volume_24h": 2180326309.6266017,
+      "percent_7d": 1.015564261227,
+      "percent_30d": -16.704120655098
+    },
+    {
+      "rank": 8,
+      "name": "TRON",
+      "symbol": "TRX",
+      "market_cap": 27183260810.925343,
+      "volume_24h": 209276130.09840915,
+      "percent_7d": 0.120779084825,
+      "percent_30d": -1.252056698122
+    },
+    {
+      "rank": 9,
+      "name": "Zcash",
+      "symbol": "ZEC",
+      "market_cap": 17822806435.31058,
+      "volume_24h": 1354802709.209912,
+      "percent_7d": 43.25789304892,
+      "percent_30d": 24.605202516888
+    },
+    {
+      "rank": 10,
+      "name": "Hyperliquid",
+      "symbol": "HYPE",
+      "market_cap": 17384952885.285156,
+      "volume_24h": 964053422.3978659,
+      "percent_7d": -0.067997259284,
+      "percent_30d": 1.217823542057
+    },
+    {
+      "rank": 11,
+      "name": "UNUS SED LEO",
+      "symbol": "LEO",
+      "market_cap": 8309231494.31793,
+      "volume_24h": 1137874.0102070207,
+      "percent_7d": 1.346312783785,
+      "percent_30d": -3.02986429336
+    },
+    {
+      "rank": 12,
+      "name": "Dogecoin",
+      "symbol": "DOGE",
+      "market_cap": 7569023557.269791,
+      "volume_24h": 395089319.98547953,
+      "percent_7d": -4.84025948458,
+      "percent_30d": -18.511818992992
+    },
+    {
+      "rank": 13,
+      "name": "Monero",
+      "symbol": "XMR",
+      "market_cap": 7550104591.970948,
+      "volume_24h": 44647814.01487436,
+      "percent_7d": 7.133246792481,
+      "percent_30d": 2.702916108246
+    },
+    {
+      "rank": 14,
+      "name": "Chainlink",
+      "symbol": "LINK",
+      "market_cap": 6013348097.245104,
+      "volume_24h": 163157416.98639405,
+      "percent_7d": -1.750519179464,
+      "percent_30d": -17.16404898928
+    },
+    {
+      "rank": 15,
+      "name": "Ethena USDe",
+      "symbol": "USDE",
+      "market_cap": 5408958270.862948,
+      "volume_24h": 41105828.45130333,
+      "percent_7d": -0.015680478627,
+      "percent_30d": -0.021272632041
+    },
+    {
+      "rank": 16,
+      "name": "Cardano",
+      "symbol": "ADA",
+      "market_cap": 4777242784.880508,
+      "volume_24h": 357251013.1413363,
+      "percent_7d": -0.727870629595,
+      "percent_30d": -13.662022738814
+    },
+    {
+      "rank": 17,
+      "name": "Canton",
+      "symbol": "CC",
+      "market_cap": 4284670045.7693863,
+      "volume_24h": 43490500.40125781,
+      "percent_7d": 29.231772892986,
+      "percent_30d": 38.827942655
+    },
+    {
+      "rank": 18,
+      "name": "Dai",
+      "symbol": "DAI",
+      "market_cap": 4274647006.1729436,
+      "volume_24h": 7904670.586934833,
+      "percent_7d": 0.011083719694,
+      "percent_30d": -0.000232803835
+    },
+    {
+      "rank": 19,
+      "name": "Stellar",
+      "symbol": "XLM",
+      "market_cap": 3899775816.6111274,
+      "volume_24h": 127033820.94228946,
+      "percent_7d": -6.831464116466,
+      "percent_30d": -12.311451237492
+    },
+    {
+      "rank": 20,
+      "name": "Bitcoin Cash",
+      "symbol": "BCH",
+      "market_cap": 3859782659.310787,
+      "volume_24h": 110111724.44411045,
+      "percent_7d": 4.245617959088,
+      "percent_30d": -10.846911788966
+    },
+    {
+      "rank": 21,
+      "name": "NEAR Protocol",
+      "symbol": "NEAR",
+      "market_cap": 3442457237.6409407,
+      "volume_24h": 696036761.6280031,
+      "percent_7d": 15.838456753384,
+      "percent_30d": -19.486701789794
+    },
+    {
+      "rank": 22,
+      "name": "Litecoin",
+      "symbol": "LTC",
+      "market_cap": 3244653702.935882,
+      "volume_24h": 181992262.3429479,
+      "percent_7d": -2.383626321303,
+      "percent_30d": -3.933435621524
+    },
+    {
+      "rank": 23,
+      "name": "Ripple USD",
+      "symbol": "RLUSD",
+      "market_cap": 3124522750.4435077,
+      "volume_24h": 447219149.50089556,
+      "percent_7d": -0.024039422389,
+      "percent_30d": -0.029284859692
+    },
+    {
+      "rank": 24,
+      "name": "Uniswap",
+      "symbol": "UNI",
+      "market_cap": 3058327051.603676,
+      "volume_24h": 338825341.174228,
+      "percent_7d": 9.033688375894,
+      "percent_30d": 0.278994161
+    },
+    {
+      "rank": 25,
+      "name": "Tether Gold",
+      "symbol": "XAUT",
+      "market_cap": 2663371857.5889854,
+      "volume_24h": 180470085.45090303,
+      "percent_7d": -2.204706674818,
+      "percent_30d": -2.275502232908
+    },
+    {
+      "rank": 26,
+      "name": "Avalanche",
+      "symbol": "AVAX",
+      "market_cap": 2557441403.508955,
+      "volume_24h": 124772645.2029319,
+      "percent_7d": -3.737948368777,
+      "percent_30d": -13.581806030069
+    },
+    {
+      "rank": 27,
+      "name": "Global Dollar",
+      "symbol": "USDG",
+      "market_cap": 2537601098.854245,
+      "volume_24h": 165330780.2351824,
+      "percent_7d": 0.022688446991,
+      "percent_30d": -0.004901118216
+    },
+    {
+      "rank": 28,
+      "name": "PayPal USD",
+      "symbol": "PYUSD",
+      "market_cap": 2491068398.838002,
+      "volume_24h": 48287478.36885083,
+      "percent_7d": 0.00693608259,
+      "percent_30d": 0.000420588816
+    },
+    {
+      "rank": 29,
+      "name": "Sui",
+      "symbol": "SUI",
+      "market_cap": 2357640519.9804845,
+      "volume_24h": 316698483.4627437,
+      "percent_7d": -2.460185816243,
+      "percent_30d": -16.309266322375
+    },
+    {
+      "rank": 30,
+      "name": "Gram (prev. Toncoin)",
+      "symbol": "GRAM",
+      "market_cap": 2061940126.7005801,
+      "volume_24h": 60096745.42308195,
+      "percent_7d": -4.210797916474,
+      "percent_30d": -28.34974696704
+    },
+    {
+      "rank": 31,
+      "name": "Hedera",
+      "symbol": "HBAR",
+      "market_cap": 2024102836.5606263,
+      "volume_24h": 67747197.43222111,
+      "percent_7d": -2.130906822715,
+      "percent_30d": -12.572220544674
+    },
+    {
+      "rank": 32,
+      "name": "World Liberty Financial USD",
+      "symbol": "USD1",
+      "market_cap": 1945614214.3741245,
+      "volume_24h": 380183190.16516143,
+      "percent_7d": 0.021309025985,
+      "percent_30d": -0.000474890067
+    },
+    {
+      "rank": 33,
+      "name": "OKB",
+      "symbol": "OKB",
+      "market_cap": 1931204700.6634388,
+      "volume_24h": 24351641.53142813,
+      "percent_7d": 10.96580715565,
+      "percent_30d": 5.49144560805
+    },
+    {
+      "rank": 34,
+      "name": "United Stables",
+      "symbol": "U",
+      "market_cap": 1841563693.735492,
+      "volume_24h": 216142604.68234664,
+      "percent_7d": -0.04857671818,
+      "percent_30d": 0.027195043129
+    },
+    {
+      "rank": 35,
+      "name": "Venice Token",
+      "symbol": "VVV",
+      "market_cap": 1830150847.2190332,
+      "volume_24h": 78895008.65523891,
+      "percent_7d": 8.647937401592,
+      "percent_30d": 40.666265801779
+    },
+    {
+      "rank": 36,
+      "name": "Bittensor",
+      "symbol": "TAO",
+      "market_cap": 1811019637.6567807,
+      "volume_24h": 333249383.66237825,
+      "percent_7d": -9.819590706218,
+      "percent_30d": -16.120141162771
+    },
+    {
+      "rank": 37,
+      "name": "Shiba Inu",
+      "symbol": "SHIB",
+      "market_cap": 1811843021.7468698,
+      "volume_24h": 49349326.119495556,
+      "percent_7d": -4.69073075228,
+      "percent_30d": -17.246510807335
+    },
+    {
+      "rank": 38,
+      "name": "Ethena",
+      "symbol": "ENA",
+      "market_cap": 1717784993.1155653,
+      "volume_24h": 334559140.9112033,
+      "percent_7d": -3.48348100979,
+      "percent_30d": 18.405252439177
+    },
+    {
+      "rank": 39,
+      "name": "Cronos",
+      "symbol": "CRO",
+      "market_cap": 1693024434.1279655,
+      "volume_24h": 4113535.0682204687,
+      "percent_7d": -2.287800255282,
+      "percent_30d": -17.920413522759
+    },
+    {
+      "rank": 40,
+      "name": "Pump.fun",
+      "symbol": "PUMP",
+      "market_cap": 1618509388.9656198,
+      "volume_24h": 166178583.18630996,
+      "percent_7d": 23.039081461653,
+      "percent_30d": 23.564306559912
+    },
+    {
+      "rank": 41,
+      "name": "Pepe",
+      "symbol": "PEPE",
+      "market_cap": 1609814395.6904576,
+      "volume_24h": 223176713.68509138,
+      "percent_7d": -1.144816816845,
+      "percent_30d": 6.886497401243
+    },
+    {
+      "rank": 42,
+      "name": "PAX Gold",
+      "symbol": "PAXG",
+      "market_cap": 1533800454.7873294,
+      "volume_24h": 91330623.72932589,
+      "percent_7d": -2.236751462907,
+      "percent_30d": -2.487420861721
+    },
+    {
+      "rank": 43,
+      "name": "Aave",
+      "symbol": "AAVE",
+      "market_cap": 1497684208.0786207,
+      "volume_24h": 138503589.1682595,
+      "percent_7d": 3.478271612722,
+      "percent_30d": -0.210780478927
+    },
+    {
+      "rank": 44,
+      "name": "USDD",
+      "symbol": "USDD",
+      "market_cap": 1470965356.5809336,
+      "volume_24h": 8054883.567786775,
+      "percent_7d": 0.008893309241,
+      "percent_30d": 0.12679452882
+    },
+    {
+      "rank": 45,
+      "name": "JUST",
+      "symbol": "JST",
+      "market_cap": 1434643532.6880057,
+      "volume_24h": 26751671.02888787,
+      "percent_7d": 5.969356249462,
+      "percent_30d": 10.92056529063
+    },
+    {
+      "rank": 46,
+      "name": "Quant",
+      "symbol": "QNT",
+      "market_cap": 1423120107.2768376,
+      "volume_24h": 44956538.964868225,
+      "percent_7d": -1.870937247432,
+      "percent_30d": -18.090362626875
+    },
+    {
+      "rank": 47,
+      "name": "Pieverse",
+      "symbol": "PIEVERSE",
+      "market_cap": 1232334754.9680157,
+      "volume_24h": 50629367.162416585,
+      "percent_7d": 2.032952044755,
+      "percent_30d": 25.703825327412
+    },
+    {
+      "rank": 48,
+      "name": "Aster",
+      "symbol": "ASTER",
+      "market_cap": 1092030917.8791625,
+      "volume_24h": 35416894.78366318,
+      "percent_7d": -0.943538343548,
+      "percent_30d": -16.727781966371
+    },
+    {
+      "rank": 49,
+      "name": "Algorand",
+      "symbol": "ALGO",
+      "market_cap": 1065807563.0228081,
+      "volume_24h": 134940897.633325,
+      "percent_7d": 7.070475789905,
+      "percent_30d": 45.945731890056
+    },
+    {
+      "rank": 50,
+      "name": "Morpho",
+      "symbol": "MORPHO",
+      "market_cap": 1056516874.2580405,
+      "volume_24h": 14427708.00842016,
+      "percent_7d": 2.095732361069,
+      "percent_30d": -1.63500670263
+    },
+    {
+      "rank": 51,
+      "name": "Sky",
+      "symbol": "SKY",
+      "market_cap": 1028927382.8254415,
+      "volume_24h": 22524786.2182244,
+      "percent_7d": -1.720066630814,
+      "percent_30d": -14.431012518593
+    },
+    {
+      "rank": 52,
+      "name": "MemeCore",
+      "symbol": "M",
+      "market_cap": 1018330707.8339097,
+      "volume_24h": 3784385.387656673,
+      "percent_7d": -10.947592106578,
+      "percent_30d": -40.051990318441
+    },
+    {
+      "rank": 53,
+      "name": "Worldcoin",
+      "symbol": "WLD",
+      "market_cap": 988887994.5686778,
+      "volume_24h": 132024604.64567181,
+      "percent_7d": -2.529576191464,
+      "percent_30d": 3.442129976389
+    },
+    {
+      "rank": 54,
+      "name": "Polkadot",
+      "symbol": "DOT",
+      "market_cap": 939310732.0727593,
+      "volume_24h": 58559635.44541552,
+      "percent_7d": -3.553581550274,
+      "percent_30d": -18.324395484014
+    },
+    {
+      "rank": 55,
+      "name": "Bitget Token",
+      "symbol": "BGB",
+      "market_cap": 855498539.7715304,
+      "volume_24h": 5576162.121744605,
+      "percent_7d": -0.515697394226,
+      "percent_30d": -18.905558400197
+    },
+    {
+      "rank": 56,
+      "name": "Internet Computer",
+      "symbol": "ICP",
+      "market_cap": 818586601.8054435,
+      "volume_24h": 40634783.69097115,
+      "percent_7d": 0.333525435689,
+      "percent_30d": -26.109325485442
+    },
+    {
+      "rank": 57,
+      "name": "Ethereum Classic",
+      "symbol": "ETC",
+      "market_cap": 770283852.1308292,
+      "volume_24h": 25499794.033513118,
+      "percent_7d": -3.141375132813,
+      "percent_30d": -16.144205036941
+    },
+    {
+      "rank": 58,
+      "name": "Midnight",
+      "symbol": "NIGHT",
+      "market_cap": 730235917.5963538,
+      "volume_24h": 21058598.377856124,
+      "percent_7d": 16.469685120745,
+      "percent_30d": -15.184735723846
+    },
+    {
+      "rank": 59,
+      "name": "Arbitrum",
+      "symbol": "ARB",
+      "market_cap": 717768775.4238265,
+      "volume_24h": 94008949.48031406,
+      "percent_7d": -10.980607028222,
+      "percent_30d": -14.424063395894
+    },
+    {
+      "rank": 60,
+      "name": "Ondo",
+      "symbol": "ONDO",
+      "market_cap": 704529345.0036579,
+      "volume_24h": 89269709.41593514,
+      "percent_7d": -12.896487996628,
+      "percent_30d": -48.978129230869
+    },
+    {
+      "rank": 61,
+      "name": "Jupiter",
+      "symbol": "JUP",
+      "market_cap": 681050552.0513047,
+      "volume_24h": 20460340.968241222,
+      "percent_7d": 1.028035000875,
+      "percent_30d": -18.236688920255
+    },
+    {
+      "rank": 62,
+      "name": "GateToken",
+      "symbol": "GT",
+      "market_cap": 661673079.4629552,
+      "volume_24h": 6267051.621308066,
+      "percent_7d": 0.293146174682,
+      "percent_30d": -12.535224185081
+    },
+    {
+      "rank": 63,
+      "name": "Pi",
+      "symbol": "PI",
+      "market_cap": 653901313.2194561,
+      "volume_24h": 2884140.1089880574,
+      "percent_7d": 4.51123836328,
+      "percent_30d": 15.474444098822
+    },
+    {
+      "rank": 64,
+      "name": "Starknet",
+      "symbol": "STRK",
+      "market_cap": 653596569.8086104,
+      "volume_24h": 427635837.7731505,
+      "percent_7d": 39.649053600662,
+      "percent_30d": 183.399676290938
+    },
+    {
+      "rank": 65,
+      "name": "Lighter",
+      "symbol": "LIT",
+      "market_cap": 620015208.0646995,
+      "volume_24h": 62883745.68899698,
+      "percent_7d": 3.20652223081,
+      "percent_30d": -15.177160476064
+    },
+    {
+      "rank": 66,
+      "name": "Mantle",
+      "symbol": "MNT",
+      "market_cap": 614852230.0606155,
+      "volume_24h": 13230847.561407005,
+      "percent_7d": -6.014049477913,
+      "percent_30d": -52.939255953502
+    },
+    {
+      "rank": 67,
+      "name": "Kaspa",
+      "symbol": "KAS",
+      "market_cap": 613171887.8787782,
+      "volume_24h": 7352352.952588144,
+      "percent_7d": -5.417595374155,
+      "percent_30d": -17.103110560452
+    },
+    {
+      "rank": 68,
+      "name": "Polygon (prev. MATIC)",
+      "symbol": "POL",
+      "market_cap": 608886157.8031768,
+      "volume_24h": 55000477.937664405,
+      "percent_7d": 0.286648317479,
+      "percent_30d": -23.867874295733
+    },
+    {
+      "rank": 69,
+      "name": "\u5e01\u5b89\u4eba\u751f",
+      "symbol": "\u5e01\u5b89\u4eba\u751f",
+      "market_cap": 581371795.6178701,
+      "volume_24h": 6777766.5106321,
+      "percent_7d": 9.538212527062,
+      "percent_30d": 25.529944180874
+    },
+    {
+      "rank": 70,
+      "name": "Render",
+      "symbol": "RENDER",
+      "market_cap": 573242292.7462146,
+      "volume_24h": 18422804.735362187,
+      "percent_7d": -2.371866059221,
+      "percent_30d": -21.206289011209
+    },
+    {
+      "rank": 71,
+      "name": "Cosmos",
+      "symbol": "ATOM",
+      "market_cap": 548804104.3557259,
+      "volume_24h": 27251002.981058642,
+      "percent_7d": 6.126579544802,
+      "percent_30d": -14.398447330775
+    },
+    {
+      "rank": 72,
+      "name": "XDC Network",
+      "symbol": "XDC",
+      "market_cap": 525913894.0994771,
+      "volume_24h": 5579855.6543072155,
+      "percent_7d": -5.328998346056,
+      "percent_30d": -8.467890641599
+    },
+    {
+      "rank": 73,
+      "name": "Injective",
+      "symbol": "INJ",
+      "market_cap": 524449646.54551333,
+      "volume_24h": 58232327.3002474,
+      "percent_7d": 0.495882710249,
+      "percent_30d": -15.050555356338
+    },
+    {
+      "rank": 74,
+      "name": "TrueUSD",
+      "symbol": "TUSD",
+      "market_cap": 493694826.21305937,
+      "volume_24h": 14139277.228607962,
+      "percent_7d": -0.045535356889,
+      "percent_30d": -0.005132217671
+    },
+    {
+      "rank": 75,
+      "name": "Pancake",
+      "symbol": "CAKE",
+      "market_cap": 483843238.709831,
+      "volume_24h": 17493700.40444311,
+      "percent_7d": 3.506659072694,
+      "percent_30d": -2.381708175861
+    },
+    {
+      "rank": 76,
+      "name": "LayerZero",
+      "symbol": "ZRO",
+      "market_cap": 483505075.8733255,
+      "volume_24h": 51184620.19552799,
+      "percent_7d": -5.766996580383,
+      "percent_30d": -48.032447026053
+    },
+    {
+      "rank": 77,
+      "name": "Dash",
+      "symbol": "DASH",
+      "market_cap": 466942434.5932623,
+      "volume_24h": 95575124.40310442,
+      "percent_7d": 23.596461821516,
+      "percent_30d": -0.448991914543
+    },
+    {
+      "rank": 78,
+      "name": "EURC",
+      "symbol": "EURC",
+      "market_cap": 428003110.8856309,
+      "volume_24h": 46141906.03712836,
+      "percent_7d": -0.934071454938,
+      "percent_30d": -3.069826328842
+    },
+    {
+      "rank": 79,
+      "name": "KuCoin Token",
+      "symbol": "KCS",
+      "market_cap": 413870908.7984934,
+      "volume_24h": 1469703.3866700893,
+      "percent_7d": 15.928081685134,
+      "percent_30d": -51.045630189831
+    },
+    {
+      "rank": 80,
+      "name": "Filecoin",
+      "symbol": "FIL",
+      "market_cap": 394812284.4116551,
+      "volume_24h": 45332606.01498539,
+      "percent_7d": 1.669156651074,
+      "percent_30d": -13.19119351078
+    },
+    {
+      "rank": 81,
+      "name": "BitTorrent [New]",
+      "symbol": "BTT",
+      "market_cap": 378102714.7793666,
+      "volume_24h": 16343352.935772171,
+      "percent_7d": -0.934254273804,
+      "percent_30d": 28.957612086661
+    },
+    {
+      "rank": 82,
+      "name": "Aero",
+      "symbol": "AERO",
+      "market_cap": 370825313.1061333,
+      "volume_24h": 70390220.55031058,
+      "percent_7d": 10.540100212211,
+      "percent_30d": 7.335225177346
+    },
+    {
+      "rank": 83,
+      "name": "Raydium",
+      "symbol": "RAY",
+      "market_cap": 361562725.41102004,
+      "volume_24h": 22647440.289349932,
+      "percent_7d": 4.877580152748,
+      "percent_30d": 0.604653955631
+    },
+    {
+      "rank": 84,
+      "name": "Stacks",
+      "symbol": "STX",
+      "market_cap": 354163100.4352517,
+      "volume_24h": 12296691.653737117,
+      "percent_7d": 0.676809545255,
+      "percent_30d": -30.033870806272
+    },
+    {
+      "rank": 85,
+      "name": "VeChain",
+      "symbol": "VET",
+      "market_cap": 343882772.6907176,
+      "volume_24h": 15575588.986162417,
+      "percent_7d": -7.13287685785,
+      "percent_30d": -14.093207743039
+    },
+    {
+      "rank": 86,
+      "name": "Nexo",
+      "symbol": "NEXO",
+      "market_cap": 332243537.3173898,
+      "volume_24h": 3598219.0519523127,
+      "percent_7d": -0.575220878713,
+      "percent_30d": -15.936465614524
+    },
+    {
+      "rank": 87,
+      "name": "Flare",
+      "symbol": "FLR",
+      "market_cap": 328175877.9494397,
+      "volume_24h": 3368196.1369071286,
+      "percent_7d": -6.914906078368,
+      "percent_30d": -24.844310909626
+    },
+    {
+      "rank": 88,
+      "name": "Pyth Network",
+      "symbol": "PYTH",
+      "market_cap": 325714858.15007263,
+      "volume_24h": 15699840.455833934,
+      "percent_7d": -1.50713799039,
+      "percent_30d": -13.315722538264
+    },
+    {
+      "rank": 89,
+      "name": "ether.fi",
+      "symbol": "ETHFI",
+      "market_cap": 322771722.5580813,
+      "volume_24h": 21683800.078884605,
+      "percent_7d": -6.148745962175,
+      "percent_30d": -24.984342414103
+    },
+    {
+      "rank": 90,
+      "name": "Aptos",
+      "symbol": "APT",
+      "market_cap": 298931143.7511252,
+      "volume_24h": 21672710.898860887,
+      "percent_7d": -5.782003926568,
+      "percent_30d": -13.373615950333
+    },
+    {
+      "rank": 91,
+      "name": "Bitcoin SV",
+      "symbol": "BSV",
+      "market_cap": 284610716.3713593,
+      "volume_24h": 9132587.652717572,
+      "percent_7d": 0.669545638668,
+      "percent_30d": -1.641435088581
+    },
+    {
+      "rank": 92,
+      "name": "OFFICIAL TRUMP",
+      "symbol": "TRUMP",
+      "market_cap": 282921374.5968748,
+      "volume_24h": 53285967.75055362,
+      "percent_7d": -0.158444648232,
+      "percent_30d": -1.6311741657
+    },
+    {
+      "rank": 93,
+      "name": "SPX6900",
+      "symbol": "SPX",
+      "market_cap": 265671645.5905711,
+      "volume_24h": 7618505.495660672,
+      "percent_7d": 11.339859593095,
+      "percent_30d": 1.872198492582
+    },
+    {
+      "rank": 94,
+      "name": "Celestia",
+      "symbol": "TIA",
+      "market_cap": 253470894.89266485,
+      "volume_24h": 19081683.015365362,
+      "percent_7d": 3.855169806383,
+      "percent_30d": -24.648244812384
+    },
+    {
+      "rank": 95,
+      "name": "Sun [New]",
+      "symbol": "SUN",
+      "market_cap": 251851417.23122653,
+      "volume_24h": 8962370.173152601,
+      "percent_7d": 0.002815722447,
+      "percent_30d": -6.698171033969
+    },
+    {
+      "rank": 96,
+      "name": "Monad",
+      "symbol": "MON",
+      "market_cap": 250242805.10526246,
+      "volume_24h": 29993839.148826677,
+      "percent_7d": 7.395778720262,
+      "percent_30d": 1.985595637703
+    },
+    {
+      "rank": 97,
+      "name": "First Digital USD",
+      "symbol": "FDUSD",
+      "market_cap": 248635871.31660268,
+      "volume_24h": 75324304.9186682,
+      "percent_7d": -0.075109834468,
+      "percent_30d": 0.116808052594
+    },
+    {
+      "rank": 98,
+      "name": "Sei",
+      "symbol": "SEI",
+      "market_cap": 247679588.40836385,
+      "volume_24h": 23575126.583146673,
+      "percent_7d": 0.747804922946,
+      "percent_30d": -15.134845830015
+    },
+    {
+      "rank": 99,
+      "name": "Pudgy Penguins",
+      "symbol": "PENGU",
+      "market_cap": 228366615.16604963,
+      "volume_24h": 62660238.04872262,
+      "percent_7d": 9.237498255649,
+      "percent_30d": -18.88828217895
+    },
+    {
+      "rank": 100,
+      "name": "Stable",
+      "symbol": "STABLE",
+      "market_cap": 222180586.7361141,
+      "volume_24h": 6055423.858300968,
+      "percent_7d": 0.35117922624,
+      "percent_30d": -47.988057515567
+    },
+    {
+      "rank": 101,
+      "name": "Tezos",
+      "symbol": "XTZ",
+      "market_cap": 219208692.9426729,
+      "volume_24h": 6980442.1129892375,
+      "percent_7d": 6.179047254604,
+      "percent_30d": -12.163762142054
+    },
+    {
+      "rank": 102,
+      "name": "Curve DAO Token",
+      "symbol": "CRV",
+      "market_cap": 214871753.2530899,
+      "volume_24h": 23035734.534254644,
+      "percent_7d": 0.658181557976,
+      "percent_30d": -22.470147358188
+    },
+    {
+      "rank": 103,
+      "name": "Sentient",
+      "symbol": "SENT",
+      "market_cap": 202163395.35381386,
+      "volume_24h": 12630462.124464119,
+      "percent_7d": -1.534879453686,
+      "percent_30d": 9.038705629468
+    },
+    {
+      "rank": 104,
+      "name": "Virtuals Protocol",
+      "symbol": "VIRTUAL",
+      "market_cap": 201100908.59208944,
+      "volume_24h": 41476143.682335995,
+      "percent_7d": -2.70644781559,
+      "percent_30d": -15.373013451574
+    },
+    {
+      "rank": 105,
+      "name": "Kite",
+      "symbol": "KITE",
+      "market_cap": 197053056.19503266,
+      "volume_24h": 13923848.024381706,
+      "percent_7d": 6.802517234325,
+      "percent_30d": -42.584541113468
+    },
+    {
+      "rank": 106,
+      "name": "Beam",
+      "symbol": "BEAM",
+      "market_cap": 192238943.34220162,
+      "volume_24h": 3139486.67592575,
+      "percent_7d": -6.302872488936,
+      "percent_30d": 2.333156861237
+    },
+    {
+      "rank": 107,
+      "name": "Artificial Superintelligence Alliance",
+      "symbol": "FET",
+      "market_cap": 190265149.93660253,
+      "volume_24h": 51155829.80218814,
+      "percent_7d": -9.260570269184,
+      "percent_30d": -39.719939282795
+    },
+    {
+      "rank": 108,
+      "name": "Terra Classic",
+      "symbol": "LUNC",
+      "market_cap": 187698902.97260374,
+      "volume_24h": 10706789.622875541,
+      "percent_7d": -7.039463368517,
+      "percent_30d": -28.030304695804
+    },
+    {
+      "rank": 109,
+      "name": "Lido DAO",
+      "symbol": "LDO",
+      "market_cap": 186732990.1254645,
+      "volume_24h": 30436913.12741475,
+      "percent_7d": 2.375265529045,
+      "percent_30d": -5.564936008258
+    },
+    {
+      "rank": 110,
+      "name": "Gnosis",
+      "symbol": "GNO",
+      "market_cap": 182794587.80102763,
+      "volume_24h": 8000961.146776431,
+      "percent_7d": 1.189626404646,
+      "percent_30d": -22.528232730559
+    },
+    {
+      "rank": 111,
+      "name": "Pendle",
+      "symbol": "PENDLE",
+      "market_cap": 176868834.22370067,
+      "volume_24h": 19640541.14856971,
+      "percent_7d": 7.816089391317,
+      "percent_30d": -16.40019789258
+    },
+    {
+      "rank": 112,
+      "name": "World Liberty Financial",
+      "symbol": "WLFI",
+      "market_cap": 175015922.8308431,
+      "volume_24h": 31351968.1812614,
+      "percent_7d": -1.90696057884,
+      "percent_30d": -50.76726242201
+    },
+    {
+      "rank": 113,
+      "name": "Bonk",
+      "symbol": "BONK",
+      "market_cap": 174248232.46589983,
+      "volume_24h": 20313432.14962548,
+      "percent_7d": 1.410411750417,
+      "percent_30d": -8.800477648268
+    },
+    {
+      "rank": 114,
+      "name": "Kaia",
+      "symbol": "KAIA",
+      "market_cap": 163379642.60056442,
+      "volume_24h": 6258327.273996994,
+      "percent_7d": -4.473476027141,
+      "percent_30d": -10.665143073425
+    },
+    {
+      "rank": 115,
+      "name": "THORChain",
+      "symbol": "RUNE",
+      "market_cap": 158878271.74329317,
+      "volume_24h": 6959451.296906371,
+      "percent_7d": 3.054427510653,
+      "percent_30d": -15.684629631123
+    },
+    {
+      "rank": 116,
+      "name": "AINFT",
+      "symbol": "NFT",
+      "market_cap": 156803816.41191015,
+      "volume_24h": 6224826.692570081,
+      "percent_7d": 0.393962357149,
+      "percent_30d": -11.319211551123
+    },
+    {
+      "rank": 117,
+      "name": "Conflux",
+      "symbol": "CFX",
+      "market_cap": 153878558.79189298,
+      "volume_24h": 5878171.018727396,
+      "percent_7d": -2.167686663034,
+      "percent_30d": -13.190306827218
+    },
+    {
+      "rank": 118,
+      "name": "Cap",
+      "symbol": "CAP",
+      "market_cap": 152430954.59128004,
+      "volume_24h": 7368154.21588093,
+      "percent_7d": 6.18648283579,
+      "percent_30d": 9.670103419537
+    },
+    {
+      "rank": 119,
+      "name": "The Graph",
+      "symbol": "GRT",
+      "market_cap": 151958904.91313127,
+      "volume_24h": 5615487.380739699,
+      "percent_7d": -3.783194793834,
+      "percent_30d": -18.055995547593
+    },
+    {
+      "rank": 120,
+      "name": "Optimism",
+      "symbol": "OP",
+      "market_cap": 150177286.858534,
+      "volume_24h": 44263922.285938345,
+      "percent_7d": 0.19380156582,
+      "percent_30d": -9.401674486698
+    },
+    {
+      "rank": 121,
+      "name": "Immutable",
+      "symbol": "IMX",
+      "market_cap": 147276154.61799714,
+      "volume_24h": 9945207.631408136,
+      "percent_7d": 5.876194269271,
+      "percent_30d": -20.901674755704
+    },
+    {
+      "rank": 122,
+      "name": "Decred",
+      "symbol": "DCR",
+      "market_cap": 143207097.37213752,
+      "volume_24h": 620047.1718042328,
+      "percent_7d": 7.269018733188,
+      "percent_30d": -21.467280485876
+    },
+    {
+      "rank": 123,
+      "name": "FLOKI",
+      "symbol": "FLOKI",
+      "market_cap": 143079441.48639762,
+      "volume_24h": 14661775.272202335,
+      "percent_7d": -2.987904478976,
+      "percent_30d": -8.22239297669
+    },
+    {
+      "rank": 124,
+      "name": "Arweave",
+      "symbol": "AR",
+      "market_cap": 141821888.66965452,
+      "volume_24h": 8522144.02131648,
+      "percent_7d": 4.652846800678,
+      "percent_30d": -4.523730889413
+    },
+    {
+      "rank": 125,
+      "name": "Vision",
+      "symbol": "VSN",
+      "market_cap": 138393224.97405267,
+      "volume_24h": 3587793.1689564353,
+      "percent_7d": -1.090410130963,
+      "percent_30d": 5.531399553403
+    },
+    {
+      "rank": 126,
+      "name": "Plasma",
+      "symbol": "XPL",
+      "market_cap": 136041158.28888646,
+      "volume_24h": 49569772.07048945,
+      "percent_7d": 2.771089701731,
+      "percent_30d": -43.109174878456
+    },
+    {
+      "rank": 127,
+      "name": "JasmyCoin",
+      "symbol": "JASMY",
+      "market_cap": 135002778.37935233,
+      "volume_24h": 5514216.16603218,
+      "percent_7d": 0.77073116436,
+      "percent_30d": -11.755330566329
+    },
+    {
+      "rank": 128,
+      "name": "Zebec Network",
+      "symbol": "ZBCN",
+      "market_cap": 133696145.92161942,
+      "volume_24h": 8810700.041718075,
+      "percent_7d": -5.190877451108,
+      "percent_30d": -16.406954202503
+    },
+    {
+      "rank": 129,
+      "name": "MX Token",
+      "symbol": "MX",
+      "market_cap": 129561845.41533431,
+      "volume_24h": 4255636.362661401,
+      "percent_7d": -0.303352107524,
+      "percent_30d": 0.265682594196
+    },
+    {
+      "rank": 130,
+      "name": "Ethereum Name Service",
+      "symbol": "ENS",
+      "market_cap": 124970579.74148394,
+      "volume_24h": 9802007.562987013,
+      "percent_7d": 0.290642548581,
+      "percent_30d": -13.972364103566
+    },
+    {
+      "rank": 131,
+      "name": "Go\u041cining",
+      "symbol": "GOMINING",
+      "market_cap": 124905998.20770572,
+      "volume_24h": 18194368.673524857,
+      "percent_7d": 2.468411562807,
+      "percent_30d": -17.500192673283
+    },
+    {
+      "rank": 132,
+      "name": "Kamino",
+      "symbol": "KMNO",
+      "market_cap": 123110153.24861388,
+      "volume_24h": 13205434.066011734,
+      "percent_7d": 15.195688371613,
+      "percent_30d": -18.16734776828
+    },
+    {
+      "rank": 133,
+      "name": "SOON",
+      "symbol": "SOON",
+      "market_cap": 118925433.65560983,
+      "volume_24h": 6353635.8326037,
+      "percent_7d": -4.011354874529,
+      "percent_30d": -33.15572075356
+    },
+    {
+      "rank": 134,
+      "name": "dogwifhat",
+      "symbol": "WIF",
+      "market_cap": 118041752.41976205,
+      "volume_24h": 36566296.43925891,
+      "percent_7d": 3.304583987876,
+      "percent_30d": -15.032227045585
+    },
+    {
+      "rank": 135,
+      "name": "Sonic",
+      "symbol": "S",
+      "market_cap": 115256838.38283762,
+      "volume_24h": 8705535.840374734,
+      "percent_7d": 2.399058775576,
+      "percent_30d": -6.558065350386
+    },
+    {
+      "rank": 136,
+      "name": "Telcoin",
+      "symbol": "TEL",
+      "market_cap": 114618072.24204116,
+      "volume_24h": 1140725.683632878,
+      "percent_7d": -12.173598996935,
+      "percent_30d": -44.757582386854
+    },
+    {
+      "rank": 137,
+      "name": "OriginTrail",
+      "symbol": "TRAC",
+      "market_cap": 113517143.04141645,
+      "volume_24h": 4589833.480004202,
+      "percent_7d": 6.869775893414,
+      "percent_30d": -11.722168664354
+    },
+    {
+      "rank": 138,
+      "name": "Predict.fun",
+      "symbol": "PREDICT",
+      "market_cap": 112754159.19749208,
+      "volume_24h": 22202554.465015817,
+      "percent_7d": -1.746410293297,
+      "percent_30d": -35.71701411753
+    },
+    {
+      "rank": 139,
+      "name": "IOTA",
+      "symbol": "IOTA",
+      "market_cap": 111524392.82328573,
+      "volume_24h": 4958587.950611634,
+      "percent_7d": -4.721823982024,
+      "percent_30d": -25.907809311043
+    },
+    {
+      "rank": 140,
+      "name": "Useless Coin",
+      "symbol": "USELESS",
+      "market_cap": 110361276.36646569,
+      "volume_24h": 9955829.620853424,
+      "percent_7d": -6.309994288002,
+      "percent_30d": 24.87756369907
+    },
+    {
+      "rank": 141,
+      "name": "Zama",
+      "symbol": "ZAMA",
+      "market_cap": 109207232.90251124,
+      "volume_24h": 72109614.1310933,
+      "percent_7d": 41.769440124579,
+      "percent_30d": -20.009981399415
+    },
+    {
+      "rank": 142,
+      "name": "Trust Wallet Token",
+      "symbol": "TWT",
+      "market_cap": 106921770.76234238,
+      "volume_24h": 2998334.259042287,
+      "percent_7d": 4.073367760429,
+      "percent_30d": -17.143427373703
+    },
+    {
+      "rank": 143,
+      "name": "Akash Network",
+      "symbol": "AKT",
+      "market_cap": 106522697.40599751,
+      "volume_24h": 1755397.314066404,
+      "percent_7d": -1.057775132127,
+      "percent_30d": -28.111917917306
+    },
+    {
+      "rank": 144,
+      "name": "Onyxcoin",
+      "symbol": "XCN",
+      "market_cap": 105764152.22437969,
+      "volume_24h": 5765522.92994944,
+      "percent_7d": 1.52726429742,
+      "percent_30d": -13.235610171252
+    },
+    {
+      "rank": 145,
+      "name": "Fluid",
+      "symbol": "FLUID",
+      "market_cap": 103956722.59875873,
+      "volume_24h": 15492018.236967443,
+      "percent_7d": 6.378435199219,
+      "percent_30d": -22.790622625757
+    },
+    {
+      "rank": 146,
+      "name": "Compound",
+      "symbol": "COMP",
+      "market_cap": 103580366.50979915,
+      "volume_24h": 12784244.647443239,
+      "percent_7d": 3.450286938922,
+      "percent_30d": -43.084621675999
+    },
+    {
+      "rank": 147,
+      "name": "Meteora",
+      "symbol": "MET",
+      "market_cap": 103526621.30087134,
+      "volume_24h": 21447690.497150153,
+      "percent_7d": 9.908953908266,
+      "percent_30d": 3.195289356936
+    },
+    {
+      "rank": 148,
+      "name": "Basic Attention Token",
+      "symbol": "BAT",
+      "market_cap": 101909037.02002735,
+      "volume_24h": 8363085.649861819,
+      "percent_7d": 7.141254687596,
+      "percent_30d": -9.071797041308
+    },
+    {
+      "rank": 149,
+      "name": "Theta Network",
+      "symbol": "THETA",
+      "market_cap": 99232644.24441046,
+      "volume_24h": 5598557.141764913,
+      "percent_7d": -11.406698492794,
+      "percent_30d": -25.940148180667
+    },
+    {
+      "rank": 150,
+      "name": "Jito",
+      "symbol": "JTO",
+      "market_cap": 98065847.75628428,
+      "volume_24h": 15080063.334307369,
+      "percent_7d": 12.513585028362,
+      "percent_30d": -25.305399282703
+    },
+    {
+      "rank": 151,
+      "name": "Axie Infinity",
+      "symbol": "AXS",
+      "market_cap": 97133633.45514359,
+      "volume_24h": 10922852.20815167,
+      "percent_7d": 2.478451628525,
+      "percent_30d": -14.730879369748
+    },
+    {
+      "rank": 152,
+      "name": "Neo",
+      "symbol": "NEO",
+      "market_cap": 96287850.51617806,
+      "volume_24h": 4989598.071508569,
+      "percent_7d": -5.124416397324,
+      "percent_30d": -11.880916516244
+    },
+    {
+      "rank": 153,
+      "name": "GEODNET",
+      "symbol": "GEOD",
+      "market_cap": 96251746.88664101,
+      "volume_24h": 1101521.8750413586,
+      "percent_7d": 4.590409467541,
+      "percent_30d": 0.60805788526
+    },
+    {
+      "rank": 154,
+      "name": "Vaulta",
+      "symbol": "A",
+      "market_cap": 95540148.43489547,
+      "volume_24h": 4849885.617862514,
+      "percent_7d": -0.431101170094,
+      "percent_30d": -11.194734846733
+    },
+    {
+      "rank": 155,
+      "name": "eCash",
+      "symbol": "XEC",
+      "market_cap": 94361330.62597401,
+      "volume_24h": 3671089.0889,
+      "percent_7d": 2.895350251969,
+      "percent_30d": -9.788346007814
+    },
+    {
+      "rank": 156,
+      "name": "Decentraland",
+      "symbol": "MANA",
+      "market_cap": 91712098.59367214,
+      "volume_24h": 13413721.088203026,
+      "percent_7d": -2.550540769923,
+      "percent_30d": -19.949017194341
+    },
+    {
+      "rank": 157,
+      "name": "Falcon Finance",
+      "symbol": "FF",
+      "market_cap": 90545799.8253799,
+      "volume_24h": 33854380.50889387,
+      "percent_7d": -45.912927856534,
+      "percent_30d": -72.710559963168
+    },
+    {
+      "rank": 158,
+      "name": "Convex Finance",
+      "symbol": "CVX",
+      "market_cap": 88319283.10736528,
+      "volume_24h": 3673795.936878925,
+      "percent_7d": -1.489283860106,
+      "percent_30d": -24.595799894787
+    },
+    {
+      "rank": 159,
+      "name": "The Sandbox",
+      "symbol": "SAND",
+      "market_cap": 86361558.08821838,
+      "volume_24h": 11499693.875215264,
+      "percent_7d": 3.550027398226,
+      "percent_30d": -13.562883766017
+    },
+    {
+      "rank": 160,
+      "name": "AWE",
+      "symbol": "AWE",
+      "market_cap": 84438262.41962235,
+      "volume_24h": 2529241.495122052,
+      "percent_7d": 3.875392553276,
+      "percent_30d": -13.573434419783
+    },
+    {
+      "rank": 161,
+      "name": "Grass",
+      "symbol": "GRASS",
+      "market_cap": 83962088.28404155,
+      "volume_24h": 18635931.865202248,
+      "percent_7d": 11.210879356417,
+      "percent_30d": -7.842360065597
+    },
+    {
+      "rank": 162,
+      "name": "Maple Finance",
+      "symbol": "SYRUP",
+      "market_cap": 82474048.15461461,
+      "volume_24h": 5213822.945422959,
+      "percent_7d": 1.843543351057,
+      "percent_30d": -7.627711456698
+    },
+    {
+      "rank": 163,
+      "name": "SafePal",
+      "symbol": "SFP",
+      "market_cap": 82312673.46491902,
+      "volume_24h": 1669286.039655501,
+      "percent_7d": 0.305493906248,
+      "percent_30d": -1.034914015845
+    },
+    {
+      "rank": 164,
+      "name": "edgeX",
+      "symbol": "EDGE",
+      "market_cap": 81910757.11826903,
+      "volume_24h": 1879075.8079231216,
+      "percent_7d": 7.2160066184,
+      "percent_30d": -10.088886330538
+    },
+    {
+      "rank": 165,
+      "name": "BUILDon",
+      "symbol": "B",
+      "market_cap": 81288706.54938206,
+      "volume_24h": 3646738.8144113203,
+      "percent_7d": 3.034271877406,
+      "percent_30d": -16.820985442441
+    },
+    {
+      "rank": 166,
+      "name": "Pons",
+      "symbol": "PONS",
+      "market_cap": 78672044.54212835,
+      "volume_24h": 18515175.78005028,
+      "percent_7d": -14.44396624557,
+      "percent_30d": 2.082711667914
+    },
+    {
+      "rank": 167,
+      "name": "ZKsync",
+      "symbol": "ZK",
+      "market_cap": 77299422.69975437,
+      "volume_24h": 12889346.790515881,
+      "percent_7d": 5.88468359939,
+      "percent_30d": 7.507572443683
+    },
+    {
+      "rank": 168,
+      "name": "Golem",
+      "symbol": "GLM",
+      "market_cap": 77062087.02742007,
+      "volume_24h": 2700890.501210266,
+      "percent_7d": 4.003693941914,
+      "percent_30d": -17.744191250454
+    },
+    {
+      "rank": 169,
+      "name": "EigenCloud",
+      "symbol": "EIGEN",
+      "market_cap": 77126194.23863901,
+      "volume_24h": 13984990.014037086,
+      "percent_7d": -6.758381237821,
+      "percent_30d": -34.649572201729
+    },
+    {
+      "rank": 170,
+      "name": "MultiversX",
+      "symbol": "EGLD",
+      "market_cap": 76292019.15175906,
+      "volume_24h": 7619414.286484449,
+      "percent_7d": 0.920544387043,
+      "percent_30d": 5.715110452103
+    },
+    {
+      "rank": 171,
+      "name": "Prom",
+      "symbol": "PROM",
+      "market_cap": 75950340.71321996,
+      "volume_24h": 2428405.328592895,
+      "percent_7d": 6.636551793906,
+      "percent_30d": -5.069114505986
+    },
+    {
+      "rank": 172,
+      "name": "Tagger",
+      "symbol": "TAG",
+      "market_cap": 75225661.29220119,
+      "volume_24h": 2134524.8847266044,
+      "percent_7d": -0.811301225989,
+      "percent_30d": 25.317829278676
+    },
+    {
+      "rank": 173,
+      "name": "WINkLink",
+      "symbol": "WIN",
+      "market_cap": 74478197.64164998,
+      "volume_24h": 19783513.07828035,
+      "percent_7d": 18.324169315265,
+      "percent_30d": 51.758775089472
+    },
+    {
+      "rank": 174,
+      "name": "GMX",
+      "symbol": "GMX",
+      "market_cap": 74507780.01790959,
+      "volume_24h": 1962780.7090931886,
+      "percent_7d": 2.188440247744,
+      "percent_30d": -20.146753517327
+    },
+    {
+      "rank": 175,
+      "name": "1inch",
+      "symbol": "1INCH",
+      "market_cap": 74085943.8235539,
+      "volume_24h": 3668180.058070528,
+      "percent_7d": 2.507987115008,
+      "percent_30d": -7.191329686724
+    },
+    {
+      "rank": 176,
+      "name": "AIOZ Network",
+      "symbol": "AIOZ",
+      "market_cap": 73955169.51369426,
+      "volume_24h": 1460730.6892439672,
+      "percent_7d": -6.615956735731,
+      "percent_30d": -20.324595003001
+    },
+    {
+      "rank": 177,
+      "name": "Horizen",
+      "symbol": "ZEN",
+      "market_cap": 72713816.64253305,
+      "volume_24h": 21600249.380056407,
+      "percent_7d": 19.049608872932,
+      "percent_30d": 3.232154942302
+    },
+    {
+      "rank": 178,
+      "name": "CoW Protocol",
+      "symbol": "COW",
+      "market_cap": 73066098.3301454,
+      "volume_24h": 54255901.89349712,
+      "percent_7d": 20.272334641266,
+      "percent_30d": 29.124859108393
+    },
+    {
+      "rank": 179,
+      "name": "Genius Terminal",
+      "symbol": "GENIUS",
+      "market_cap": 71066544.44173017,
+      "volume_24h": 10248994.718087103,
+      "percent_7d": 3.511569432149,
+      "percent_30d": -16.091921465904
+    },
+    {
+      "rank": 180,
+      "name": "DeXe",
+      "symbol": "DEXE",
+      "market_cap": 70359162.10585666,
+      "volume_24h": 4199988.8870659685,
+      "percent_7d": -2.926366551435,
+      "percent_30d": -28.806633903898
+    },
+    {
+      "rank": 181,
+      "name": "Chiliz",
+      "symbol": "CHZ",
+      "market_cap": 69853513.42718591,
+      "volume_24h": 10452551.485631943,
+      "percent_7d": -0.880175453602,
+      "percent_30d": -25.191730602961
+    },
+    {
+      "rank": 182,
+      "name": "RedStone",
+      "symbol": "RED",
+      "market_cap": 68378903.77001558,
+      "volume_24h": 217039486.89972064,
+      "percent_7d": 39.342858208109,
+      "percent_30d": 6.624003667207
+    },
+    {
+      "rank": 183,
+      "name": "Mina",
+      "symbol": "MINA",
+      "market_cap": 63593063.15737032,
+      "volume_24h": 78092935.57120971,
+      "percent_7d": 30.896004597533,
+      "percent_30d": 16.25216825639
+    },
+    {
+      "rank": 184,
+      "name": "Impossible Cloud Network",
+      "symbol": "ICNT",
+      "market_cap": 65225316.857979804,
+      "volume_24h": 44589849.781928554,
+      "percent_7d": -30.777285769158,
+      "percent_30d": -16.530324725143
+    },
+    {
+      "rank": 185,
+      "name": "Fartcoin",
+      "symbol": "FARTCOIN",
+      "market_cap": 64946129.599298835,
+      "volume_24h": 10283823.004642595,
+      "percent_7d": -3.540127126231,
+      "percent_30d": -23.355262803168
+    },
+    {
+      "rank": 186,
+      "name": "SuperVerse",
+      "symbol": "SUPER",
+      "market_cap": 64933067.79872848,
+      "volume_24h": 57775127.29631359,
+      "percent_7d": 11.725939348632,
+      "percent_30d": -14.479399010293
+    },
+    {
+      "rank": 187,
+      "name": "Orca",
+      "symbol": "ORCA",
+      "market_cap": 64875055.40779025,
+      "volume_24h": 10525498.09914634,
+      "percent_7d": 9.693118476051,
+      "percent_30d": -14.761588387739
+    },
+    {
+      "rank": 188,
+      "name": "DeepBook Protocol",
+      "symbol": "DEEP",
+      "market_cap": 63989050.62617723,
+      "volume_24h": 3702030.547748119,
+      "percent_7d": 2.799249962418,
+      "percent_30d": -11.231745334133
+    },
+    {
+      "rank": 189,
+      "name": "WEMIX",
+      "symbol": "WEMIX",
+      "market_cap": 63708820.48445842,
+      "volume_24h": 665866.9671459211,
+      "percent_7d": -17.188705529192,
+      "percent_30d": 16.762040844846
+    },
+    {
+      "rank": 190,
+      "name": "Nervos Network",
+      "symbol": "CKB",
+      "market_cap": 62331557.10894272,
+      "volume_24h": 28828558.911667358,
+      "percent_7d": -1.726429180464,
+      "percent_30d": 51.7757309552
+    },
+    {
+      "rank": 191,
+      "name": "River",
+      "symbol": "RIVER",
+      "market_cap": 62226448.746761754,
+      "volume_24h": 11932695.680764532,
+      "percent_7d": 28.400042957614,
+      "percent_30d": 40.837727914077
+    },
+    {
+      "rank": 192,
+      "name": "Qtum",
+      "symbol": "QTUM",
+      "market_cap": 61539538.53304601,
+      "volume_24h": 5896318.734708809,
+      "percent_7d": 1.917659297767,
+      "percent_30d": -11.672489228552
+    },
+    {
+      "rank": 193,
+      "name": "Plume",
+      "symbol": "PLUME",
+      "market_cap": 61062524.044597834,
+      "volume_24h": 9696583.447513523,
+      "percent_7d": -2.045575551921,
+      "percent_30d": -21.241279162688
+    },
+    {
+      "rank": 194,
+      "name": "Reserve Rights",
+      "symbol": "RSR",
+      "market_cap": 60882475.102917515,
+      "volume_24h": 4051684.8671342083,
+      "percent_7d": -2.756775332417,
+      "percent_30d": -21.658984876043
+    },
+    {
+      "rank": 195,
+      "name": "Dog (Bitcoin)",
+      "symbol": "DOG",
+      "market_cap": 60261729.55587882,
+      "volume_24h": 657996.2894411474,
+      "percent_7d": 1.500897404811,
+      "percent_30d": -9.421427085008
+    },
+    {
+      "rank": 196,
+      "name": "ONEchain",
+      "symbol": "ONE",
+      "market_cap": 60198500.53611766,
+      "volume_24h": 2528235.907682566,
+      "percent_7d": 8.680443266893,
+      "percent_30d": -23.335180087786
+    },
+    {
+      "rank": 197,
+      "name": "Banana For Scale",
+      "symbol": "BANANAS31",
+      "market_cap": 58820865.08694432,
+      "volume_24h": 10194115.948584044,
+      "percent_7d": 21.160300541515,
+      "percent_30d": 24.434868591763
+    },
+    {
+      "rank": 198,
+      "name": "Gas",
+      "symbol": "GAS",
+      "market_cap": 57172863.468357354,
+      "volume_24h": 838833.8825523609,
+      "percent_7d": -2.045856241615,
+      "percent_30d": -13.753893579293
+    },
+    {
+      "rank": 199,
+      "name": "Aethir",
+      "symbol": "ATH",
+      "market_cap": 56469330.16194924,
+      "volume_24h": 6631854.034090202,
+      "percent_7d": 4.173322098277,
+      "percent_30d": -23.42268961652
+    },
+    {
+      "rank": 200,
+      "name": "0x Protocol",
+      "symbol": "ZRX",
+      "market_cap": 55986542.69177553,
+      "volume_24h": 10176331.407335639,
+      "percent_7d": 4.923593948239,
+      "percent_30d": -16.732947363691
+    },
+    {
+      "rank": 201,
+      "name": "RWUSD",
+      "symbol": "RWUSD",
+      "market_cap": 4054319774.1781263,
+      "volume_24h": 8812471.079657314,
+      "percent_7d": -0.031460936507,
+      "percent_30d": -0.096881936822
+    },
+    {
+      "rank": 202,
+      "name": "Ondo US Dollar Yield",
+      "symbol": "USDY",
+      "market_cap": 2371300159.3929844,
+      "volume_24h": 6234367.3377317665,
+      "percent_7d": -0.007053114678,
+      "percent_30d": 0.254526518306
+    },
+    {
+      "rank": 203,
+      "name": "Open USD",
+      "symbol": "OUSD",
+      "market_cap": 1545585110.2424004,
+      "volume_24h": 108185.32827521072,
+      "percent_7d": 0.324436827547,
+      "percent_30d": -0.026136445558
+    },
+    {
+      "rank": 204,
+      "name": "Magma Finance",
+      "symbol": "MAGMA",
+      "market_cap": 1539977123.319482,
+      "volume_24h": 299578213.24874973,
+      "percent_7d": 2223.607291953842,
+      "percent_30d": 1851.181436720204
+    },
+    {
+      "rank": 205,
+      "name": "Falcon USD",
+      "symbol": "USDF",
+      "market_cap": 1456222815.787013,
+      "volume_24h": 701349.4552133171,
+      "percent_7d": -0.121616324941,
+      "percent_30d": -0.124038737088
+    },
+    {
+      "rank": 206,
+      "name": "USDGO",
+      "symbol": "USDGO",
+      "market_cap": 1234365759.9969187,
+      "volume_24h": 25697410.935632765,
+      "percent_7d": 0.121223356342,
+      "percent_30d": 0.115750653069
+    },
+    {
+      "rank": 207,
+      "name": "HTX",
+      "symbol": "HTX",
+      "market_cap": 1164800159.6542792,
+      "volume_24h": 37123490.963241115,
+      "percent_7d": 0.137501758782,
+      "percent_30d": -6.621429144587
+    },
+    {
+      "rank": 208,
+      "name": "Rain",
+      "symbol": "RAIN",
+      "market_cap": 1027882978.4107851,
+      "volume_24h": 8146121.081132034,
+      "percent_7d": -12.382019950149,
+      "percent_30d": -38.281730798499
+    },
+    {
+      "rank": 209,
+      "name": "Bitway",
+      "symbol": "BTW",
+      "market_cap": 1007743878.4884068,
+      "volume_24h": 45757255.63964229,
+      "percent_7d": -67.425658694669,
+      "percent_30d": -84.326207801875
+    },
+    {
+      "rank": 210,
+      "name": "c8ntinuum",
+      "symbol": "CTM",
+      "market_cap": 868170117.4227818,
+      "volume_24h": 2605697.0879098154,
+      "percent_7d": 0.907121093594,
+      "percent_30d": 0.959560851797
+    },
+    {
+      "rank": 211,
+      "name": "Dohrnii",
+      "symbol": "DHN",
+      "market_cap": 768491189.5406829,
+      "volume_24h": 9496481.223283933,
+      "percent_7d": -2.256882831428,
+      "percent_30d": -2.490275466441
+    },
+    {
+      "rank": 212,
+      "name": "GHO",
+      "symbol": "GHO",
+      "market_cap": 709505060.6082791,
+      "volume_24h": 14483.194708352506,
+      "percent_7d": -0.072499742935,
+      "percent_30d": -0.026787439293
+    },
+    {
+      "rank": 213,
+      "name": "EUR CoinVertible",
+      "symbol": "EURCV",
+      "market_cap": 704296953.355029,
+      "volume_24h": 22568382.285637036,
+      "percent_7d": -0.885450413662,
+      "percent_30d": -3.121153056861
+    },
+    {
+      "rank": 214,
+      "name": "Jupiter Perps LP",
+      "symbol": "JLP",
+      "market_cap": 625062214.4777197,
+      "volume_24h": 2346845.6604622137,
+      "percent_7d": 1.661804466197,
+      "percent_30d": -8.362988540146
+    },
+    {
+      "rank": 215,
+      "name": "Pearl (pearlresearch.ai)",
+      "symbol": "PEARL",
+      "market_cap": 596581380.4487971,
+      "volume_24h": 8724173.7467647,
+      "percent_7d": -0.059248998732,
+      "percent_30d": -14.177845531512
+    },
+    {
+      "rank": 216,
+      "name": "Usual USD",
+      "symbol": "USD0",
+      "market_cap": 534648442.31063783,
+      "volume_24h": 0.0,
+      "percent_7d": -0.044408091371,
+      "percent_30d": -0.031874281755
+    },
+    {
+      "rank": 217,
+      "name": "Beldex",
+      "symbol": "BDX",
+      "market_cap": 520355286.3699862,
+      "volume_24h": 6339459.513802751,
+      "percent_7d": -3.732108899654,
+      "percent_30d": 9.115652073231
+    },
+    {
+      "rank": 218,
+      "name": "USDai",
+      "symbol": "USDAI",
+      "market_cap": 501316606.3674629,
+      "volume_24h": 3432451.44038159,
+      "percent_7d": 0.012353338012,
+      "percent_30d": -0.005850543186
+    },
+    {
+      "rank": 219,
+      "name": "Rally",
+      "symbol": "RALLY",
+      "market_cap": 415458789.71686924,
+      "volume_24h": 1403535.567788676,
+      "percent_7d": 42.122665783862,
+      "percent_30d": 1437.995191775159
+    },
+    {
+      "rank": 220,
+      "name": "MowCat",
+      "symbol": "MOW",
+      "market_cap": 308464721.38291484,
+      "volume_24h": 1784289.224172116,
+      "percent_7d": 7.311362912098,
+      "percent_30d": 12.935511164266
+    },
+    {
+      "rank": 221,
+      "name": "Derive",
+      "symbol": "DRV",
+      "market_cap": 312832956.2730431,
+      "volume_24h": 14952306.388967229,
+      "percent_7d": -0.856055217068,
+      "percent_30d": -19.895113389434
+    },
+    {
+      "rank": 222,
+      "name": "Ape and Pepe",
+      "symbol": "APEPE",
+      "market_cap": 304227882.75187206,
+      "volume_24h": 6753502.965561181,
+      "percent_7d": -18.110269078473,
+      "percent_30d": -3.188057365421
+    },
+    {
+      "rank": 223,
+      "name": "BTSE Token",
+      "symbol": "BTSE",
+      "market_cap": 222926957.64992246,
+      "volume_24h": 66946.8152283796,
+      "percent_7d": -10.645548744046,
+      "percent_30d": 19.49776817875
+    },
+    {
+      "rank": 224,
+      "name": "Legacy Frax Dollar",
+      "symbol": "FRAX",
+      "market_cap": 217398637.51003927,
+      "volume_24h": 480826.2467305243,
+      "percent_7d": -0.142305979364,
+      "percent_30d": -0.189931326259
+    },
+    {
+      "rank": 225,
+      "name": "USAT",
+      "symbol": "USAT",
+      "market_cap": 213456986.35912782,
+      "volume_24h": 9269055.478659622,
+      "percent_7d": -0.031305575721,
+      "percent_30d": -0.011933611106
+    },
+    {
+      "rank": 226,
+      "name": "Unibase",
+      "symbol": "UB",
+      "market_cap": 205091593.9684165,
+      "volume_24h": 3997430.3297037943,
+      "percent_7d": 14.172092388702,
+      "percent_30d": -20.959248599578
+    },
+    {
+      "rank": 227,
+      "name": "Solstice USX",
+      "symbol": "USX",
+      "market_cap": 185511422.96240684,
+      "volume_24h": 7507409.106775869,
+      "percent_7d": 0.0730345428,
+      "percent_30d": 0.191398287902
+    },
+    {
+      "rank": 228,
+      "name": "WeFi",
+      "symbol": "WFI",
+      "market_cap": 181485298.9354142,
+      "volume_24h": 2527686.9433711525,
+      "percent_7d": 1.524250032767,
+      "percent_30d": 1.02267079162
+    },
+    {
+      "rank": 229,
+      "name": "Backpack",
+      "symbol": "BP",
+      "market_cap": 164892798.17629522,
+      "volume_24h": 2470337.608292488,
+      "percent_7d": -2.017549874673,
+      "percent_30d": -15.828951773323
+    },
+    {
+      "rank": 230,
+      "name": "Shuffle",
+      "symbol": "SHFL",
+      "market_cap": 163736506.24356046,
+      "volume_24h": 339201.2103233019,
+      "percent_7d": 3.201868611017,
+      "percent_30d": -3.291337730436
+    },
+    {
+      "rank": 231,
+      "name": "DAR Open Network",
+      "symbol": "D",
+      "market_cap": 161118754.80116698,
+      "volume_24h": 0.0,
+      "percent_7d": -0.004219060274,
+      "percent_30d": -0.033935172972
+    },
+    {
+      "rank": 232,
+      "name": "NVIDIA Tokenized bStocks",
+      "symbol": "NVDAB",
+      "market_cap": 160591437.11888847,
+      "volume_24h": 53136556.43267129,
+      "percent_7d": -3.582749917864,
+      "percent_30d": -10.882893267489
+    },
+    {
+      "rank": 233,
+      "name": "48 Club Token",
+      "symbol": "KOGE",
+      "market_cap": 158868345.16446182,
+      "volume_24h": 7830.100039843532,
+      "percent_7d": -1.40498672443,
+      "percent_30d": -9.09824173192
+    },
+    {
+      "rank": 234,
+      "name": "NVIDIA tokenized stock (xStock)",
+      "symbol": "NVDAX",
+      "market_cap": 151865086.31363952,
+      "volume_24h": 29688544.665687963,
+      "percent_7d": -3.577957263197,
+      "percent_30d": -10.904274968361
+    },
+    {
+      "rank": 235,
+      "name": "GUSD",
+      "symbol": "GUSD",
+      "market_cap": 149086387.66283593,
+      "volume_24h": 359881.198795951,
+      "percent_7d": -0.014295211648,
+      "percent_30d": -0.124445324317
+    },
+    {
+      "rank": 236,
+      "name": "CoinEx Token",
+      "symbol": "CET",
+      "market_cap": 140643008.17188588,
+      "volume_24h": 0.0,
+      "percent_7d": -0.004472250741,
+      "percent_30d": 4.184816857939
+    },
+    {
+      "rank": 237,
+      "name": "Circle Internet Group Tokenized bStocks",
+      "symbol": "CRCLB",
+      "market_cap": 122133581.05321357,
+      "volume_24h": 16159103.67784163,
+      "percent_7d": -5.866641235827,
+      "percent_30d": -10.989839513341
+    },
+    {
+      "rank": 238,
+      "name": "SpaceX Tokenized bStocks",
+      "symbol": "SPCXB",
+      "market_cap": 120280955.92940283,
+      "volume_24h": 16544546.533633089,
+      "percent_7d": -3.204858342961,
+      "percent_30d": 9.674940027221
+    },
+    {
+      "rank": 239,
+      "name": "Quack AI",
+      "symbol": "Q",
+      "market_cap": 120341176.65514836,
+      "volume_24h": 4098457.8253198895,
+      "percent_7d": -7.924953803042,
+      "percent_30d": -3.894514694331
+    },
+    {
+      "rank": 240,
+      "name": "Joseon Mun",
+      "symbol": "JSM",
+      "market_cap": 118967959.83925803,
+      "volume_24h": 30501.263845851536,
+      "percent_7d": -2.215708501562,
+      "percent_30d": -2.482803553694
+    },
+    {
+      "rank": 241,
+      "name": "DGrid AI",
+      "symbol": "DGAI",
+      "market_cap": 118567022.6773905,
+      "volume_24h": 31329966.18910519,
+      "percent_7d": -0.269382645119,
+      "percent_30d": -18.44980853832
+    },
+    {
+      "rank": 242,
+      "name": "Rollbit Coin",
+      "symbol": "RLB",
+      "market_cap": 114525141.02338578,
+      "volume_24h": 99376.2394173171,
+      "percent_7d": 2.790410732078,
+      "percent_30d": 13.766909895095
+    },
+    {
+      "rank": 243,
+      "name": "Alaya Governance Token",
+      "symbol": "AGT",
+      "market_cap": 112186505.97701187,
+      "volume_24h": 16951536.374313176,
+      "percent_7d": -14.252909745316,
+      "percent_30d": 207.139426221997
+    },
+    {
+      "rank": 244,
+      "name": "SwissBorg",
+      "symbol": "BORG",
+      "market_cap": 109327962.19850163,
+      "volume_24h": 178982.63000222514,
+      "percent_7d": 2.651403746658,
+      "percent_30d": -14.940626010399
+    },
+    {
+      "rank": 245,
+      "name": "ViciCoin",
+      "symbol": "VCNT",
+      "market_cap": 109115103.45047939,
+      "volume_24h": 336583.13949799055,
+      "percent_7d": 0.56242945523,
+      "percent_30d": -1.03198713596
+    },
+    {
+      "rank": 246,
+      "name": "MicroStrategy tokenized stock (xStock)",
+      "symbol": "MSTRX",
+      "market_cap": 107847506.69281775,
+      "volume_24h": 7038856.315151547,
+      "percent_7d": 6.013731192483,
+      "percent_30d": -20.92831130125
+    },
+    {
+      "rank": 247,
+      "name": "Circle tokenized stock (xStock)",
+      "symbol": "CRCLX",
+      "market_cap": 100920008.89531359,
+      "volume_24h": 9285694.23815193,
+      "percent_7d": -5.855011815001,
+      "percent_30d": -11.02076681308
+    },
+    {
+      "rank": 248,
+      "name": "Diem",
+      "symbol": "DIEM",
+      "market_cap": 100461267.77274022,
+      "volume_24h": 980728.6509735844,
+      "percent_7d": 5.946385688255,
+      "percent_30d": 32.381328453718
+    },
+    {
+      "rank": 249,
+      "name": "Invesco QQQ Trust Tokenized bStocks",
+      "symbol": "QQQB",
+      "market_cap": 97616194.56827042,
+      "volume_24h": 6514306.296258568,
+      "percent_7d": -1.514152248656,
+      "percent_30d": 1.329599407201
+    },
+    {
+      "rank": 250,
+      "name": "Ribbita by Virtuals",
+      "symbol": "TIBBIR",
+      "market_cap": 97067411.74357563,
+      "volume_24h": 721751.2331145261,
+      "percent_7d": -7.696006017144,
+      "percent_30d": -25.741506603089
+    },
+    {
+      "rank": 251,
+      "name": "Comedian",
+      "symbol": "BAN",
+      "market_cap": 96722759.03462026,
+      "volume_24h": 12748779.379478721,
+      "percent_7d": 132.888758102173,
+      "percent_30d": 93.844372502108
+    },
+    {
+      "rank": 252,
+      "name": "AUSD",
+      "symbol": "AUSD",
+      "market_cap": 92330165.04815698,
+      "volume_24h": 192661.04497106932,
+      "percent_7d": 0.015752965748,
+      "percent_30d": 0.019845511839
+    },
+    {
+      "rank": 253,
+      "name": "Bedrock",
+      "symbol": "BR",
+      "market_cap": 91434270.71020575,
+      "volume_24h": 2200574.3765885727,
+      "percent_7d": -12.640747972296,
+      "percent_30d": -17.154328651127
+    },
+    {
+      "rank": 254,
+      "name": "SoSoValue",
+      "symbol": "SOSO",
+      "market_cap": 89633183.45577401,
+      "volume_24h": 4349693.927025275,
+      "percent_7d": 3.377914907311,
+      "percent_30d": -23.113957081854
+    },
+    {
+      "rank": 255,
+      "name": "Strategy PP Variable tokenized stock (xStock)",
+      "symbol": "STRCX",
+      "market_cap": 89766219.50320697,
+      "volume_24h": 173894.4392965751,
+      "percent_7d": -6.603814451298,
+      "percent_30d": -7.48888312191
+    },
+    {
+      "rank": 256,
+      "name": "Frax USD",
+      "symbol": "FRXUSD",
+      "market_cap": 88656588.55269708,
+      "volume_24h": 4447423.961136107,
+      "percent_7d": -0.256863713699,
+      "percent_30d": -0.000935756966
+    },
+    {
+      "rank": 257,
+      "name": "SP500 tokenized ETF (xStock)",
+      "symbol": "SPYX",
+      "market_cap": 87497133.23943776,
+      "volume_24h": 3762156.8363163606,
+      "percent_7d": -1.078035062402,
+      "percent_30d": -0.830472031443
+    },
+    {
+      "rank": 258,
+      "name": "YZY MONEY",
+      "symbol": "YZY",
+      "market_cap": 87413411.52497284,
+      "volume_24h": 4820.33681967369,
+      "percent_7d": -1.724153536921,
+      "percent_30d": -3.001127823311
+    },
+    {
+      "rank": 259,
+      "name": "SpaceX tokenized stock (xStock)",
+      "symbol": "SPCXX",
+      "market_cap": 85672189.71965761,
+      "volume_24h": 6696606.630048043,
+      "percent_7d": -3.111340990225,
+      "percent_30d": 9.79500670612
+    },
+    {
+      "rank": 260,
+      "name": "Matrixdock Gold",
+      "symbol": "XAUM",
+      "market_cap": 83739611.70570067,
+      "volume_24h": 203226.20843412747,
+      "percent_7d": -2.440890787693,
+      "percent_30d": -2.165342375407
+    },
+    {
+      "rank": 261,
+      "name": "Kinetiq",
+      "symbol": "KNTQ",
+      "market_cap": 82777282.17287555,
+      "volume_24h": 6113933.438028026,
+      "percent_7d": -11.041760475288,
+      "percent_30d": -38.895810804849
+    },
+    {
+      "rank": 262,
+      "name": "Solstice eUSX",
+      "symbol": "EUSX",
+      "market_cap": 79975803.0906552,
+      "volume_24h": 0.0,
+      "percent_7d": 0.095194049303,
+      "percent_30d": 0.237324586536
+    },
+    {
+      "rank": 263,
+      "name": "Nasdaq tokenized ETF (xStock)",
+      "symbol": "QQQX",
+      "market_cap": 79163705.78677873,
+      "volume_24h": 2205209.8133263527,
+      "percent_7d": -1.472439770572,
+      "percent_30d": 1.287117402025
+    },
+    {
+      "rank": 264,
+      "name": "U.S. Dollar Tokenized Currency (Ondo)",
+      "symbol": "USDON",
+      "market_cap": 78627657.49580522,
+      "volume_24h": 20163763.044025466,
+      "percent_7d": 0.017966837003,
+      "percent_30d": -0.006242764699
+    },
+    {
+      "rank": 265,
+      "name": "Pharos",
+      "symbol": "PROS",
+      "market_cap": 76685438.45394734,
+      "volume_24h": 2403282.2247114726,
+      "percent_7d": -0.742083276829,
+      "percent_30d": -14.8608169002
+    },
+    {
+      "rank": 266,
+      "name": "Victoria VR",
+      "symbol": "VR",
+      "market_cap": 74885105.3436888,
+      "volume_24h": 4030770.495621773,
+      "percent_7d": 63.552471396151,
+      "percent_30d": 168.188023935179
+    },
+    {
+      "rank": 267,
+      "name": "Law Blocks (AI)",
+      "symbol": "LBT",
+      "market_cap": 74139977.99863549,
+      "volume_24h": 668237.497213607,
+      "percent_7d": -0.039764457807,
+      "percent_30d": -4.298780414438
+    },
+    {
+      "rank": 268,
+      "name": "Non-Playable Coin",
+      "symbol": "NPC",
+      "market_cap": 73261289.04795264,
+      "volume_24h": 2371398.8175248313,
+      "percent_7d": 0.012320583405,
+      "percent_30d": -7.683167844857
+    },
+    {
+      "rank": 269,
+      "name": "Lium",
+      "symbol": "SN51",
+      "market_cap": 69897265.32636087,
+      "volume_24h": 44339.52051911203,
+      "percent_7d": 2.763413748977,
+      "percent_30d": -13.387288561486
+    },
+    {
+      "rank": 270,
+      "name": "Alphabet Tokenized bStocks",
+      "symbol": "GOOGLB",
+      "market_cap": 69333102.49307701,
+      "volume_24h": 7139548.214144548,
+      "percent_7d": -3.398098320601,
+      "percent_30d": -5.34604547798
+    },
+    {
+      "rank": 271,
+      "name": "Strategy Tokenized bStocks",
+      "symbol": "MSTRB",
+      "market_cap": 68606988.32855964,
+      "volume_24h": 20048411.51767516,
+      "percent_7d": 5.932312376751,
+      "percent_30d": -21.024836896453
+    },
+    {
+      "rank": 272,
+      "name": "ICON",
+      "symbol": "ICX",
+      "market_cap": 66431851.744191,
+      "volume_24h": 0.0,
+      "percent_7d": -0.872540654177,
+      "percent_30d": -43.598261442245
+    },
+    {
+      "rank": 273,
+      "name": "Ailey",
+      "symbol": "ALE",
+      "market_cap": 66394349.65479683,
+      "volume_24h": 2584.2244732837025,
+      "percent_7d": -5.356389548517,
+      "percent_30d": -53.437050194312
+    },
+    {
+      "rank": 274,
+      "name": "Alphabet tokenized stock (xStock)",
+      "symbol": "GOOGLX",
+      "market_cap": 65742113.509823345,
+      "volume_24h": 4411622.297010473,
+      "percent_7d": -3.301011450979,
+      "percent_30d": -5.389031045688
+    },
+    {
+      "rank": 275,
+      "name": "ShareX [New]",
+      "symbol": "SHARE",
+      "market_cap": 64867233.64172181,
+      "volume_24h": 2756069.1996112796,
+      "percent_7d": -0.728234682231,
+      "percent_30d": 7.238127563403
+    },
+    {
+      "rank": 276,
+      "name": "USDsui",
+      "symbol": "USDSUI",
+      "market_cap": 64352913.34180709,
+      "volume_24h": 2101926.8942545494,
+      "percent_7d": -0.018991208529,
+      "percent_30d": 0.086791835169
+    },
+    {
+      "rank": 277,
+      "name": "Kuaishou Technology Tokenized Stock (xStock)",
+      "symbol": "KUAIX",
+      "market_cap": 63947370.84682942,
+      "volume_24h": 4606.443363198984,
+      "percent_7d": -4.087786888211,
+      "percent_30d": 4.328035128767
+    },
+    {
+      "rank": 278,
+      "name": "Collector Crypt",
+      "symbol": "CARDS",
+      "market_cap": 63616673.156479165,
+      "volume_24h": 3852365.725482898,
+      "percent_7d": 6.73875964249,
+      "percent_30d": -7.482080020691
+    },
+    {
+      "rank": 279,
+      "name": "iShares Core S&P 500 Tokenized ETF (Ondo)",
+      "symbol": "IVVON",
+      "market_cap": 63447586.86052488,
+      "volume_24h": 3638.1338909759706,
+      "percent_7d": -0.430632178638,
+      "percent_30d": -0.223334575466
+    },
+    {
+      "rank": 280,
+      "name": "Fidelity Digital Dollar",
+      "symbol": "FIDD",
+      "market_cap": 62595783.92611806,
+      "volume_24h": 15854208.053625593,
+      "percent_7d": 0.007034020329,
+      "percent_30d": 0.018803030776
+    },
+    {
+      "rank": 281,
+      "name": "Tencent Tokenized Stock (xStock)",
+      "symbol": "TCENTX",
+      "market_cap": 60363680.82880599,
+      "volume_24h": 19477.604950395664,
+      "percent_7d": -2.672303541468,
+      "percent_30d": 1.564439658732
+    },
+    {
+      "rank": 282,
+      "name": "Tesla tokenized stock (xStock)",
+      "symbol": "TSLAX",
+      "market_cap": 60304030.06137667,
+      "volume_24h": 13765418.528281944,
+      "percent_7d": -2.564185039093,
+      "percent_30d": -6.547202985026
+    },
+    {
+      "rank": 283,
+      "name": "Venus BUSD",
+      "symbol": "VBUSD",
+      "market_cap": 60119929.150507234,
+      "volume_24h": 0.0,
+      "percent_7d": 0.11009908918,
+      "percent_30d": 0.0400080016
+    },
+    {
+      "rank": 284,
+      "name": "Collect on Fanable",
+      "symbol": "COLLECT",
+      "market_cap": 59738940.61916139,
+      "volume_24h": 39443776.19511116,
+      "percent_7d": 42.370509021986,
+      "percent_30d": 62.909063261088
+    },
+    {
+      "rank": 285,
+      "name": "ADI",
+      "symbol": "ADI",
+      "market_cap": 59399751.00420628,
+      "volume_24h": 6614425.149144769,
+      "percent_7d": -0.921195218328,
+      "percent_30d": -2.831148349801
+    },
+    {
+      "rank": 286,
+      "name": "Circle Internet Group Tokenized Stock (Ondo)",
+      "symbol": "CRCLON",
+      "market_cap": 58778508.64657879,
+      "volume_24h": 720078.7901091182,
+      "percent_7d": -6.038687314325,
+      "percent_30d": -11.229755701276
+    },
+    {
+      "rank": 287,
+      "name": "MindWaveDAO",
+      "symbol": "NILA",
+      "market_cap": 58637992.55404344,
+      "volume_24h": 531720.3952880949,
+      "percent_7d": 16.207581545435,
+      "percent_30d": 14.788699115453
+    },
+    {
+      "rank": 288,
+      "name": "SPDR S&P 500 Tokenized ETF (Ondo)",
+      "symbol": "SPYON",
+      "market_cap": 57883802.314231515,
+      "volume_24h": 1839210.9707115497,
+      "percent_7d": -0.942350381333,
+      "percent_30d": -0.782919810557
+    },
+    {
+      "rank": 289,
+      "name": "AriaAI",
+      "symbol": "ARIA",
+      "market_cap": 57698706.20885159,
+      "volume_24h": 23539862.371098015,
+      "percent_7d": -17.814909389681,
+      "percent_30d": -47.071001607586
+    },
+    {
+      "rank": 290,
+      "name": "YELLOW",
+      "symbol": "YELLOW",
+      "market_cap": 56502767.07420896,
+      "volume_24h": 1080159.4833823298,
+      "percent_7d": -4.834757894198,
+      "percent_30d": -48.030032214915
+    },
+    {
+      "rank": 291,
+      "name": "AI Analysis Token",
+      "symbol": "AIAT",
+      "market_cap": 55250392.392919876,
+      "volume_24h": 372894.27136070345,
+      "percent_7d": -2.222502605625,
+      "percent_30d": 2.779245727079
+    },
+    {
+      "rank": 292,
+      "name": "Spark",
+      "symbol": "SPK",
+      "market_cap": 54936286.07526167,
+      "volume_24h": 5884404.137604847,
+      "percent_7d": -5.657000596251,
+      "percent_30d": 22.350434554612
+    },
+    {
+      "rank": 293,
+      "name": "STONK (stonkfun.xyz)",
+      "symbol": "STONK",
+      "market_cap": 54244223.28471101,
+      "volume_24h": 6839964.907487642,
+      "percent_7d": 16.08305474466,
+      "percent_30d": 113.023996367468
+    },
+    {
+      "rank": 294,
+      "name": "Numeraire",
+      "symbol": "NMR",
+      "market_cap": 54647145.855324216,
+      "volume_24h": 7503421.099441986,
+      "percent_7d": -15.914060721196,
+      "percent_30d": -2.954433339077
+    },
+    {
+      "rank": 295,
+      "name": "lisUSD",
+      "symbol": "LISUSD",
+      "market_cap": 54204093.822506025,
+      "volume_24h": 0.0,
+      "percent_7d": -0.055333753874,
+      "percent_30d": 0.193105369843
+    },
+    {
+      "rank": 296,
+      "name": "Somnia",
+      "symbol": "SOMI",
+      "market_cap": 53209154.32090667,
+      "volume_24h": 32189617.592861805,
+      "percent_7d": 17.459960204827,
+      "percent_30d": 65.7540634172
+    },
+    {
+      "rank": 297,
+      "name": "Yearn",
+      "symbol": "YFI",
+      "market_cap": 53277955.7480648,
+      "volume_24h": 7283305.825439462,
+      "percent_7d": 3.341638118525,
+      "percent_30d": -5.756016425872
+    },
+    {
+      "rank": 298,
+      "name": "Walrus",
+      "symbol": "WAL",
+      "market_cap": 52384962.021615714,
+      "volume_24h": 3359605.0612700093,
+      "percent_7d": -2.187115866504,
+      "percent_30d": -14.21064498836
+    },
+    {
+      "rank": 299,
+      "name": "Papertrade",
+      "symbol": "PAPER",
+      "market_cap": 52253777.817432195,
+      "volume_24h": 0.0,
+      "percent_7d": 623.503833816224,
+      "percent_30d": 1346.561275861608
+    },
+    {
+      "rank": 300,
+      "name": "Acala Token",
+      "symbol": "ACA",
+      "market_cap": 51582640.90879541,
+      "volume_24h": 0.0,
+      "percent_7d": 6.122059002437,
+      "percent_30d": 129325.17210472729
+    },
+    {
+      "rank": 301,
+      "name": "AB",
+      "symbol": "AB",
+      "market_cap": 50941078.04694523,
+      "volume_24h": 1108654.275967555,
+      "percent_7d": 0.375696429785,
+      "percent_30d": -0.754189084715
+    },
+    {
+      "rank": 302,
+      "name": "High Growth Powered by BlackRock Tokenized Assets (Ondo)",
+      "symbol": "BLKGRWON",
+      "market_cap": 50773910.483543634,
+      "volume_24h": 24030.2835909695,
+      "percent_7d": -0.247802387936,
+      "percent_30d": 0.960897845021
+    },
+    {
+      "rank": 303,
+      "name": "Acurast",
+      "symbol": "ACU",
+      "market_cap": 50656118.218520045,
+      "volume_24h": 51115745.09192519,
+      "percent_7d": 24.485634379314,
+      "percent_30d": -8.371632023163
+    },
+    {
+      "rank": 304,
+      "name": "Extended",
+      "symbol": "XTEN",
+      "market_cap": 50322042.92465509,
+      "volume_24h": 1026298.3956109461,
+      "percent_7d": -4.614006453234,
+      "percent_30d": 11.589958793086
+    },
+    {
+      "rank": 305,
+      "name": "SanDisk Tokenized bStocks",
+      "symbol": "SNDKB",
+      "market_cap": 50226107.384677164,
+      "volume_24h": 14096297.12137698,
+      "percent_7d": -1.727390598838,
+      "percent_30d": -3.903546604355
+    },
+    {
+      "rank": 306,
+      "name": "Defi App",
+      "symbol": "HOME",
+      "market_cap": 51099500.93817744,
+      "volume_24h": 101086801.19948198,
+      "percent_7d": 52.328839670869,
+      "percent_30d": 169.902789394823
+    },
+    {
+      "rank": 307,
+      "name": "FIGHT",
+      "symbol": "FIGHT",
+      "market_cap": 50011089.03030162,
+      "volume_24h": 37052020.41610241,
+      "percent_7d": -33.184193391054,
+      "percent_30d": 23.691327895344
+    },
+    {
+      "rank": 308,
+      "name": "Holo",
+      "symbol": "HOT",
+      "market_cap": 49444597.23961433,
+      "volume_24h": 2439506.4663211447,
+      "percent_7d": -1.23946655304,
+      "percent_30d": -15.254936248768
+    },
+    {
+      "rank": 309,
+      "name": "Enjin Coin",
+      "symbol": "ENJ",
+      "market_cap": 49249176.823243685,
+      "volume_24h": 148310124.40065345,
+      "percent_7d": 57.901806006898,
+      "percent_30d": 28.387112657298
+    },
+    {
+      "rank": 310,
+      "name": "Cash Cat",
+      "symbol": "CASHCAT",
+      "market_cap": 48871574.97895041,
+      "volume_24h": 9298512.780142661,
+      "percent_7d": 2.648907877778,
+      "percent_30d": -17.85966722236
+    },
+    {
+      "rank": 311,
+      "name": "ApeCoin",
+      "symbol": "APE",
+      "market_cap": 48470623.85341696,
+      "volume_24h": 7840473.894651692,
+      "percent_7d": -5.0074624269,
+      "percent_30d": -32.520648879612
+    },
+    {
+      "rank": 312,
+      "name": "Safe",
+      "symbol": "SAFE",
+      "market_cap": 48087487.13861874,
+      "volume_24h": 20308144.924844984,
+      "percent_7d": 8.721163137499,
+      "percent_30d": -24.201724760503
+    },
+    {
+      "rank": 313,
+      "name": "Folks Finance",
+      "symbol": "FOLKS",
+      "market_cap": 48150904.36255938,
+      "volume_24h": 1876907.0119424374,
+      "percent_7d": -0.319258962429,
+      "percent_30d": -9.127507270281
+    },
+    {
+      "rank": 314,
+      "name": "Initia",
+      "symbol": "INIT",
+      "market_cap": 47758238.601265654,
+      "volume_24h": 8316892.915377036,
+      "percent_7d": -10.331987832195,
+      "percent_30d": 122.820622642607
+    },
+    {
+      "rank": 315,
+      "name": "peaq",
+      "symbol": "PEAQ",
+      "market_cap": 47298247.496806815,
+      "volume_24h": 1160502.3447479901,
+      "percent_7d": 4.468950288707,
+      "percent_30d": -20.419166528896
+    },
+    {
+      "rank": 316,
+      "name": "dYdX",
+      "symbol": "DYDX",
+      "market_cap": 47338654.11132803,
+      "volume_24h": 2020324.4876807013,
+      "percent_7d": 2.843092887292,
+      "percent_30d": -21.910340498637
+    },
+    {
+      "rank": 317,
+      "name": "ORDI",
+      "symbol": "ORDI",
+      "market_cap": 47278258.43703463,
+      "volume_24h": 8208509.8619302325,
+      "percent_7d": 0.801758521261,
+      "percent_30d": -14.580191848241
+    },
+    {
+      "rank": 318,
+      "name": "Lombard",
+      "symbol": "BARD",
+      "market_cap": 46711360.12033824,
+      "volume_24h": 15567017.480083367,
+      "percent_7d": 29.228426323893,
+      "percent_30d": 49.365288823664
+    },
+    {
+      "rank": 319,
+      "name": "Stronghold SHx",
+      "symbol": "SHX",
+      "market_cap": 46426775.90496055,
+      "volume_24h": 406092.3952160789,
+      "percent_7d": -4.482883991667,
+      "percent_30d": -19.144116937892
+    },
+    {
+      "rank": 320,
+      "name": "Four",
+      "symbol": "FORM",
+      "market_cap": 46378216.184250206,
+      "volume_24h": 4140712.9560631053,
+      "percent_7d": -6.01144208813,
+      "percent_30d": -28.959633316596
+    },
+    {
+      "rank": 321,
+      "name": "FTX Token",
+      "symbol": "FTT",
+      "market_cap": 46281629.801280506,
+      "volume_24h": 1410220.7909651825,
+      "percent_7d": 0.241119645977,
+      "percent_30d": -22.872373963767
+    },
+    {
+      "rank": 322,
+      "name": "Invesco QQQ Tokenized ETF (Ondo)",
+      "symbol": "QQQON",
+      "market_cap": 46185085.37949512,
+      "volume_24h": 2319522.127773941,
+      "percent_7d": -1.174942853423,
+      "percent_30d": 1.319585528088
+    },
+    {
+      "rank": 323,
+      "name": "SuperTrust",
+      "symbol": "SUT",
+      "market_cap": 45874934.95073545,
+      "volume_24h": 210485.6771274444,
+      "percent_7d": -3.658103670098,
+      "percent_30d": -12.847351608365
+    },
+    {
+      "rank": 324,
+      "name": "Meituan Tokenized Stock (xStock)",
+      "symbol": "MEITX",
+      "market_cap": 45616070.33908917,
+      "volume_24h": 4945.956681378426,
+      "percent_7d": -2.136641033488,
+      "percent_30d": 4.385673231731
+    },
+    {
+      "rank": 325,
+      "name": "DoubleZero",
+      "symbol": "2Z",
+      "market_cap": 45565396.01067044,
+      "volume_24h": 2849114.840286807,
+      "percent_7d": -1.644897887173,
+      "percent_30d": -20.879507319111
+    },
+    {
+      "rank": 326,
+      "name": "Ritual",
+      "symbol": "RITUAL",
+      "market_cap": 45494819.61731071,
+      "volume_24h": 3109478.348544751,
+      "percent_7d": -21.826831692477,
+      "percent_30d": 9.165640931033
+    },
+    {
+      "rank": 327,
+      "name": "Cheems (cheems.pet)",
+      "symbol": "CHEEMS",
+      "market_cap": 45463878.79324373,
+      "volume_24h": 681881.3476071365,
+      "percent_7d": -5.873751206763,
+      "percent_30d": -16.214935085427
+    },
+    {
+      "rank": 328,
+      "name": "EscoinToken",
+      "symbol": "ELG",
+      "market_cap": 45144817.42253831,
+      "volume_24h": 421461.8764161118,
+      "percent_7d": -0.233259173423,
+      "percent_30d": 0.779231762529
+    },
+    {
+      "rank": 329,
+      "name": "Seeker",
+      "symbol": "SKR",
+      "market_cap": 45099387.46816579,
+      "volume_24h": 6489182.720105765,
+      "percent_7d": 7.171651581614,
+      "percent_30d": -6.947876670975
+    },
+    {
+      "rank": 330,
+      "name": "Wormhole",
+      "symbol": "W",
+      "market_cap": 44545584.78709471,
+      "volume_24h": 10247086.152462933,
+      "percent_7d": 0.360762152851,
+      "percent_30d": -30.168861538406
+    },
+    {
+      "rank": 331,
+      "name": "AIVIVE",
+      "symbol": "AVV",
+      "market_cap": 44390786.97932821,
+      "volume_24h": 78773.72491821746,
+      "percent_7d": 0.310843172727,
+      "percent_30d": 11.98431913233
+    },
+    {
+      "rank": 332,
+      "name": "Purr",
+      "symbol": "PURR",
+      "market_cap": 43851496.91530384,
+      "volume_24h": 792449.7758389289,
+      "percent_7d": -1.619445018809,
+      "percent_30d": -3.338392242169
+    },
+    {
+      "rank": 333,
+      "name": "Theta Fuel",
+      "symbol": "TFUEL",
+      "market_cap": 43570242.00687099,
+      "volume_24h": 619993.7997203661,
+      "percent_7d": -1.894015906512,
+      "percent_30d": -13.378340321161
+    },
+    {
+      "rank": 334,
+      "name": "Gala",
+      "symbol": "GALA",
+      "market_cap": 43787529.574571446,
+      "volume_24h": 12024696.095946198,
+      "percent_7d": -0.963441307333,
+      "percent_30d": -40.331442426952
+    },
+    {
+      "rank": 335,
+      "name": "Arcium",
+      "symbol": "ARX",
+      "market_cap": 43568237.69060281,
+      "volume_24h": 6966474.378486789,
+      "percent_7d": 3.051753245777,
+      "percent_30d": 17.31939889956
+    },
+    {
+      "rank": 336,
+      "name": "XPR Network",
+      "symbol": "XPR",
+      "market_cap": 43517831.72545405,
+      "volume_24h": 2164791.9194995305,
+      "percent_7d": -0.282799643557,
+      "percent_30d": -26.110527702126
+    },
+    {
+      "rank": 337,
+      "name": "USD.AI",
+      "symbol": "CHIP",
+      "market_cap": 43126093.03977469,
+      "volume_24h": 9334140.51025373,
+      "percent_7d": 21.378122022208,
+      "percent_30d": -28.160943845791
+    },
+    {
+      "rank": 338,
+      "name": "Official Melania Meme",
+      "symbol": "MELANIA",
+      "market_cap": 43156408.69713293,
+      "volume_24h": 4160081.8304460472,
+      "percent_7d": 1.518234481989,
+      "percent_30d": -15.54133573074
+    },
+    {
+      "rank": 339,
+      "name": "MegaETH",
+      "symbol": "MEGA",
+      "market_cap": 42700104.92370671,
+      "volume_24h": 5227073.878181165,
+      "percent_7d": -2.285147085438,
+      "percent_30d": -1.685798031129
+    },
+    {
+      "rank": 340,
+      "name": "VeThor Token",
+      "symbol": "VTHO",
+      "market_cap": 41945052.50836673,
+      "volume_24h": 2734209.63316395,
+      "percent_7d": 7.464744847194,
+      "percent_30d": -5.978273650743
+    },
+    {
+      "rank": 341,
+      "name": "Kusama",
+      "symbol": "KSM",
+      "market_cap": 41630037.48507289,
+      "volume_24h": 1839122.4019185328,
+      "percent_7d": 1.433242173019,
+      "percent_30d": -14.507487806675
+    },
+    {
+      "rank": 342,
+      "name": "Livepeer",
+      "symbol": "LPT",
+      "market_cap": 41471919.423010394,
+      "volume_24h": 3912226.9365207036,
+      "percent_7d": -4.759177804508,
+      "percent_30d": -36.408471169615
+    },
+    {
+      "rank": 343,
+      "name": "DigiByte",
+      "symbol": "DGB",
+      "market_cap": 41174006.812385924,
+      "volume_24h": 2042936.0716421169,
+      "percent_7d": -4.158050631877,
+      "percent_30d": -13.368094871564
+    },
+    {
+      "rank": 344,
+      "name": "GoPlus Security",
+      "symbol": "GPS",
+      "market_cap": 41038824.99845996,
+      "volume_24h": 3203148.9766120557,
+      "percent_7d": -1.587749827117,
+      "percent_30d": -20.571801567853
+    },
+    {
+      "rank": 345,
+      "name": "Linea",
+      "symbol": "LINEA",
+      "market_cap": 40876861.78752796,
+      "volume_24h": 12828487.597028557,
+      "percent_7d": 10.982778886884,
+      "percent_30d": 8.484339112734
+    },
+    {
+      "rank": 346,
+      "name": "Baby Doge Coin",
+      "symbol": "BABYDOGE",
+      "market_cap": 40737315.38236279,
+      "volume_24h": 1371180.227692552,
+      "percent_7d": 0.501076848324,
+      "percent_30d": -10.990285430055
+    },
+    {
+      "rank": 347,
+      "name": "Locus Chain",
+      "symbol": "LOCUS",
+      "market_cap": 40686842.7366719,
+      "volume_24h": 58924.49966957807,
+      "percent_7d": 4.559611470649,
+      "percent_30d": 145.909881544631
+    },
+    {
+      "rank": 348,
+      "name": "Synthetix",
+      "symbol": "SNX",
+      "market_cap": 40700396.141789675,
+      "volume_24h": 4571482.986834079,
+      "percent_7d": 3.237616953371,
+      "percent_30d": -19.093977522636
+    },
+    {
+      "rank": 349,
+      "name": "Aegis YUSD",
+      "symbol": "YUSD",
+      "market_cap": 40618761.127305776,
+      "volume_24h": 6094.1708916896105,
+      "percent_7d": 0.118675791008,
+      "percent_30d": 0.048183381929
+    },
+    {
+      "rank": 350,
+      "name": "Frankencoin",
+      "symbol": "ZCHF",
+      "market_cap": 40523136.46894367,
+      "volume_24h": 639045.4243322673,
+      "percent_7d": -0.610681124654,
+      "percent_30d": -3.583928290115
+    },
+    {
+      "rank": 351,
+      "name": "Ampleforth",
+      "symbol": "AMPL",
+      "market_cap": 40168499.84620076,
+      "volume_24h": 1.2857128591227518,
+      "percent_7d": 26.681530381739,
+      "percent_30d": 8.678734860811
+    },
+    {
+      "rank": 352,
+      "name": "Semicon Bull 3X ETF Tokenized bStocks",
+      "symbol": "SOXLB",
+      "market_cap": 39705460.321371354,
+      "volume_24h": 40908385.7450642,
+      "percent_7d": -13.10511148961,
+      "percent_30d": -14.373463241543
+    },
+    {
+      "rank": 353,
+      "name": "Venus",
+      "symbol": "XVS",
+      "market_cap": 39648561.41094237,
+      "volume_24h": 874878.7901991701,
+      "percent_7d": 0.930896237672,
+      "percent_30d": 2.064055769635
+    },
+    {
+      "rank": 354,
+      "name": "Espresso",
+      "symbol": "ESP",
+      "market_cap": 39299396.69039005,
+      "volume_24h": 8044533.9848760925,
+      "percent_7d": -3.741490478681,
+      "percent_30d": -2.300481746008
+    },
+    {
+      "rank": 355,
+      "name": "Amp",
+      "symbol": "AMP",
+      "market_cap": 39398073.12393413,
+      "volume_24h": 2916140.3428713083,
+      "percent_7d": -2.366976628612,
+      "percent_30d": -6.476105590259
+    },
+    {
+      "rank": 356,
+      "name": "Merlin Chain",
+      "symbol": "MERL",
+      "market_cap": 39256726.591075525,
+      "volume_24h": 1282984.1474129355,
+      "percent_7d": -0.724474109871,
+      "percent_30d": -4.548691754404
+    },
+    {
+      "rank": 357,
+      "name": "MarsCoin",
+      "symbol": "MARSCOIN",
+      "market_cap": 39094734.443370685,
+      "volume_24h": 8440825.04705501,
+      "percent_7d": -6.92813244436,
+      "percent_30d": 8.524236395172
+    },
+    {
+      "rank": 358,
+      "name": "Threshold",
+      "symbol": "T",
+      "market_cap": 39049957.62858747,
+      "volume_24h": 2356116.0440187594,
+      "percent_7d": 6.344857336489,
+      "percent_30d": -8.929025253528
+    },
+    {
+      "rank": 359,
+      "name": "ZetaChain",
+      "symbol": "ZETA",
+      "market_cap": 38977870.429258004,
+      "volume_24h": 3645966.3536947556,
+      "percent_7d": -1.291204110879,
+      "percent_30d": -23.383083080339
+    },
+    {
+      "rank": 360,
+      "name": "SushiSwap",
+      "symbol": "SUSHI",
+      "market_cap": 38825803.214541,
+      "volume_24h": 10127945.884153962,
+      "percent_7d": 3.340899007135,
+      "percent_30d": -9.832608481466
+    },
+    {
+      "rank": 361,
+      "name": "Lista DAO",
+      "symbol": "LISTA",
+      "market_cap": 38172613.41246682,
+      "volume_24h": 4087379.5250920416,
+      "percent_7d": -19.69326172691,
+      "percent_30d": -13.247104880039
+    },
+    {
+      "rank": 362,
+      "name": "ECOMI",
+      "symbol": "OMI",
+      "market_cap": 37233478.22545297,
+      "volume_24h": 752667.2883363126,
+      "percent_7d": 0.243589996216,
+      "percent_30d": -18.695827349522
+    },
+    {
+      "rank": 363,
+      "name": "Zano",
+      "symbol": "ZANO",
+      "market_cap": 37126449.66914213,
+      "volume_24h": 98307.6172534729,
+      "percent_7d": 7.048891858755,
+      "percent_30d": -27.384650200764
+    },
+    {
+      "rank": 364,
+      "name": "StraitsX USD",
+      "symbol": "XUSD",
+      "market_cap": 37127629.3564262,
+      "volume_24h": 14384660.33390266,
+      "percent_7d": -0.013066586047,
+      "percent_30d": -0.00600961095
+    },
+    {
+      "rank": 365,
+      "name": "Bio Protocol",
+      "symbol": "BIO",
+      "market_cap": 36723558.19088256,
+      "volume_24h": 35209115.44162399,
+      "percent_7d": 10.159130706129,
+      "percent_30d": -5.386585996248
+    },
+    {
+      "rank": 366,
+      "name": "Turbo",
+      "symbol": "TURBO",
+      "market_cap": 36913146.72137062,
+      "volume_24h": 24724894.98197679,
+      "percent_7d": 16.053662150626,
+      "percent_30d": -8.354585603872
+    },
+    {
+      "rank": 367,
+      "name": "QANplatform",
+      "symbol": "QANX",
+      "market_cap": 36445961.2348004,
+      "volume_24h": 1472356.9098483485,
+      "percent_7d": 19.277080592359,
+      "percent_30d": 105.366718180274
+    },
+    {
+      "rank": 368,
+      "name": "Trusta.AI",
+      "symbol": "TA",
+      "market_cap": 36320806.89391637,
+      "volume_24h": 2428320.0301697557,
+      "percent_7d": -7.480048097479,
+      "percent_30d": -17.543232078818
+    },
+    {
+      "rank": 369,
+      "name": "NVIDIA Tokenized Stock (Ondo)",
+      "symbol": "NVDAON",
+      "market_cap": 36220066.13740868,
+      "volume_24h": 2076998.515268849,
+      "percent_7d": -3.512100124956,
+      "percent_30d": -10.997918276341
+    },
+    {
+      "rank": 370,
+      "name": "Tellor",
+      "symbol": "TRB",
+      "market_cap": 36179686.43087647,
+      "volume_24h": 10382964.655876745,
+      "percent_7d": 5.847385537102,
+      "percent_30d": -3.572094332033
+    },
+    {
+      "rank": 371,
+      "name": "OpenGradient",
+      "symbol": "OPG",
+      "market_cap": 36112903.00599274,
+      "volume_24h": 5043203.978417596,
+      "percent_7d": -3.496124081195,
+      "percent_30d": -6.323686283297
+    },
+    {
+      "rank": 372,
+      "name": "DODO",
+      "symbol": "DODO",
+      "market_cap": 35678040.89113154,
+      "volume_24h": 2484212.806008669,
+      "percent_7d": -2.518579270454,
+      "percent_30d": -7.243377011298
+    },
+    {
+      "rank": 373,
+      "name": "\u725b\u6765 (Niu Lai)",
+      "symbol": "\u725b\u6765",
+      "market_cap": 35606839.76173761,
+      "volume_24h": 6092545.062304522,
+      "percent_7d": -3.176687899041,
+      "percent_30d": -24.035876657446
+    },
+    {
+      "rank": 374,
+      "name": "Celo Dollar",
+      "symbol": "CUSD",
+      "market_cap": 35541662.054844886,
+      "volume_24h": 531724.0332715709,
+      "percent_7d": -0.035692417558,
+      "percent_30d": -0.030439645605
+    },
+    {
+      "rank": 375,
+      "name": "StorX Network",
+      "symbol": "SRX",
+      "market_cap": 35446592.0606765,
+      "volume_24h": 861858.0899499771,
+      "percent_7d": -1.757840949556,
+      "percent_30d": -12.345374018396
+    },
+    {
+      "rank": 376,
+      "name": "Micron Technology Tokenized bStocks",
+      "symbol": "MUB",
+      "market_cap": 35364449.53909657,
+      "volume_24h": 7413049.938018648,
+      "percent_7d": -10.20144099566,
+      "percent_30d": -0.617973220212
+    },
+    {
+      "rank": 377,
+      "name": "0G",
+      "symbol": "0G",
+      "market_cap": 35375511.42414242,
+      "volume_24h": 7344264.085212103,
+      "percent_7d": 3.845278426934,
+      "percent_30d": -31.96627941172
+    },
+    {
+      "rank": 378,
+      "name": "CTC",
+      "symbol": "CTC",
+      "market_cap": 35195128.293584675,
+      "volume_24h": 3668339.555672802,
+      "percent_7d": -7.026304298011,
+      "percent_30d": 2.714780749741
+    },
+    {
+      "rank": 379,
+      "name": "Dusk",
+      "symbol": "DUSK",
+      "market_cap": 35052121.326198116,
+      "volume_24h": 3864721.149365211,
+      "percent_7d": 3.155620509356,
+      "percent_30d": -7.982887305207
+    },
+    {
+      "rank": 380,
+      "name": "Wiki Cat",
+      "symbol": "WKC",
+      "market_cap": 34952471.3536864,
+      "volume_24h": 407890.2781200741,
+      "percent_7d": 47.562082230519,
+      "percent_30d": 65.23018199726
+    },
+    {
+      "rank": 381,
+      "name": "Abey",
+      "symbol": "ABEY",
+      "market_cap": 34792880.81763277,
+      "volume_24h": 7260.890528213253,
+      "percent_7d": -0.229182849069,
+      "percent_30d": 2.257676684734
+    },
+    {
+      "rank": 382,
+      "name": "Qubic",
+      "symbol": "QUBIC",
+      "market_cap": 34697320.184724934,
+      "volume_24h": 744793.4363409914,
+      "percent_7d": -7.626439185832,
+      "percent_30d": -30.880563996247
+    },
+    {
+      "rank": 383,
+      "name": "ZIG Finance",
+      "symbol": "ZIG",
+      "market_cap": 34690845.56895034,
+      "volume_24h": 2202872.5825456837,
+      "percent_7d": -6.152063259827,
+      "percent_30d": -14.943567431189
+    },
+    {
+      "rank": 384,
+      "name": "Nebius Tokenized bStocks",
+      "symbol": "NBISB",
+      "market_cap": 34385866.624147855,
+      "volume_24h": 4191473.9449132634,
+      "percent_7d": -8.181750862549,
+      "percent_30d": -7.887128246839
+    },
+    {
+      "rank": 385,
+      "name": "Centrifuge",
+      "symbol": "CFG",
+      "market_cap": 34265545.07500652,
+      "volume_24h": 5610107.437603369,
+      "percent_7d": 0.095423347161,
+      "percent_30d": 15.187898570937
+    },
+    {
+      "rank": 386,
+      "name": "Magnificent 7 and Crypto Portfolio Tokenized Assets (Ondo)",
+      "symbol": "MAG7XON",
+      "market_cap": 33895925.690149866,
+      "volume_24h": 42505.98877426025,
+      "percent_7d": -1.002865115003,
+      "percent_30d": -3.930704976716
+    },
+    {
+      "rank": 387,
+      "name": "NotInEmploymentEducationTraining",
+      "symbol": "NEET",
+      "market_cap": 33698665.25436677,
+      "volume_24h": 857005.8917471382,
+      "percent_7d": 14.763619522203,
+      "percent_30d": 63.604832511107
+    },
+    {
+      "rank": 388,
+      "name": "Strategy Stretch Preferred Tokenized Stock (Ondo)",
+      "symbol": "STRCON",
+      "market_cap": 33553854.620579187,
+      "volume_24h": 1989188.5429774981,
+      "percent_7d": 1.479772727424,
+      "percent_30d": 2.046129346542
+    },
+    {
+      "rank": 389,
+      "name": "Mango",
+      "symbol": "MNGO",
+      "market_cap": 33506487.040207453,
+      "volume_24h": 950.1722243422674,
+      "percent_7d": 1.429705552786,
+      "percent_30d": -5.699347242314
+    },
+    {
+      "rank": 390,
+      "name": "Gemini Dollar",
+      "symbol": "GUSD",
+      "market_cap": 33425527.36006904,
+      "volume_24h": 997500.3231045573,
+      "percent_7d": -0.070055984316,
+      "percent_30d": 0.014344260997
+    },
+    {
+      "rank": 391,
+      "name": "BUSD",
+      "symbol": "BUSD",
+      "market_cap": 33354905.229042694,
+      "volume_24h": 883699.2600695167,
+      "percent_7d": 0.100534576728,
+      "percent_30d": 0.033146457215
+    },
+    {
+      "rank": 392,
+      "name": "MultiBank Group",
+      "symbol": "MBG",
+      "market_cap": 33315437.39595403,
+      "volume_24h": 5597283.006448096,
+      "percent_7d": -0.527965239101,
+      "percent_30d": -2.024120938031
+    },
+    {
+      "rank": 393,
+      "name": "Ore",
+      "symbol": "ORE",
+      "market_cap": 33065897.254363507,
+      "volume_24h": 561511.0198271638,
+      "percent_7d": -12.611345926858,
+      "percent_30d": -14.509126229502
+    },
+    {
+      "rank": 394,
+      "name": "BIM",
+      "symbol": "BIM",
+      "market_cap": 32788542.72807808,
+      "volume_24h": 162007.19314580588,
+      "percent_7d": 5.488685689959,
+      "percent_30d": -2.237064322178
+    },
+    {
+      "rank": 395,
+      "name": "Holoworld AI",
+      "symbol": "HOLO",
+      "market_cap": 32679027.826724578,
+      "volume_24h": 1759607.1844012206,
+      "percent_7d": 10.92471526402,
+      "percent_30d": -13.225215838104
+    },
+    {
+      "rank": 396,
+      "name": "Rootstock Infrastructure Framework",
+      "symbol": "RIF",
+      "market_cap": 32644722.6947519,
+      "volume_24h": 6778437.087751342,
+      "percent_7d": -7.139859209276,
+      "percent_30d": 1.766094703824
+    },
+    {
+      "rank": 397,
+      "name": "Astar",
+      "symbol": "ASTR",
+      "market_cap": 32686142.501739584,
+      "volume_24h": 1022544.1196210061,
+      "percent_7d": -0.432165325837,
+      "percent_30d": -16.962645722076
+    },
+    {
+      "rank": 398,
+      "name": "Irys",
+      "symbol": "IRYS",
+      "market_cap": 32614075.767225202,
+      "volume_24h": 3742664.5149321626,
+      "percent_7d": -0.456462006649,
+      "percent_30d": -12.141415905419
+    },
+    {
+      "rank": 399,
+      "name": "XPIN Network",
+      "symbol": "XPIN",
+      "market_cap": 32598676.868935365,
+      "volume_24h": 657696.0551946731,
+      "percent_7d": -1.468255716802,
+      "percent_30d": -3.942627247079
+    },
+    {
+      "rank": 400,
+      "name": "Axelar",
+      "symbol": "AXL",
+      "market_cap": 32576458.5081649,
+      "volume_24h": 3982949.0198391555,
+      "percent_7d": 2.854302185688,
+      "percent_30d": -18.599885562953
+    },
+    {
+      "rank": 401,
+      "name": "Allora",
+      "symbol": "ALLO",
+      "market_cap": 32528015.4374928,
+      "volume_24h": 7634514.670330705,
+      "percent_7d": -8.494766991405,
+      "percent_30d": 37.154340434292
+    },
+    {
+      "rank": 402,
+      "name": "Altlayer",
+      "symbol": "ALT",
+      "market_cap": 32094669.719232395,
+      "volume_24h": 5526060.615814337,
+      "percent_7d": 1.812724971702,
+      "percent_30d": -9.689047206666
+    },
+    {
+      "rank": 403,
+      "name": "Ontology",
+      "symbol": "ONT",
+      "market_cap": 31930967.311963085,
+      "volume_24h": 3915823.4997298247,
+      "percent_7d": 1.717222741561,
+      "percent_30d": -8.377159933164
+    },
+    {
+      "rank": 404,
+      "name": "Dolphin",
+      "symbol": "POD",
+      "market_cap": 31665693.084810276,
+      "volume_24h": 3473128.3520859447,
+      "percent_7d": 19.049724647556,
+      "percent_30d": 9.932062516615
+    },
+    {
+      "rank": 405,
+      "name": "BSquared Network",
+      "symbol": "B2",
+      "market_cap": 31289831.16333502,
+      "volume_24h": 2578780.051322302,
+      "percent_7d": -3.654702764592,
+      "percent_30d": 16.032411334354
+    },
+    {
+      "rank": 406,
+      "name": "Celo",
+      "symbol": "CELO",
+      "market_cap": 31149148.85093112,
+      "volume_24h": 2267795.279574625,
+      "percent_7d": 3.456478399562,
+      "percent_30d": -13.701913666038
+    },
+    {
+      "rank": 407,
+      "name": "Aleo",
+      "symbol": "ALEO",
+      "market_cap": 31058923.984376457,
+      "volume_24h": 1099457.7721494136,
+      "percent_7d": -5.466271819498,
+      "percent_30d": -31.79333258363
+    },
+    {
+      "rank": 408,
+      "name": "AI Rig Complex",
+      "symbol": "ARC",
+      "market_cap": 31020433.474217672,
+      "volume_24h": 1344429.1414227898,
+      "percent_7d": 17.845724348626,
+      "percent_30d": 10.632597279388
+    },
+    {
+      "rank": 409,
+      "name": "BOOK OF MEME",
+      "symbol": "BOME",
+      "market_cap": 30966626.235300742,
+      "volume_24h": 5029812.500855935,
+      "percent_7d": 3.817744696365,
+      "percent_30d": -8.475422440794
+    },
+    {
+      "rank": 410,
+      "name": "Polymesh",
+      "symbol": "POLYX",
+      "market_cap": 30942005.485898733,
+      "volume_24h": 584417.6388293314,
+      "percent_7d": 2.082471054589,
+      "percent_30d": -11.753038755568
+    },
+    {
+      "rank": 411,
+      "name": "Helium",
+      "symbol": "HNT",
+      "market_cap": 30850664.222665776,
+      "volume_24h": 1332842.8078769771,
+      "percent_7d": -3.145963791308,
+      "percent_30d": -20.614111640109
+    },
+    {
+      "rank": 412,
+      "name": "LUSD",
+      "symbol": "LUSD",
+      "market_cap": 30724228.75855119,
+      "volume_24h": 0.0,
+      "percent_7d": -0.069957182964,
+      "percent_30d": -0.049354831477
+    },
+    {
+      "rank": 413,
+      "name": "io.net",
+      "symbol": "IO",
+      "market_cap": 30638094.75089442,
+      "volume_24h": 5662324.404216632,
+      "percent_7d": -2.775858631376,
+      "percent_30d": -28.24837533779
+    },
+    {
+      "rank": 414,
+      "name": "Jelly-My-Jelly",
+      "symbol": "JELLYJELLY",
+      "market_cap": 30607977.432072174,
+      "volume_24h": 4522416.8914901335,
+      "percent_7d": 30.612241651104,
+      "percent_30d": -21.298816274209
+    },
+    {
+      "rank": 415,
+      "name": "aelf",
+      "symbol": "ELF",
+      "market_cap": 30565793.836324092,
+      "volume_24h": 1785408.077603973,
+      "percent_7d": -9.461095825269,
+      "percent_30d": -8.314042797058
+    },
+    {
+      "rank": 416,
+      "name": "OKZOO",
+      "symbol": "AIOT",
+      "market_cap": 30450651.16379961,
+      "volume_24h": 1655719.7936495373,
+      "percent_7d": 9.828174598885,
+      "percent_30d": -36.305458279127
+    },
+    {
+      "rank": 417,
+      "name": "Toshi",
+      "symbol": "TOSHI",
+      "market_cap": 30331034.273108106,
+      "volume_24h": 2705471.834995759,
+      "percent_7d": 2.74246554174,
+      "percent_30d": -9.323591499709
+    },
+    {
+      "rank": 418,
+      "name": "Bless",
+      "symbol": "BLESS",
+      "market_cap": 29995529.140015684,
+      "volume_24h": 11084503.437687084,
+      "percent_7d": 23.692915173217,
+      "percent_30d": -25.497753993523
+    },
+    {
+      "rank": 419,
+      "name": "Artificial Inu",
+      "symbol": "AI",
+      "market_cap": 29984649.578642715,
+      "volume_24h": 1358433.3183556993,
+      "percent_7d": -6.910369697841,
+      "percent_30d": 53.281364125676
+    },
+    {
+      "rank": 420,
+      "name": "Across Protocol",
+      "symbol": "ACX",
+      "market_cap": 29836501.153157294,
+      "volume_24h": 19816.019215385608,
+      "percent_7d": -5.14344049658,
+      "percent_30d": -7.222144724856
+    },
+    {
+      "rank": 421,
+      "name": "Anthropic Tokenized bStocks",
+      "symbol": "ANTB",
+      "market_cap": 29747056.41602879,
+      "volume_24h": 29149617.85698439,
+      "percent_7d": -1.502698168772,
+      "percent_30d": 50.466251996961
+    },
+    {
+      "rank": 422,
+      "name": "Concrete",
+      "symbol": "CT",
+      "market_cap": 29146095.37040859,
+      "volume_24h": 8949216.393914672,
+      "percent_7d": 2.756852399014,
+      "percent_30d": 17.733387785654
+    },
+    {
+      "rank": 423,
+      "name": "Gravity",
+      "symbol": "G",
+      "market_cap": 29115392.24393627,
+      "volume_24h": 3668384.0392831555,
+      "percent_7d": 8.980225917061,
+      "percent_30d": -9.99836820234
+    },
+    {
+      "rank": 424,
+      "name": "deBridge",
+      "symbol": "DBR",
+      "market_cap": 29108312.09308773,
+      "volume_24h": 1961183.1509282044,
+      "percent_7d": 4.853446860644,
+      "percent_30d": 6.96070113165
+    },
+    {
+      "rank": 425,
+      "name": "Momentum",
+      "symbol": "MMT",
+      "market_cap": 28962527.331441004,
+      "volume_24h": 18644329.245770648,
+      "percent_7d": -7.964579920095,
+      "percent_30d": 18.593534328124
+    },
+    {
+      "rank": 426,
+      "name": "Vitalum",
+      "symbol": "VAM",
+      "market_cap": 28904028.300154395,
+      "volume_24h": 493277.526038186,
+      "percent_7d": 6.395782891648,
+      "percent_30d": -15.760972656643
+    },
+    {
+      "rank": 427,
+      "name": "Treasure",
+      "symbol": "MAGIC",
+      "market_cap": 28933475.01523827,
+      "volume_24h": 25382201.071251396,
+      "percent_7d": 14.427249586339,
+      "percent_30d": 27.660139743136
+    },
+    {
+      "rank": 428,
+      "name": "ssv.network",
+      "symbol": "SSV",
+      "market_cap": 28692565.508464657,
+      "volume_24h": 2965622.7009050655,
+      "percent_7d": -5.175081870913,
+      "percent_30d": -24.207421769918
+    },
+    {
+      "rank": 429,
+      "name": "USDK",
+      "symbol": "USDK",
+      "market_cap": 28660255.369913068,
+      "volume_24h": 0.0,
+      "percent_7d": -0.215232197715,
+      "percent_30d": 1.35582414676
+    },
+    {
+      "rank": 430,
+      "name": "Intel Tokenized bStocks",
+      "symbol": "INTCB",
+      "market_cap": 28581183.298884377,
+      "volume_24h": 3396427.3499486884,
+      "percent_7d": -2.677367990265,
+      "percent_30d": -5.25107622567
+    },
+    {
+      "rank": 431,
+      "name": "Notcoin",
+      "symbol": "NOT",
+      "market_cap": 28632947.516908173,
+      "volume_24h": 5772023.5126715675,
+      "percent_7d": 0.412593924227,
+      "percent_30d": 0.022079791042
+    },
+    {
+      "rank": 432,
+      "name": "Nano",
+      "symbol": "XNO",
+      "market_cap": 28478006.8085946,
+      "volume_24h": 78669.0813471,
+      "percent_7d": -3.357562477957,
+      "percent_30d": -24.381867650403
+    },
+    {
+      "rank": 433,
+      "name": "Open Campus",
+      "symbol": "EDU",
+      "market_cap": 28469880.208827466,
+      "volume_24h": 1038888.5365264136,
+      "percent_7d": -7.984641030641,
+      "percent_30d": -23.944461969393
+    },
+    {
+      "rank": 434,
+      "name": "Element",
+      "symbol": "ELMT",
+      "market_cap": 28429746.991936896,
+      "volume_24h": 1674591.4477280832,
+      "percent_7d": 1.815511663497,
+      "percent_30d": 30795.922319045676
+    },
+    {
+      "rank": 435,
+      "name": "Kava",
+      "symbol": "KAVA",
+      "market_cap": 28366976.113818977,
+      "volume_24h": 3925798.413541225,
+      "percent_7d": -6.396854632552,
+      "percent_30d": -3.593026163781
+    },
+    {
+      "rank": 436,
+      "name": "MEET48",
+      "symbol": "IDOL",
+      "market_cap": 28273430.852616373,
+      "volume_24h": 7298536.044667275,
+      "percent_7d": 12.756284418391,
+      "percent_30d": 23.486203142433
+    },
+    {
+      "rank": 437,
+      "name": "TROLL (SOL)",
+      "symbol": "TROLL",
+      "market_cap": 27995771.49242069,
+      "volume_24h": 2162269.2806933313,
+      "percent_7d": 36.300424143119,
+      "percent_30d": 12.245180416484
+    },
+    {
+      "rank": 438,
+      "name": "GOHOME",
+      "symbol": "GOHOME",
+      "market_cap": 27925787.75639035,
+      "volume_24h": 174468.87977660567,
+      "percent_7d": 0.755140159094,
+      "percent_30d": -15.113636524181
+    },
+    {
+      "rank": 439,
+      "name": "SPACE ID",
+      "symbol": "ID",
+      "market_cap": 27962594.401738904,
+      "volume_24h": 5446216.474394162,
+      "percent_7d": -2.071137029973,
+      "percent_30d": -12.835360370962
+    },
+    {
+      "rank": 440,
+      "name": "Frax (prev. FXS)",
+      "symbol": "FRAX",
+      "market_cap": 27784091.111306682,
+      "volume_24h": 7046800.218317215,
+      "percent_7d": -22.166150519611,
+      "percent_30d": 23.554156805355
+    },
+    {
+      "rank": 441,
+      "name": "ChainOpera AI",
+      "symbol": "COAI",
+      "market_cap": 27700416.89765349,
+      "volume_24h": 2819537.1621802817,
+      "percent_7d": -11.287761972628,
+      "percent_30d": -22.378098968072
+    },
+    {
+      "rank": 442,
+      "name": "Siacoin",
+      "symbol": "SC",
+      "market_cap": 27607229.06820121,
+      "volume_24h": 2218279.9887765623,
+      "percent_7d": -4.66594505865,
+      "percent_30d": -17.538166015275
+    },
+    {
+      "rank": 443,
+      "name": "Velvet",
+      "symbol": "VELVET",
+      "market_cap": 27603899.904362462,
+      "volume_24h": 2287285.100498886,
+      "percent_7d": -12.324619386973,
+      "percent_30d": -49.236491788345
+    },
+    {
+      "rank": 444,
+      "name": "Electronic USD",
+      "symbol": "EUSD",
+      "market_cap": 27485776.94073269,
+      "volume_24h": 29316.249811287857,
+      "percent_7d": -0.055397546754,
+      "percent_30d": -0.01240511052
+    },
+    {
+      "rank": 445,
+      "name": "Mubarak",
+      "symbol": "MUBARAK",
+      "market_cap": 27416874.13331759,
+      "volume_24h": 10529250.012815261,
+      "percent_7d": 4.688085294638,
+      "percent_30d": 17.099528420307
+    },
+    {
+      "rank": 446,
+      "name": "DEAPcoin",
+      "symbol": "DEP",
+      "market_cap": 27405085.844669733,
+      "volume_24h": 145831.22394951712,
+      "percent_7d": -1.183216135792,
+      "percent_30d": -7.08688116409
+    },
+    {
+      "rank": 447,
+      "name": "BAS",
+      "symbol": "BAS",
+      "market_cap": 27389378.52320259,
+      "volume_24h": 1230684.10634042,
+      "percent_7d": 9.035666445613,
+      "percent_30d": -14.477103974477
+    },
+    {
+      "rank": 448,
+      "name": "Phala Network",
+      "symbol": "PHA",
+      "market_cap": 27295837.645150438,
+      "volume_24h": 14152132.853033742,
+      "percent_7d": 10.913836552984,
+      "percent_30d": 6.776836517312
+    },
+    {
+      "rank": 449,
+      "name": "Babylon",
+      "symbol": "BABY",
+      "market_cap": 27141214.76229966,
+      "volume_24h": 4189173.0967440726,
+      "percent_7d": 4.178972452513,
+      "percent_30d": -42.806533753118
+    },
+    {
+      "rank": 450,
+      "name": "Pirate Chain",
+      "symbol": "ARRR",
+      "market_cap": 27143879.3960496,
+      "volume_24h": 829.4893538704323,
+      "percent_7d": -13.064096219557,
+      "percent_30d": 26.270820412851
+    },
+    {
+      "rank": 451,
+      "name": "Ark",
+      "symbol": "ARK",
+      "market_cap": 27125810.636019908,
+      "volume_24h": 2608562.1643619924,
+      "percent_7d": 5.253535227888,
+      "percent_30d": 7.818870432653
+    },
+    {
+      "rank": 452,
+      "name": "REAL",
+      "symbol": "ASSET",
+      "market_cap": 27119918.101258725,
+      "volume_24h": 235108.8181688372,
+      "percent_7d": -0.396781767798,
+      "percent_30d": 31.013265721759
+    },
+    {
+      "rank": 453,
+      "name": "FUNToken",
+      "symbol": "FUN",
+      "market_cap": 27083177.389078904,
+      "volume_24h": 3132709.5009112647,
+      "percent_7d": 4.587936510483,
+      "percent_30d": 6.561038647998
+    },
+    {
+      "rank": 454,
+      "name": "Berachain",
+      "symbol": "BERA",
+      "market_cap": 26946361.09997343,
+      "volume_24h": 12618926.593255065,
+      "percent_7d": 6.62259092962,
+      "percent_30d": -18.072689834145
+    },
+    {
+      "rank": 455,
+      "name": "KUB Coin",
+      "symbol": "KUB",
+      "market_cap": 26929341.58763097,
+      "volume_24h": 148060.89194072058,
+      "percent_7d": -7.635751906158,
+      "percent_30d": -22.911863656023
+    },
+    {
+      "rank": 456,
+      "name": "KiiChain",
+      "symbol": "KII",
+      "market_cap": 26819007.76537298,
+      "volume_24h": 3126557.4462515125,
+      "percent_7d": 0.350111247155,
+      "percent_30d": 2.497752163552
+    },
+    {
+      "rank": 457,
+      "name": "OpenLedger",
+      "symbol": "OPEN",
+      "market_cap": 26807800.88390614,
+      "volume_24h": 3346070.696465084,
+      "percent_7d": -0.471644886774,
+      "percent_30d": -2.359847618345
+    },
+    {
+      "rank": 458,
+      "name": "BNB Standard Corporation Tokenized bStocks",
+      "symbol": "BNCB",
+      "market_cap": 26704726.196897853,
+      "volume_24h": 8084604.25912718,
+      "percent_7d": -8.329668641589,
+      "percent_30d": -5.314063468398
+    },
+    {
+      "rank": 459,
+      "name": "Orbs",
+      "symbol": "ORBS",
+      "market_cap": 26675101.234301116,
+      "volume_24h": 1669295.638439686,
+      "percent_7d": 0.285052140574,
+      "percent_30d": -14.517663979817
+    },
+    {
+      "rank": 460,
+      "name": "AI Leaders Portfolio Tokenized Assets (Ondo)",
+      "symbol": "BRAINON",
+      "market_cap": 26421319.839556508,
+      "volume_24h": 35926.03268465413,
+      "percent_7d": -2.889341839611,
+      "percent_30d": 1.449478772582
+    },
+    {
+      "rank": 461,
+      "name": "KAITO",
+      "symbol": "KAITO",
+      "market_cap": 26440281.27032921,
+      "volume_24h": 9902622.188486213,
+      "percent_7d": -0.941959769092,
+      "percent_30d": -30.420211067097
+    },
+    {
+      "rank": 462,
+      "name": "Felysyum",
+      "symbol": "FELY",
+      "market_cap": 26369015.83205247,
+      "volume_24h": 688634.5489106607,
+      "percent_7d": -1.175131398058,
+      "percent_30d": 18.634721435568
+    },
+    {
+      "rank": 463,
+      "name": "Popcat (SOL)",
+      "symbol": "POPCAT",
+      "market_cap": 26373242.480627548,
+      "volume_24h": 21419953.04250538,
+      "percent_7d": 13.282792508956,
+      "percent_30d": -4.069797308516
+    },
+    {
+      "rank": 464,
+      "name": "Memecoin",
+      "symbol": "MEME",
+      "market_cap": 26334448.069707483,
+      "volume_24h": 12833992.08941824,
+      "percent_7d": 5.351390922071,
+      "percent_30d": 37.065512559796
+    },
+    {
+      "rank": 465,
+      "name": "Sogni AI",
+      "symbol": "SOGNI",
+      "market_cap": 26037387.677149665,
+      "volume_24h": 103505.98442836874,
+      "percent_7d": 4.978049236945,
+      "percent_30d": 90.307753520791
+    },
+    {
+      "rank": 466,
+      "name": "XYO",
+      "symbol": "XYO",
+      "market_cap": 25225143.706710562,
+      "volume_24h": 2305427.666597231,
+      "percent_7d": -10.034994819789,
+      "percent_30d": -24.014171781145
+    },
+    {
+      "rank": 467,
+      "name": "Oasis",
+      "symbol": "ROSE",
+      "market_cap": 25917172.130671997,
+      "volume_24h": 4284137.6740808105,
+      "percent_7d": -7.856779867991,
+      "percent_30d": -28.315006056125
+    },
+    {
+      "rank": 468,
+      "name": "Tesla Tokenized Stock (Ondo)",
+      "symbol": "TSLAON",
+      "market_cap": 25659418.701132383,
+      "volume_24h": 2659056.054029506,
+      "percent_7d": -2.382637928981,
+      "percent_30d": -6.581623686625
+    },
+    {
+      "rank": 469,
+      "name": "Chainbase",
+      "symbol": "C",
+      "market_cap": 25600412.481387153,
+      "volume_24h": 9064584.692159958,
+      "percent_7d": 11.555996113851,
+      "percent_30d": -10.291955827314
+    },
+    {
+      "rank": 470,
+      "name": "State Street SPDR S&P 500 ETF Tokenized bStocks",
+      "symbol": "SPYB",
+      "market_cap": 25602099.67427084,
+      "volume_24h": 1985962.6273945936,
+      "percent_7d": -1.120720988544,
+      "percent_30d": -0.901748628225
+    },
+    {
+      "rank": 471,
+      "name": "Anonymous Cat",
+      "symbol": "ZCAT",
+      "market_cap": 25429267.792858016,
+      "volume_24h": 856826.861878091,
+      "percent_7d": 69.219510908179,
+      "percent_30d": 46.726365009362
+    },
+    {
+      "rank": 472,
+      "name": "OpenAI\nPre-IPO stock (Republic)",
+      "symbol": "PREOPAI",
+      "market_cap": 25555447.307982568,
+      "volume_24h": 324041.4118390107,
+      "percent_7d": -1.425826557004,
+      "percent_30d": 18.087555683676
+    },
+    {
+      "rank": 473,
+      "name": "Ontology Gas",
+      "symbol": "ONG",
+      "market_cap": 25544849.967929434,
+      "volume_24h": 1496149.0591955238,
+      "percent_7d": 5.958581284261,
+      "percent_30d": -1.633370639544
+    },
+    {
+      "rank": 474,
+      "name": "Aztec",
+      "symbol": "AZTEC",
+      "market_cap": 25455114.9912731,
+      "volume_24h": 4617648.632860579,
+      "percent_7d": 10.8292360713,
+      "percent_30d": 4.055586847937
+    },
+    {
+      "rank": 475,
+      "name": "COINDEPO",
+      "symbol": "COINDEPO",
+      "market_cap": 25347321.232598342,
+      "volume_24h": 1880702.7477476292,
+      "percent_7d": 4.347415536951,
+      "percent_30d": -11.848193542927
+    },
+    {
+      "rank": 476,
+      "name": "Ankr",
+      "symbol": "ANKR",
+      "market_cap": 25303246.868243054,
+      "volume_24h": 4109582.719906994,
+      "percent_7d": -4.242674118085,
+      "percent_30d": -19.43422419769
+    },
+    {
+      "rank": 477,
+      "name": "Tokenised GBP",
+      "symbol": "TGBP",
+      "market_cap": 25291722.07594084,
+      "volume_24h": 52103.821765730136,
+      "percent_7d": -0.471681488887,
+      "percent_30d": -2.761994770842
+    },
+    {
+      "rank": 478,
+      "name": "Vanta Network",
+      "symbol": "VANTA",
+      "market_cap": 25221034.46489995,
+      "volume_24h": 0.0,
+      "percent_7d": -10.088785944885,
+      "percent_30d": -15.308007798851
+    },
+    {
+      "rank": 479,
+      "name": "iExec RLC",
+      "symbol": "RLC",
+      "market_cap": 25102260.581884857,
+      "volume_24h": 1909364.959877014,
+      "percent_7d": -2.195947917543,
+      "percent_30d": -6.313954029578
+    },
+    {
+      "rank": 480,
+      "name": "Brett (Based)",
+      "symbol": "BRETT",
+      "market_cap": 25104022.804442804,
+      "volume_24h": 2101459.451022821,
+      "percent_7d": -5.336939855023,
+      "percent_30d": -23.496057197849
+    },
+    {
+      "rank": 481,
+      "name": "iShares 0-3 Month Treasury Bond Tokenized ETF (Ondo)",
+      "symbol": "SGOVON",
+      "market_cap": 25080381.81025932,
+      "volume_24h": 21202.81113265436,
+      "percent_7d": 0.075013333982,
+      "percent_30d": 0.316010524148
+    },
+    {
+      "rank": 482,
+      "name": "Request",
+      "symbol": "REQ",
+      "market_cap": 24901475.798632246,
+      "volume_24h": 426789.3000039744,
+      "percent_7d": -3.262221104006,
+      "percent_30d": -25.459539898876
+    },
+    {
+      "rank": 483,
+      "name": "Band",
+      "symbol": "BAND",
+      "market_cap": 24855935.380671296,
+      "volume_24h": 2907566.326817749,
+      "percent_7d": 3.067877200328,
+      "percent_30d": -14.305264277923
+    },
+    {
+      "rank": 484,
+      "name": "ETHGas",
+      "symbol": "GWEI",
+      "market_cap": 24618498.924037058,
+      "volume_24h": 8414037.338626066,
+      "percent_7d": 12.290587063985,
+      "percent_30d": 51.063697753478
+    },
+    {
+      "rank": 485,
+      "name": "cat in a dogs world",
+      "symbol": "MEW",
+      "market_cap": 24532229.734508906,
+      "volume_24h": 1612847.1391784684,
+      "percent_7d": 0.436626377821,
+      "percent_30d": -9.664115716848
+    },
+    {
+      "rank": 486,
+      "name": "Moo Deng (moodengsol.com)",
+      "symbol": "MOODENG",
+      "market_cap": 24396643.294028692,
+      "volume_24h": 4045787.5886525395,
+      "percent_7d": 1.134150133886,
+      "percent_30d": -16.731720703886
+    },
+    {
+      "rank": 487,
+      "name": "IoTeX",
+      "symbol": "IOTX",
+      "market_cap": 24205380.727821644,
+      "volume_24h": 1592881.0108965263,
+      "percent_7d": -3.382272430817,
+      "percent_30d": 7.694604472954
+    },
+    {
+      "rank": 488,
+      "name": "Rocket Pool",
+      "symbol": "RPL",
+      "market_cap": 24166124.137872756,
+      "volume_24h": 8252127.808279464,
+      "percent_7d": 1.496029365632,
+      "percent_30d": -18.08842564
+    },
+    {
+      "rank": 489,
+      "name": "Intel tokenized stock (xStock)",
+      "symbol": "INTCX",
+      "market_cap": 24113915.14916336,
+      "volume_24h": 1206732.601227135,
+      "percent_7d": -2.742628025411,
+      "percent_30d": -5.319661055892
+    },
+    {
+      "rank": 490,
+      "name": "Power Protocol",
+      "symbol": "POWER",
+      "market_cap": 23923409.12175496,
+      "volume_24h": 8104940.73178007,
+      "percent_7d": -22.632836718523,
+      "percent_30d": 92.025304429715
+    },
+    {
+      "rank": 491,
+      "name": "Sign",
+      "symbol": "SIGN",
+      "market_cap": 23808186.755883396,
+      "volume_24h": 3459692.64741254,
+      "percent_7d": 2.261757856325,
+      "percent_30d": -4.120455132697
+    },
+    {
+      "rank": 492,
+      "name": "Citrea",
+      "symbol": "CTR",
+      "market_cap": 23761330.20683776,
+      "volume_24h": 3404159.5453417674,
+      "percent_7d": 1.097159309478,
+      "percent_30d": 2.400235553281
+    },
+    {
+      "rank": 493,
+      "name": "Liquity USD",
+      "symbol": "LUSD",
+      "market_cap": 23582878.056563534,
+      "volume_24h": 18442.587037415764,
+      "percent_7d": 0.125102097691,
+      "percent_30d": 1.635572505573
+    },
+    {
+      "rank": 494,
+      "name": "Powerledger",
+      "symbol": "POWR",
+      "market_cap": 23572320.636852417,
+      "volume_24h": 2692130.504611976,
+      "percent_7d": 1.753743219093,
+      "percent_30d": 3.702411535162
+    },
+    {
+      "rank": 495,
+      "name": "Steem",
+      "symbol": "STEEM",
+      "market_cap": 23458492.240792196,
+      "volume_24h": 2750954.4432753567,
+      "percent_7d": 5.336693597102,
+      "percent_30d": -6.09690174279
+    },
+    {
+      "rank": 496,
+      "name": "Status",
+      "symbol": "SNT",
+      "market_cap": 23475730.451742645,
+      "volume_24h": 2129470.4676513276,
+      "percent_7d": -2.923296879519,
+      "percent_30d": -14.442140952613
+    },
+    {
+      "rank": 497,
+      "name": "Moonbirds",
+      "symbol": "BIRB",
+      "market_cap": 23401313.13137679,
+      "volume_24h": 4928113.0308319675,
+      "percent_7d": -19.141611757463,
+      "percent_30d": 49.860598182093
+    },
+    {
+      "rank": 498,
+      "name": "NEXPACE",
+      "symbol": "NXPC",
+      "market_cap": 23376686.722840056,
+      "volume_24h": 1330881.5160731766,
+      "percent_7d": 1.232549922755,
+      "percent_30d": -20.80717569
+    },
+    {
+      "rank": 499,
+      "name": "Succinct",
+      "symbol": "PROVE",
+      "market_cap": 23352853.695732754,
+      "volume_24h": 77664389.83309296,
+      "percent_7d": 13.009464801489,
+      "percent_30d": -11.29895884762
+    },
+    {
+      "rank": 500,
+      "name": "Verge",
+      "symbol": "XVG",
+      "market_cap": 22917267.703585148,
+      "volume_24h": 1474856.8336603302,
+      "percent_7d": -7.345229224497,
+      "percent_30d": -7.997560561367
+    },
+    {
+      "rank": 501,
+      "name": "Titan's Tap",
+      "symbol": "TIT",
+      "market_cap": 23260069.948021606,
+      "volume_24h": 12.558956440770658,
+      "percent_7d": -3.769062464901,
+      "percent_30d": -50.86624016394
+    },
+    {
+      "rank": 502,
+      "name": "Alchemy Pay",
+      "symbol": "ACH",
+      "market_cap": 23259801.495521437,
+      "volume_24h": 5174127.858530101,
+      "percent_7d": -23.170332040376,
+      "percent_30d": -37.708088199302
+    },
+    {
+      "rank": 503,
+      "name": "Casper",
+      "symbol": "CSPR",
+      "market_cap": 23119844.80716175,
+      "volume_24h": 781710.3872068422,
+      "percent_7d": -8.111132366779,
+      "percent_30d": -26.846378336121
+    },
+    {
+      "rank": 504,
+      "name": "Ronin",
+      "symbol": "RON",
+      "market_cap": 23125119.530002374,
+      "volume_24h": 303548.20293379715,
+      "percent_7d": -6.205793542008,
+      "percent_30d": -21.986645499672
+    },
+    {
+      "rank": 505,
+      "name": "Snek",
+      "symbol": "SNEK",
+      "market_cap": 22969232.22442485,
+      "volume_24h": 1493493.0967246331,
+      "percent_7d": -7.474429223197,
+      "percent_30d": -26.940212944718
+    },
+    {
+      "rank": 506,
+      "name": "Paycoin",
+      "symbol": "PCI",
+      "market_cap": 22911334.119129036,
+      "volume_24h": 173221.41638699087,
+      "percent_7d": -2.725859115687,
+      "percent_30d": -22.030497648508
+    },
+    {
+      "rank": 507,
+      "name": "Catizen",
+      "symbol": "CATI",
+      "market_cap": 22878214.219555516,
+      "volume_24h": 7319269.992129026,
+      "percent_7d": 7.567132563426,
+      "percent_30d": 10.716381868096
+    },
+    {
+      "rank": 508,
+      "name": "ApeX Protocol",
+      "symbol": "APEX",
+      "market_cap": 22847926.8966275,
+      "volume_24h": 2489090.640696117,
+      "percent_7d": 9.357149908143,
+      "percent_30d": 11.014278059091
+    },
+    {
+      "rank": 509,
+      "name": "Re",
+      "symbol": "RE",
+      "market_cap": 22803406.96738389,
+      "volume_24h": 13381598.831748128,
+      "percent_7d": -0.714792836814,
+      "percent_30d": -33.173070376167
+    },
+    {
+      "rank": 510,
+      "name": "Uquid Coin",
+      "symbol": "UQC",
+      "market_cap": 22790728.545156743,
+      "volume_24h": 33520.17782538143,
+      "percent_7d": -0.444649495868,
+      "percent_30d": -16.354771344148
+    },
+    {
+      "rank": 511,
+      "name": "HeyElsa",
+      "symbol": "ELSA",
+      "market_cap": 22739062.80038505,
+      "volume_24h": 20502350.311008465,
+      "percent_7d": 3.813121685835,
+      "percent_30d": -21.861040422381
+    },
+    {
+      "rank": 512,
+      "name": "Lisk",
+      "symbol": "LSK",
+      "market_cap": 22631744.68853439,
+      "volume_24h": 4623016.208406277,
+      "percent_7d": -1.462598280999,
+      "percent_30d": -12.898379233868
+    },
+    {
+      "rank": 513,
+      "name": "Micron Technology Tokenized Stock (Ondo)",
+      "symbol": "MUON",
+      "market_cap": 22631066.49317179,
+      "volume_24h": 1999040.3295759046,
+      "percent_7d": -10.116459873153,
+      "percent_30d": -0.510951532927
+    },
+    {
+      "rank": 514,
+      "name": "Zerebro",
+      "symbol": "ZEREBRO",
+      "market_cap": 22625418.31617419,
+      "volume_24h": 4993240.896134078,
+      "percent_7d": -1.585967724448,
+      "percent_30d": 5.550215074988
+    },
+    {
+      "rank": 515,
+      "name": "ConstitutionDAO",
+      "symbol": "PEOPLE",
+      "market_cap": 22506378.022373978,
+      "volume_24h": 6723261.980379976,
+      "percent_7d": 3.20539540986,
+      "percent_30d": -11.438363282701
+    },
+    {
+      "rank": 516,
+      "name": "Renzo",
+      "symbol": "REZ",
+      "market_cap": 22383907.47446391,
+      "volume_24h": 5799613.386592285,
+      "percent_7d": 1.516779225917,
+      "percent_30d": -7.767282770181
+    },
+    {
+      "rank": 517,
+      "name": "Mask Network",
+      "symbol": "MASK",
+      "market_cap": 22486364.321395684,
+      "volume_24h": 2155621.4737439696,
+      "percent_7d": 2.848840516685,
+      "percent_30d": -16.514938273494
+    },
+    {
+      "rank": 518,
+      "name": "Velo",
+      "symbol": "VELO",
+      "market_cap": 22322243.4393663,
+      "volume_24h": 1336697.7500447999,
+      "percent_7d": -21.542857173308,
+      "percent_30d": -52.506980023966
+    },
+    {
+      "rank": 519,
+      "name": "Moca Network",
+      "symbol": "MOCA",
+      "market_cap": 22298342.229729813,
+      "volume_24h": 1049738.3225165387,
+      "percent_7d": -1.206838680853,
+      "percent_30d": -21.587531159819
+    },
+    {
+      "rank": 520,
+      "name": "Nexus",
+      "symbol": "NEX",
+      "market_cap": 22247518.489724927,
+      "volume_24h": 263581.0832998115,
+      "percent_7d": -22.576205215229,
+      "percent_30d": -30.173799622395
+    },
+    {
+      "rank": 521,
+      "name": "o1.exchange",
+      "symbol": "O",
+      "market_cap": 22186988.886996023,
+      "volume_24h": 15213199.723950148,
+      "percent_7d": -26.453774737525,
+      "percent_30d": -76.097970836526
+    },
+    {
+      "rank": 522,
+      "name": "Micron Technology tokenized stock (xStock)",
+      "symbol": "MUX",
+      "market_cap": 22085862.322212618,
+      "volume_24h": 2974318.8983988785,
+      "percent_7d": -10.219729015395,
+      "percent_30d": -0.580806944791
+    },
+    {
+      "rank": 523,
+      "name": "Huma Finance",
+      "symbol": "HUMA",
+      "market_cap": 22078087.744012088,
+      "volume_24h": 3762816.6848985287,
+      "percent_7d": 1.87826124495,
+      "percent_30d": -15.126363654397
+    },
+    {
+      "rank": 524,
+      "name": "SpaceX Tokenized Stock (Reality)",
+      "symbol": "RSPCX",
+      "market_cap": 21929001.28490266,
+      "volume_24h": 334932.14771901973,
+      "percent_7d": -3.163762736539,
+      "percent_30d": 9.78000127972
+    },
+    {
+      "rank": 525,
+      "name": "VVS Finance",
+      "symbol": "VVS",
+      "market_cap": 21919106.43141352,
+      "volume_24h": 27742.469854008847,
+      "percent_7d": -1.668792168826,
+      "percent_30d": -18.32471499987
+    },
+    {
+      "rank": 526,
+      "name": "Direxion Semiconductor Bull 3X Tokenized Stock (Reality)",
+      "symbol": "RSOXL",
+      "market_cap": 22016758.77480354,
+      "volume_24h": 39445629.82167926,
+      "percent_7d": -12.898692503658,
+      "percent_30d": -14.278219963449
+    },
+    {
+      "rank": 527,
+      "name": "UNIPOLY",
+      "symbol": "UNP",
+      "market_cap": 21904262.739617772,
+      "volume_24h": 346337.17565582244,
+      "percent_7d": -5.286039705389,
+      "percent_30d": -0.122992114612
+    },
+    {
+      "rank": 528,
+      "name": "OVERTAKE",
+      "symbol": "TAKE",
+      "market_cap": 21929300.458005026,
+      "volume_24h": 1547304.5788794092,
+      "percent_7d": 2.053390173684,
+      "percent_30d": -21.021802028198
+    },
+    {
+      "rank": 529,
+      "name": "Worldwide USD",
+      "symbol": "WUSD",
+      "market_cap": 21792071.478388622,
+      "volume_24h": 0.0,
+      "percent_7d": 0.0,
+      "percent_30d": 0.0
+    },
+    {
+      "rank": 530,
+      "name": "KGeN",
+      "symbol": "KGEN",
+      "market_cap": 21552141.780178785,
+      "volume_24h": 13623294.47651487,
+      "percent_7d": 38.051793360984,
+      "percent_30d": -4.02834251136
+    },
+    {
+      "rank": 531,
+      "name": "iShares Silver Trust Tokenized ETF (Ondo)",
+      "symbol": "SLVON",
+      "market_cap": 21612970.92049431,
+      "volume_24h": 2339888.365218611,
+      "percent_7d": -0.702801924722,
+      "percent_30d": -3.681558203227
+    },
+    {
+      "rank": 532,
+      "name": "Data Network",
+      "symbol": "DATA",
+      "market_cap": 21601751.00255624,
+      "volume_24h": 7442228.338754114,
+      "percent_7d": 0.568495658826,
+      "percent_30d": -21.144241773443
+    },
+    {
+      "rank": 533,
+      "name": "Nockchain",
+      "symbol": "NOCK",
+      "market_cap": 21351527.298253786,
+      "volume_24h": 667128.3861347579,
+      "percent_7d": -14.821842589639,
+      "percent_30d": -39.939999106797
+    },
+    {
+      "rank": 534,
+      "name": "Zilliqa",
+      "symbol": "ZIL",
+      "market_cap": 21333101.740198728,
+      "volume_24h": 4069013.2877875473,
+      "percent_7d": -7.322168309508,
+      "percent_30d": 21.899402186487
+    },
+    {
+      "rank": 535,
+      "name": "SMART",
+      "symbol": "SMART",
+      "market_cap": 21188172.149541557,
+      "volume_24h": 152081.18548025342,
+      "percent_7d": -4.188760542278,
+      "percent_30d": -14.871847728836
+    },
+    {
+      "rank": 536,
+      "name": "Global X Defense Tech tokenized ETF (xStock)",
+      "symbol": "SHLDX",
+      "market_cap": 21182437.44839701,
+      "volume_24h": 1898.5835844631852,
+      "percent_7d": -0.165353838009,
+      "percent_30d": 11.052022442321
+    },
+    {
+      "rank": 537,
+      "name": "Flow",
+      "symbol": "FLOW",
+      "market_cap": 21180014.426567867,
+      "volume_24h": 1586502.693644956,
+      "percent_7d": 2.512132839692,
+      "percent_30d": -14.202051994384
+    },
+    {
+      "rank": 538,
+      "name": "NVIDIA Tokenized Stock (Robinhood)",
+      "symbol": "NVDA",
+      "market_cap": 21088278.394164886,
+      "volume_24h": 15419389.302419176,
+      "percent_7d": -3.548571961335,
+      "percent_30d": -10.850350509713
+    },
+    {
+      "rank": 539,
+      "name": "Alphabet Class A Tokenized Stock (Ondo)",
+      "symbol": "GOOGLON",
+      "market_cap": 21069328.762338012,
+      "volume_24h": 6974598.3531792015,
+      "percent_7d": -3.361033012423,
+      "percent_30d": -5.466252224617
+    },
+    {
+      "rank": 540,
+      "name": "Loaded Lions",
+      "symbol": "LION",
+      "market_cap": 21001159.68029578,
+      "volume_24h": 15177.64637017657,
+      "percent_7d": -0.633808350473,
+      "percent_30d": -16.566910484862
+    },
+    {
+      "rank": 541,
+      "name": "Spacecoin",
+      "symbol": "SPACE",
+      "market_cap": 20990530.304823622,
+      "volume_24h": 1706183.3326492778,
+      "percent_7d": -3.439785525981,
+      "percent_30d": -49.895259102646
+    },
+    {
+      "rank": 542,
+      "name": "Ozone Chain",
+      "symbol": "OZO",
+      "market_cap": 20775096.12915311,
+      "volume_24h": 621147.2898181495,
+      "percent_7d": -0.16443059614,
+      "percent_30d": -5.2371662542
+    },
+    {
+      "rank": 543,
+      "name": "Audiera",
+      "symbol": "BEAT",
+      "market_cap": 20483717.104722727,
+      "volume_24h": 7651163.211936552,
+      "percent_7d": 25.00877131148,
+      "percent_30d": -12.073325847667
+    },
+    {
+      "rank": 544,
+      "name": "SLT",
+      "symbol": "SLT",
+      "market_cap": 20535587.37765277,
+      "volume_24h": 4394.21870528543,
+      "percent_7d": 3.341335769714,
+      "percent_30d": -9.497173070647
+    },
+    {
+      "rank": 545,
+      "name": "Anthropic Tokenized Stock (Ondo)",
+      "symbol": "ANTON",
+      "market_cap": 20515705.23261397,
+      "volume_24h": 4413414.496897026,
+      "percent_7d": -0.957007307277,
+      "percent_30d": 50.047794597892
+    },
+    {
+      "rank": 546,
+      "name": "Infinity Ground",
+      "symbol": "AIN",
+      "market_cap": 20444833.535443176,
+      "volume_24h": 497890.3071880945,
+      "percent_7d": 1.73609574234,
+      "percent_30d": -35.864640130704
+    },
+    {
+      "rank": 547,
+      "name": "Tornado Cash",
+      "symbol": "TORN",
+      "market_cap": 20380142.59695524,
+      "volume_24h": 8806.565771570624,
+      "percent_7d": -6.728618354463,
+      "percent_30d": -0.744224385351
+    },
+    {
+      "rank": 548,
+      "name": "Pax Dollar",
+      "symbol": "USDP",
+      "market_cap": 20246588.952101503,
+      "volume_24h": 1113897.6462165643,
+      "percent_7d": -0.034630863504,
+      "percent_30d": 0.140450937862
+    },
+    {
+      "rank": 549,
+      "name": "MetaMUI",
+      "symbol": "MMUI",
+      "market_cap": 20167979.832263958,
+      "volume_24h": 289229.20257609256,
+      "percent_7d": -1.636971053189,
+      "percent_30d": 0.195619501593
+    },
+    {
+      "rank": 550,
+      "name": "UMA",
+      "symbol": "UMA",
+      "market_cap": 20137369.107228566,
+      "volume_24h": 4747246.116166701,
+      "percent_7d": 1.547705045842,
+      "percent_30d": -6.948012530837
+    },
+    {
+      "rank": 551,
+      "name": "Particle Network",
+      "symbol": "PARTI",
+      "market_cap": 20066394.510267865,
+      "volume_24h": 6468377.277901722,
+      "percent_7d": 0.233586527063,
+      "percent_30d": -33.8385785226
+    },
+    {
+      "rank": 552,
+      "name": "Nillion",
+      "symbol": "NIL",
+      "market_cap": 20086146.09598872,
+      "volume_24h": 20259959.04262426,
+      "percent_7d": 0.790164781019,
+      "percent_30d": -21.232739182711
+    },
+    {
+      "rank": 553,
+      "name": "Eurite",
+      "symbol": "EURI",
+      "market_cap": 20016703.392490868,
+      "volume_24h": 23412339.57443953,
+      "percent_7d": -0.877167326714,
+      "percent_30d": -3.169588309469
+    },
+    {
+      "rank": 554,
+      "name": "IOST",
+      "symbol": "IOST",
+      "market_cap": 19927221.96858304,
+      "volume_24h": 1858043.2175565506,
+      "percent_7d": -1.741425454561,
+      "percent_30d": -11.007999610588
+    },
+    {
+      "rank": 555,
+      "name": "Usual",
+      "symbol": "USUAL",
+      "market_cap": 19938726.314135578,
+      "volume_24h": 3526084.5162298065,
+      "percent_7d": -12.745015184998,
+      "percent_30d": -13.713757740862
+    },
+    {
+      "rank": 556,
+      "name": "HashKey Platform Token",
+      "symbol": "HSK",
+      "market_cap": 19906574.63313115,
+      "volume_24h": 1380136.921085721,
+      "percent_7d": -5.189903266292,
+      "percent_30d": -28.157837962089
+    },
+    {
+      "rank": 557,
+      "name": "Solv Protocol",
+      "symbol": "SOLV",
+      "market_cap": 19888470.853402358,
+      "volume_24h": 1209515.3648868466,
+      "percent_7d": -0.207279169803,
+      "percent_30d": -16.332362235124
+    },
+    {
+      "rank": 558,
+      "name": "NVIDIA Tokenized Stock (Reality)",
+      "symbol": "RNVDA",
+      "market_cap": 19907095.57244723,
+      "volume_24h": 6495131.844253218,
+      "percent_7d": -3.428439716886,
+      "percent_30d": -10.879836499395
+    },
+    {
+      "rank": 559,
+      "name": "Bancor",
+      "symbol": "BNT",
+      "market_cap": 19782381.406200297,
+      "volume_24h": 1231152.8970602034,
+      "percent_7d": 1.178730060988,
+      "percent_30d": -10.83424071456
+    },
+    {
+      "rank": 560,
+      "name": "Liquity BOLD",
+      "symbol": "BOLD",
+      "market_cap": 19776412.826217446,
+      "volume_24h": 337586.70525014395,
+      "percent_7d": -0.105865364992,
+      "percent_30d": 0.886156173243
+    },
+    {
+      "rank": 561,
+      "name": "Mog Coin",
+      "symbol": "MOG",
+      "market_cap": 19692836.324430812,
+      "volume_24h": 2519862.7050628094,
+      "percent_7d": -4.431884313551,
+      "percent_30d": -39.615946164133
+    },
+    {
+      "rank": 562,
+      "name": "Terra",
+      "symbol": "LUNA",
+      "market_cap": 19601438.65324829,
+      "volume_24h": 1593267.3632094644,
+      "percent_7d": -1.357670558327,
+      "percent_30d": -12.18100551829
+    },
+    {
+      "rank": 563,
+      "name": "Sahara AI",
+      "symbol": "SAHARA",
+      "market_cap": 19628143.699170556,
+      "volume_24h": 9062568.695313381,
+      "percent_7d": 4.190444720028,
+      "percent_30d": -10.983966593455
+    },
+    {
+      "rank": 564,
+      "name": "BORA",
+      "symbol": "BORA",
+      "market_cap": 19518107.663870234,
+      "volume_24h": 3162329.2481576693,
+      "percent_7d": -0.052009252637,
+      "percent_30d": -7.304722955765
+    },
+    {
+      "rank": 565,
+      "name": "LCX",
+      "symbol": "LCX",
+      "market_cap": 19438358.232010555,
+      "volume_24h": 179320.50990920514,
+      "percent_7d": -8.50036940691,
+      "percent_30d": -31.177577444088
+    },
+    {
+      "rank": 566,
+      "name": "BankrCoin",
+      "symbol": "BNKR",
+      "market_cap": 19426420.27469764,
+      "volume_24h": 1408327.627482853,
+      "percent_7d": 9.001038511636,
+      "percent_30d": -10.301037744611
+    },
+    {
+      "rank": 567,
+      "name": "SPDR S&P 500 Trust Tokenized ETF (Robinhood)",
+      "symbol": "SPY",
+      "market_cap": 19412122.90273579,
+      "volume_24h": 11257574.1323329,
+      "percent_7d": -1.145344174749,
+      "percent_30d": -0.77413361825
+    },
+    {
+      "rank": 568,
+      "name": "MVL",
+      "symbol": "MVL",
+      "market_cap": 19313814.56598627,
+      "volume_24h": 78883.4774962494,
+      "percent_7d": -5.165234412581,
+      "percent_30d": -15.220076829686
+    },
+    {
+      "rank": 569,
+      "name": "Nosana",
+      "symbol": "NOS",
+      "market_cap": 19285133.265872214,
+      "volume_24h": 332180.51071101375,
+      "percent_7d": -5.228620758904,
+      "percent_30d": -16.516463410237
+    },
+    {
+      "rank": 570,
+      "name": "Magic Eden",
+      "symbol": "ME",
+      "market_cap": 19273115.607399937,
+      "volume_24h": 3398420.7460450437,
+      "percent_7d": -1.557619384234,
+      "percent_30d": -13.899413549589
+    },
+    {
+      "rank": 571,
+      "name": "Bifrost",
+      "symbol": "BFC",
+      "market_cap": 19003521.51285156,
+      "volume_24h": 341778.0917659416,
+      "percent_7d": 6.46390410195,
+      "percent_30d": -16.309987929171
+    },
+    {
+      "rank": 572,
+      "name": "AO",
+      "symbol": "AO",
+      "market_cap": 19017221.215797983,
+      "volume_24h": 188823.9319868465,
+      "percent_7d": 23.257592162039,
+      "percent_30d": -15.436936561187
+    },
+    {
+      "rank": 573,
+      "name": "Capybobo",
+      "symbol": "PYBOBO",
+      "market_cap": 18921396.874256775,
+      "volume_24h": 1323025.5348958655,
+      "percent_7d": 7.913181496546,
+      "percent_30d": 6.65758721278
+    },
+    {
+      "rank": 574,
+      "name": "Alchemist AI",
+      "symbol": "ALCH",
+      "market_cap": 18936757.495252054,
+      "volume_24h": 1910544.2643429006,
+      "percent_7d": 14.962398786578,
+      "percent_30d": -22.675455197051
+    },
+    {
+      "rank": 575,
+      "name": "SpaceX Tokenized Stock (Ondo)",
+      "symbol": "SPCXON",
+      "market_cap": 18836122.08639375,
+      "volume_24h": 2585909.6477772016,
+      "percent_7d": -3.173425012044,
+      "percent_30d": 9.683215696725
+    },
+    {
+      "rank": 576,
+      "name": "Veranta",
+      "symbol": "AVNT",
+      "market_cap": 18803509.657845084,
+      "volume_24h": 14384674.808493555,
+      "percent_7d": -12.92607910865,
+      "percent_30d": -26.383960259344
+    },
+    {
+      "rank": 577,
+      "name": "Yala",
+      "symbol": "YALA",
+      "market_cap": 18718211.525079753,
+      "volume_24h": 0.0,
+      "percent_7d": 0.0,
+      "percent_30d": 0.0
+    },
+    {
+      "rank": 578,
+      "name": "OpenEden",
+      "symbol": "EDEN",
+      "market_cap": 18689961.921558294,
+      "volume_24h": 13493216.533029176,
+      "percent_7d": -18.074538058381,
+      "percent_30d": 6.860818098835
+    },
+    {
+      "rank": 579,
+      "name": "Definitive",
+      "symbol": "EDGE",
+      "market_cap": 18710803.594344094,
+      "volume_24h": 13368906.788255488,
+      "percent_7d": 7.236119869114,
+      "percent_30d": -6.360999767469
+    },
+    {
+      "rank": 580,
+      "name": "Antseed",
+      "symbol": "ANTS",
+      "market_cap": 18675162.47932187,
+      "volume_24h": 320791.2265949693,
+      "percent_7d": -1.503255480924,
+      "percent_30d": 487.019409522776
+    },
+    {
+      "rank": 581,
+      "name": "Propy",
+      "symbol": "PRO",
+      "market_cap": 18712991.59729766,
+      "volume_24h": 552609.8792044527,
+      "percent_7d": -7.032015043696,
+      "percent_30d": -13.32989763767
+    },
+    {
+      "rank": 582,
+      "name": "Score",
+      "symbol": "SN44",
+      "market_cap": 18636431.892,
+      "volume_24h": 5297.81140564,
+      "percent_7d": 4.884568651276,
+      "percent_30d": -11.010309278351
+    },
+    {
+      "rank": 583,
+      "name": "Movement",
+      "symbol": "MOVE",
+      "market_cap": 18592362.43473461,
+      "volume_24h": 3742243.746782117,
+      "percent_7d": 3.647943618584,
+      "percent_30d": -17.164952621439
+    },
+    {
+      "rank": 584,
+      "name": "Euler",
+      "symbol": "EUL",
+      "market_cap": 18534677.443301953,
+      "volume_24h": 3251682.933611266,
+      "percent_7d": -2.566343846177,
+      "percent_30d": -51.576414121093
+    },
+    {
+      "rank": 585,
+      "name": "Kyber Network Crystal v2",
+      "symbol": "KNC",
+      "market_cap": 18534890.65282647,
+      "volume_24h": 1230737.5863171373,
+      "percent_7d": 7.962015095876,
+      "percent_30d": -5.379174351599
+    },
+    {
+      "rank": 586,
+      "name": "Tokenlon Network Token",
+      "symbol": "LON",
+      "market_cap": 18338745.456013195,
+      "volume_24h": 0.0,
+      "percent_7d": 3.48737213076,
+      "percent_30d": -6.56254110892
+    },
+    {
+      "rank": 587,
+      "name": "Concordium",
+      "symbol": "CCD",
+      "market_cap": 18339858.34763471,
+      "volume_24h": 40679.25216452964,
+      "percent_7d": -5.107262685185,
+      "percent_30d": -44.04721886534
+    },
+    {
+      "rank": 588,
+      "name": "Giggle Fund",
+      "symbol": "GIGGLE",
+      "market_cap": 18301472.168224134,
+      "volume_24h": 9801861.23145761,
+      "percent_7d": -1.071694635241,
+      "percent_30d": -11.924625946867
+    },
+    {
+      "rank": 589,
+      "name": "Aurora",
+      "symbol": "AURORA",
+      "market_cap": 18214111.12579335,
+      "volume_24h": 614739.3278557772,
+      "percent_7d": -7.59213195545,
+      "percent_30d": -24.348385617838
+    },
+    {
+      "rank": 590,
+      "name": "Hive",
+      "symbol": "HIVE",
+      "market_cap": 18168127.05444895,
+      "volume_24h": 619687.6581334996,
+      "percent_7d": 4.207019693062,
+      "percent_30d": -15.255389464983
+    },
+    {
+      "rank": 591,
+      "name": "Yield Guild Games",
+      "symbol": "YGG",
+      "market_cap": 18081483.55966557,
+      "volume_24h": 2294863.4913664623,
+      "percent_7d": 7.254419473543,
+      "percent_30d": -8.811680884033
+    },
+    {
+      "rank": 592,
+      "name": "SKYAI",
+      "symbol": "SKYAI",
+      "market_cap": 18018864.78132125,
+      "volume_24h": 72348720.40541524,
+      "percent_7d": -79.715525508563,
+      "percent_30d": -46.004790745707
+    },
+    {
+      "rank": 593,
+      "name": "Solayer",
+      "symbol": "LAYER",
+      "market_cap": 18007483.19891123,
+      "volume_24h": 9486915.350409435,
+      "percent_7d": 1.045387529609,
+      "percent_30d": -17.138227558696
+    },
+    {
+      "rank": 594,
+      "name": "Nesa",
+      "symbol": "NES",
+      "market_cap": 17834007.20226271,
+      "volume_24h": 2465261.551284938,
+      "percent_7d": 0.123586923252,
+      "percent_30d": -82.637790913728
+    },
+    {
+      "rank": 595,
+      "name": "Metaplex",
+      "symbol": "MPLX",
+      "market_cap": 17835028.730576478,
+      "volume_24h": 3390539.6969411573,
+      "percent_7d": -5.474398123241,
+      "percent_30d": -26.591946822094
+    },
+    {
+      "rank": 596,
+      "name": "Ardor",
+      "symbol": "ARDR",
+      "market_cap": 17827050.924935717,
+      "volume_24h": 853461.9581586368,
+      "percent_7d": -3.153072793569,
+      "percent_30d": -12.53431380053
+    },
+    {
+      "rank": 597,
+      "name": "Vana",
+      "symbol": "VANA",
+      "market_cap": 17791327.11807463,
+      "volume_24h": 1359862.1605430683,
+      "percent_7d": -7.31318600496,
+      "percent_30d": -15.058713228432
+    },
+    {
+      "rank": 598,
+      "name": "ZEROBASE",
+      "symbol": "ZBT",
+      "market_cap": 17766453.645641763,
+      "volume_24h": 1710684.817943369,
+      "percent_7d": 3.292453634458,
+      "percent_30d": 4.363953869908
+    },
+    {
+      "rank": 599,
+      "name": "Hims & Hers Health Tokenized Stock (Ondo)",
+      "symbol": "HIMSON",
+      "market_cap": 17666256.422200102,
+      "volume_24h": 695137.4385644861,
+      "percent_7d": -8.43155518965,
+      "percent_30d": -21.705109624464
+    },
+    {
+      "rank": 600,
+      "name": "TokenPocket",
+      "symbol": "TPT",
+      "market_cap": 17658467.15122979,
+      "volume_24h": 2658.880014502024,
+      "percent_7d": -0.096882533105,
+      "percent_30d": -1.073545381633
+    },
+    {
+      "rank": 601,
+      "name": "Orbio.so",
+      "symbol": "ORBIO",
+      "market_cap": 17655911.01227882,
+      "volume_24h": 854283.1679053823,
+      "percent_7d": 4.124493511677,
+      "percent_30d": 22.179000142218
+    },
+    {
+      "rank": 602,
+      "name": "Synapse",
+      "symbol": "SYN",
+      "market_cap": 17543449.45077361,
+      "volume_24h": 3677928.7295461204,
+      "percent_7d": -7.205371499358,
+      "percent_30d": -33.434274620893
+    },
+    {
+      "rank": 603,
+      "name": "WhiteRock",
+      "symbol": "WHITE",
+      "market_cap": 17539882.74899154,
+      "volume_24h": 0.0,
+      "percent_7d": -1.943598227207,
+      "percent_30d": -2.724370031794
+    },
+    {
+      "rank": 604,
+      "name": "WOO",
+      "symbol": "WOO",
+      "market_cap": 17531027.92817624,
+      "volume_24h": 2181628.37923372,
+      "percent_7d": 2.552788039271,
+      "percent_30d": 8.40272384562
+    },
+    {
+      "rank": 605,
+      "name": "Venom",
+      "symbol": "VENOM",
+      "market_cap": 17478231.120323155,
+      "volume_24h": 0.0,
+      "percent_7d": -0.001020768484,
+      "percent_30d": -1.11638788053
+    },
+    {
+      "rank": 606,
+      "name": "Metal DAO",
+      "symbol": "MTL",
+      "market_cap": 17327219.084716696,
+      "volume_24h": 333384.7002429708,
+      "percent_7d": 1.25638416802,
+      "percent_30d": -12.100251566202
+    },
+    {
+      "rank": 607,
+      "name": "Railgun",
+      "symbol": "RAIL",
+      "market_cap": 17327172.716209654,
+      "volume_24h": 58754.91294203559,
+      "percent_7d": 5.615964175513,
+      "percent_30d": -23.761726725536
+    },
+    {
+      "rank": 608,
+      "name": "Sanctum",
+      "symbol": "SANC",
+      "market_cap": 17275498.935014326,
+      "volume_24h": 4167728.2101719566,
+      "percent_7d": 0.289263745743,
+      "percent_30d": -41.686324954082
+    },
+    {
+      "rank": 609,
+      "name": "SpaceX tokenized stock (Backpack)",
+      "symbol": "SPCX",
+      "market_cap": 17252798.484754793,
+      "volume_24h": 6792843.871019313,
+      "percent_7d": -3.281692342099,
+      "percent_30d": 9.722205017577
+    },
+    {
+      "rank": 610,
+      "name": "Cartesi",
+      "symbol": "CTSI",
+      "market_cap": 17167587.12620965,
+      "volume_24h": 11992578.419650342,
+      "percent_7d": 6.256854380591,
+      "percent_30d": -11.78738935422
+    },
+    {
+      "rank": 611,
+      "name": "Pundi X (New)",
+      "symbol": "PUNDIX",
+      "market_cap": 17099629.754894316,
+      "volume_24h": 1175479.0181030289,
+      "percent_7d": 0.646138028851,
+      "percent_30d": -12.723924029052
+    },
+    {
+      "rank": 612,
+      "name": "TerraClassicUSD",
+      "symbol": "USTC",
+      "market_cap": 17057989.6372167,
+      "volume_24h": 480344.7509046465,
+      "percent_7d": -4.010069002941,
+      "percent_30d": -21.566843347412
+    },
+    {
+      "rank": 613,
+      "name": "Tesla Tokenized bStocks",
+      "symbol": "TSLAB",
+      "market_cap": 17040781.508076422,
+      "volume_24h": 6304956.215054446,
+      "percent_7d": -2.529542819499,
+      "percent_30d": -6.430801263969
+    },
+    {
+      "rank": 614,
+      "name": "ProShares UltraPro QQQ Tokenized bStocks",
+      "symbol": "TQQQB",
+      "market_cap": 17010643.3105114,
+      "volume_24h": 9662822.660634454,
+      "percent_7d": -5.024259574151,
+      "percent_30d": 1.229647988691
+    },
+    {
+      "rank": 615,
+      "name": "COTI",
+      "symbol": "COTI",
+      "market_cap": 17010133.585024033,
+      "volume_24h": 3023521.981467845,
+      "percent_7d": -3.540051298592,
+      "percent_30d": -31.411916641526
+    },
+    {
+      "rank": 616,
+      "name": "Neiro",
+      "symbol": "NEIRO",
+      "market_cap": 17002769.00997505,
+      "volume_24h": 4356607.582341597,
+      "percent_7d": 0.437864836337,
+      "percent_30d": -17.649833896614
+    },
+    {
+      "rank": 617,
+      "name": "Public Masterpiece Technology",
+      "symbol": "PMT",
+      "market_cap": 16991882.6799465,
+      "volume_24h": 67730.9411691186,
+      "percent_7d": -1.039468254621,
+      "percent_30d": -2.441341393567
+    },
+    {
+      "rank": 618,
+      "name": "DIA",
+      "symbol": "DIA",
+      "market_cap": 16999149.719164755,
+      "volume_24h": 5926953.522311879,
+      "percent_7d": -28.405035967001,
+      "percent_30d": 18.393585861938
+    },
+    {
+      "rank": 619,
+      "name": "Keeta",
+      "symbol": "KTA",
+      "market_cap": 16949247.075274047,
+      "volume_24h": 631731.934326949,
+      "percent_7d": -24.822973659569,
+      "percent_30d": -34.211980166886
+    },
+    {
+      "rank": 620,
+      "name": "MiL.k",
+      "symbol": "MLK",
+      "market_cap": 16948227.336073723,
+      "volume_24h": 11350243.712483864,
+      "percent_7d": -1.741912487136,
+      "percent_30d": -3.052446470082
+    },
+    {
+      "rank": 621,
+      "name": "YieldBasis",
+      "symbol": "YB",
+      "market_cap": 16572349.704952586,
+      "volume_24h": 20844130.715367693,
+      "percent_7d": 19.009925509026,
+      "percent_30d": 1.410944208155
+    },
+    {
+      "rank": 622,
+      "name": "Banana Gun",
+      "symbol": "BANANA",
+      "market_cap": 16795418.911226485,
+      "volume_24h": 92850649.97268999,
+      "percent_7d": 61.022230063102,
+      "percent_30d": 50.648349245208
+    },
+    {
+      "rank": 623,
+      "name": "ZORA",
+      "symbol": "ZORA",
+      "market_cap": 16696011.110440483,
+      "volume_24h": 10649285.314523444,
+      "percent_7d": 3.032703165302,
+      "percent_30d": -14.693307881269
+    },
+    {
+      "rank": 624,
+      "name": "iShares 20+ Year Treasury Bond Tokenized ETF (Ondo)",
+      "symbol": "TLTON",
+      "market_cap": 16584665.038048713,
+      "volume_24h": 155384.77994825528,
+      "percent_7d": -1.81721812294,
+      "percent_30d": -1.145937160247
+    },
+    {
+      "rank": 625,
+      "name": "B3 (Base)",
+      "symbol": "B3",
+      "market_cap": 16567242.89523048,
+      "volume_24h": 3392206.1027100915,
+      "percent_7d": 4.897570655244,
+      "percent_30d": -18.47362465536
+    },
+    {
+      "rank": 626,
+      "name": "Sonic SVM",
+      "symbol": "SONIC",
+      "market_cap": 16531601.003656762,
+      "volume_24h": 2427640.783313722,
+      "percent_7d": -4.673992512551,
+      "percent_30d": -8.831700455127
+    },
+    {
+      "rank": 627,
+      "name": "ArcBlock",
+      "symbol": "ABT",
+      "market_cap": 16501450.71940804,
+      "volume_24h": 56356.952880710895,
+      "percent_7d": -7.15535729311,
+      "percent_30d": -20.600067438958
+    },
+    {
+      "rank": 628,
+      "name": "Mango Network",
+      "symbol": "MGO",
+      "market_cap": 16477138.75937013,
+      "volume_24h": 652022.3452729986,
+      "percent_7d": 0.540187942753,
+      "percent_30d": 64.104538200389
+    },
+    {
+      "rank": 629,
+      "name": "iShares Core MSCI EAFE Tokenized ETF (Ondo)",
+      "symbol": "IEFAON",
+      "market_cap": 16461462.85904591,
+      "volume_24h": 376964.63631510764,
+      "percent_7d": -0.459578322403,
+      "percent_30d": -1.376393116976
+    },
+    {
+      "rank": 630,
+      "name": "LAB",
+      "symbol": "LAB",
+      "market_cap": 16367071.576954933,
+      "volume_24h": 3158146.838120504,
+      "percent_7d": 2.823200256654,
+      "percent_30d": -40.965399709715
+    },
+    {
+      "rank": 631,
+      "name": "ULTILAND",
+      "symbol": "ARTX",
+      "market_cap": 16330064.209980085,
+      "volume_24h": 92054343.60026762,
+      "percent_7d": 18.29309119257,
+      "percent_30d": 14.212956274854
+    },
+    {
+      "rank": 632,
+      "name": "Brevis",
+      "symbol": "BREV",
+      "market_cap": 16392189.363294188,
+      "volume_24h": 8648972.681336047,
+      "percent_7d": 11.703040526228,
+      "percent_30d": 20.45601671708
+    },
+    {
+      "rank": 633,
+      "name": "Apertum",
+      "symbol": "APTM",
+      "market_cap": 16243589.157216175,
+      "volume_24h": 410355.50365497376,
+      "percent_7d": -9.836457886836,
+      "percent_30d": 44.946212349786
+    },
+    {
+      "rank": 634,
+      "name": "CARV",
+      "symbol": "CARV",
+      "market_cap": 16187088.016163198,
+      "volume_24h": 3061832.6416077917,
+      "percent_7d": 6.085190234639,
+      "percent_30d": -8.304852407349
+    },
+    {
+      "rank": 635,
+      "name": "Araracoin",
+      "symbol": "ARARA",
+      "market_cap": 16176550.890228653,
+      "volume_24h": 19230.195099529483,
+      "percent_7d": -0.035426572201,
+      "percent_30d": -0.152427238637
+    },
+    {
+      "rank": 636,
+      "name": "Catecoin (cate.meme)",
+      "symbol": "CATE",
+      "market_cap": 16169162.791937603,
+      "volume_24h": 798525.1839026969,
+      "percent_7d": -8.712113130935,
+      "percent_30d": -8.299308958224
+    },
+    {
+      "rank": 637,
+      "name": "NVIDIA Corporation Tokenized Stock (Coinbase)",
+      "symbol": "NVDAC",
+      "market_cap": 16160978.098241998,
+      "volume_24h": 28501775.144286282,
+      "percent_7d": -3.03647166071,
+      "percent_30d": -10.552139611538
+    },
+    {
+      "rank": 638,
+      "name": "Comtech Gold",
+      "symbol": "CGO",
+      "market_cap": 16119406.035758419,
+      "volume_24h": 749950.217661408,
+      "percent_7d": -2.884874622677,
+      "percent_30d": -2.450601805656
+    },
+    {
+      "rank": 639,
+      "name": "Flux",
+      "symbol": "FLUX",
+      "market_cap": 16126005.389342744,
+      "volume_24h": 1926441.8788828708,
+      "percent_7d": -2.150631618558,
+      "percent_30d": -24.69302672673
+    },
+    {
+      "rank": 640,
+      "name": "Hyperlane",
+      "symbol": "HYPER",
+      "market_cap": 16113581.266041733,
+      "volume_24h": 4251978.006326096,
+      "percent_7d": 5.597856353415,
+      "percent_30d": -17.00804313832
+    },
+    {
+      "rank": 641,
+      "name": "SpaceX Tokenized Stock (Robinhood)",
+      "symbol": "SPCX",
+      "market_cap": 16084204.534779651,
+      "volume_24h": 7397325.843698445,
+      "percent_7d": -3.210523234869,
+      "percent_30d": 9.659502438389
+    },
+    {
+      "rank": 642,
+      "name": "Osmosis",
+      "symbol": "OSMO",
+      "market_cap": 15977704.12225753,
+      "volume_24h": 2327814.719756806,
+      "percent_7d": 2.544192162118,
+      "percent_30d": -16.994839475474
+    },
+    {
+      "rank": 643,
+      "name": "Direxion Semiconductor Bull 3X tokenized ETF (xStock)",
+      "symbol": "SOXLX",
+      "market_cap": 15975519.548039962,
+      "volume_24h": 11034407.879849078,
+      "percent_7d": -13.041728646187,
+      "percent_30d": -14.110669185311
+    },
+    {
+      "rank": 644,
+      "name": "Doppler Finance",
+      "symbol": "XDP",
+      "market_cap": 16127722.594672931,
+      "volume_24h": 3461868.522986014,
+      "percent_7d": -2.545874885355,
+      "percent_30d": -4.791429676928
+    },
+    {
+      "rank": 645,
+      "name": "Gensyn",
+      "symbol": "AI",
+      "market_cap": 15917655.212952256,
+      "volume_24h": 1338710.0098151665,
+      "percent_7d": 8.691391563572,
+      "percent_30d": -21.068744208555
+    },
+    {
+      "rank": 646,
+      "name": "Anoma",
+      "symbol": "XAN",
+      "market_cap": 15894651.863249574,
+      "volume_24h": 2968079.111007142,
+      "percent_7d": -8.695910378592,
+      "percent_30d": -19.891278404192
+    },
+    {
+      "rank": 647,
+      "name": "Zest Protocol",
+      "symbol": "ZEST",
+      "market_cap": 15756064.086146865,
+      "volume_24h": 12264509.293328628,
+      "percent_7d": -6.660189298513,
+      "percent_30d": -2.639019659577
+    },
+    {
+      "rank": 648,
+      "name": "RaveDAO",
+      "symbol": "RAVE",
+      "market_cap": 15758844.870912122,
+      "volume_24h": 1038760.7607457548,
+      "percent_7d": -7.506104660255,
+      "percent_30d": -55.818237928023
+    },
+    {
+      "rank": 649,
+      "name": "Space and Time",
+      "symbol": "SXT",
+      "market_cap": 15613762.170061495,
+      "volume_24h": 3407277.742795515,
+      "percent_7d": -4.434281074061,
+      "percent_30d": -25.947049017908
+    },
+    {
+      "rank": 650,
+      "name": "Symbol",
+      "symbol": "XYM",
+      "market_cap": 15516832.157344898,
+      "volume_24h": 11881.752330988622,
+      "percent_7d": -2.194803607953,
+      "percent_30d": 4.651795059151
+    },
+    {
+      "rank": 651,
+      "name": "GenLayer",
+      "symbol": "GEN",
+      "market_cap": 15450455.990172094,
+      "volume_24h": 34285623.48784188,
+      "percent_7d": -16.862004376966,
+      "percent_30d": -35.781389782782
+    },
+    {
+      "rank": 652,
+      "name": "MetaMask USD",
+      "symbol": "MUSD",
+      "market_cap": 15469136.384970289,
+      "volume_24h": 326079.2577586337,
+      "percent_7d": 0.000483999739,
+      "percent_30d": 0.002710663439
+    },
+    {
+      "rank": 653,
+      "name": "SwftCoin",
+      "symbol": "SWFTC",
+      "market_cap": 15477076.198883167,
+      "volume_24h": 296201.6732663339,
+      "percent_7d": -11.96608637693,
+      "percent_30d": -30.844638952141
+    },
+    {
+      "rank": 654,
+      "name": "SKALE",
+      "symbol": "SKL",
+      "market_cap": 15472231.127742669,
+      "volume_24h": 2170912.1080380613,
+      "percent_7d": -1.546997949794,
+      "percent_30d": -13.332869155464
+    },
+    {
+      "rank": 655,
+      "name": "Axis Robotics",
+      "symbol": "AXIS",
+      "market_cap": 15443893.2776174,
+      "volume_24h": 8868902.311201785,
+      "percent_7d": 14.564049947124,
+      "percent_30d": 7.453151298228
+    },
+    {
+      "rank": 656,
+      "name": "IQ",
+      "symbol": "IQ",
+      "market_cap": 15180835.125977712,
+      "volume_24h": 630871.7584001032,
+      "percent_7d": -3.381850316056,
+      "percent_30d": -12.265669753396
+    },
+    {
+      "rank": 657,
+      "name": "Harmony",
+      "symbol": "ONE",
+      "market_cap": 15173694.062442617,
+      "volume_24h": 4625731.454037865,
+      "percent_7d": -3.392685829592,
+      "percent_30d": 1.244025937244
+    },
+    {
+      "rank": 658,
+      "name": "Verified Emeralds",
+      "symbol": "VEREM",
+      "market_cap": 15156309.064255845,
+      "volume_24h": 60373.12676137111,
+      "percent_7d": -0.00894567824,
+      "percent_30d": -51.111830345813
+    },
+    {
+      "rank": 659,
+      "name": "APRO",
+      "symbol": "AT",
+      "market_cap": 15101675.970945083,
+      "volume_24h": 8307069.640864075,
+      "percent_7d": 4.606857437755,
+      "percent_30d": -7.369695558431
+    },
+    {
+      "rank": 660,
+      "name": "MWX Token",
+      "symbol": "MWXT",
+      "market_cap": 15089776.269866211,
+      "volume_24h": 0.0,
+      "percent_7d": 888.015739644036,
+      "percent_30d": 197.049223250972
+    },
+    {
+      "rank": 661,
+      "name": "Block Street",
+      "symbol": "BSB",
+      "market_cap": 15010554.440951433,
+      "volume_24h": 3843509.8510116036,
+      "percent_7d": -10.984574291533,
+      "percent_30d": -17.784713194213
+    },
+    {
+      "rank": 662,
+      "name": "Epic Private Internet Cash",
+      "symbol": "EPIC",
+      "market_cap": 14908805.888266863,
+      "volume_24h": 0.0,
+      "percent_7d": -6.619221641304,
+      "percent_30d": -25.170015861432
+    },
+    {
+      "rank": 663,
+      "name": "MicroStrategy Tokenized Stock (Ondo)",
+      "symbol": "MSTRON",
+      "market_cap": 14872935.731534444,
+      "volume_24h": 1545335.191808477,
+      "percent_7d": 6.122669652969,
+      "percent_30d": -20.942780270998
+    },
+    {
+      "rank": 664,
+      "name": "GameBuild",
+      "symbol": "GAME",
+      "market_cap": 14863471.886398032,
+      "volume_24h": 87195.54912013334,
+      "percent_7d": 4.284901285996,
+      "percent_30d": 1.469700445604
+    },
+    {
+      "rank": 665,
+      "name": "WAX",
+      "symbol": "WAXP",
+      "market_cap": 14811565.62156798,
+      "volume_24h": 1188797.1167924032,
+      "percent_7d": 3.600940944186,
+      "percent_30d": -7.382010877022
+    },
+    {
+      "rank": 666,
+      "name": "Playnance",
+      "symbol": "GCOIN",
+      "market_cap": 14784328.632057415,
+      "volume_24h": 20675.44006456263,
+      "percent_7d": -5.472810473799,
+      "percent_30d": -21.879796772133
+    },
+    {
+      "rank": 667,
+      "name": "FLock.io",
+      "symbol": "FLOCK",
+      "market_cap": 14786414.546959538,
+      "volume_24h": 1216171.8444261474,
+      "percent_7d": 1.471052244205,
+      "percent_30d": -6.930080445513
+    },
+    {
+      "rank": 668,
+      "name": "Everything",
+      "symbol": "EV",
+      "market_cap": 14715183.221238589,
+      "volume_24h": 228732.0567079016,
+      "percent_7d": 3.203877280622,
+      "percent_30d": -4.008694270775
+    },
+    {
+      "rank": 669,
+      "name": "Bitlayer",
+      "symbol": "BTR",
+      "market_cap": 14603577.090987474,
+      "volume_24h": 1283450.4811908125,
+      "percent_7d": -3.105295305421,
+      "percent_30d": -1.841367190837
+    },
+    {
+      "rank": 670,
+      "name": "Metis",
+      "symbol": "METIS",
+      "market_cap": 14574679.419035757,
+      "volume_24h": 4246539.602797807,
+      "percent_7d": 1.417394338658,
+      "percent_30d": -17.891099757796
+    },
+    {
+      "rank": 671,
+      "name": "IAGON",
+      "symbol": "IAG",
+      "market_cap": 14520752.378793731,
+      "volume_24h": 112925.51032576244,
+      "percent_7d": 1.224252522809,
+      "percent_30d": 88.915293725688
+    },
+    {
+      "rank": 672,
+      "name": "MediBloc",
+      "symbol": "MED",
+      "market_cap": 14463102.709357047,
+      "volume_24h": 107992.19810959655,
+      "percent_7d": -0.162672348102,
+      "percent_30d": -3.035623822424
+    },
+    {
+      "rank": 673,
+      "name": "Silencio",
+      "symbol": "SLC",
+      "market_cap": 14433144.579454793,
+      "volume_24h": 161287.0483717191,
+      "percent_7d": -13.849269880168,
+      "percent_30d": -9.7739723547
+    },
+    {
+      "rank": 674,
+      "name": "XnY",
+      "symbol": "XNY",
+      "market_cap": 14437168.948017193,
+      "volume_24h": 82040090.0941347,
+      "percent_7d": -8.388791683534,
+      "percent_30d": -26.468216598424
+    },
+    {
+      "rank": 675,
+      "name": "Illuvium",
+      "symbol": "ILV",
+      "market_cap": 14415029.435174262,
+      "volume_24h": 998710.6475996185,
+      "percent_7d": -1.338868120608,
+      "percent_30d": -13.055726769711
+    },
+    {
+      "rank": 676,
+      "name": "Bounce Token",
+      "symbol": "AUCTION",
+      "market_cap": 14329940.941273892,
+      "volume_24h": 5875990.169430732,
+      "percent_7d": 1.853208452504,
+      "percent_30d": -19.121364131937
+    },
+    {
+      "rank": 677,
+      "name": "StrikeX",
+      "symbol": "STRX",
+      "market_cap": 14302985.949873978,
+      "volume_24h": 7710.375803460064,
+      "percent_7d": -1.943456809702,
+      "percent_30d": -10.838905621068
+    },
+    {
+      "rank": 678,
+      "name": "Grvt",
+      "symbol": "GRVT",
+      "market_cap": 14299678.90415329,
+      "volume_24h": 3597380.7366879955,
+      "percent_7d": -3.359010053691,
+      "percent_30d": 14.941325349805
+    },
+    {
+      "rank": 679,
+      "name": "Cobak Token",
+      "symbol": "CBK",
+      "market_cap": 14231979.747066164,
+      "volume_24h": 3824406.618336181,
+      "percent_7d": 2.963573602494,
+      "percent_30d": -12.721097133821
+    },
+    {
+      "rank": 680,
+      "name": "Fractal Bitcoin",
+      "symbol": "FB",
+      "market_cap": 13996480.706676982,
+      "volume_24h": 55877.69942554823,
+      "percent_7d": 3.519134148652,
+      "percent_30d": -41.964370789082
+    },
+    {
+      "rank": 681,
+      "name": "Arkham",
+      "symbol": "ARKM",
+      "market_cap": 14215159.9492516,
+      "volume_24h": 69362938.52532175,
+      "percent_7d": 6.573325645658,
+      "percent_30d": -10.958121008307
+    },
+    {
+      "rank": 682,
+      "name": "iShares Core US Aggregate Bond Tokenized ETF (Ondo)",
+      "symbol": "AGGON",
+      "market_cap": 14178820.604174878,
+      "volume_24h": 111500.99261947995,
+      "percent_7d": -0.553980187252,
+      "percent_30d": -0.77425317436
+    },
+    {
+      "rank": 683,
+      "name": "Manta Network",
+      "symbol": "MANTA",
+      "market_cap": 14180530.206151502,
+      "volume_24h": 2005258.0167919835,
+      "percent_7d": -3.600570585646,
+      "percent_30d": -11.895636709239
+    },
+    {
+      "rank": 684,
+      "name": "SK Hynix Tokenized bStocks",
+      "symbol": "SKHYB",
+      "market_cap": 14167616.912195321,
+      "volume_24h": 2940726.7874356015,
+      "percent_7d": -7.832872485323,
+      "percent_30d": -10.707678613343
+    },
+    {
+      "rank": 685,
+      "name": "EthereumPoW",
+      "symbol": "ETHW",
+      "market_cap": 14137442.439911077,
+      "volume_24h": 559048.8708819918,
+      "percent_7d": -0.999066358853,
+      "percent_30d": -18.163355249234
+    },
+    {
+      "rank": 686,
+      "name": "Faith Tribe",
+      "symbol": "FTRB",
+      "market_cap": 14035812.850313304,
+      "volume_24h": 90972.26001178435,
+      "percent_7d": 4.471083950809,
+      "percent_30d": 0.998686550008
+    },
+    {
+      "rank": 687,
+      "name": "NYM",
+      "symbol": "NYM",
+      "market_cap": 13973577.998487793,
+      "volume_24h": 475549.1610371869,
+      "percent_7d": 12.154630047729,
+      "percent_30d": -14.870841698247
+    },
+    {
+      "rank": 688,
+      "name": "Rekt (rekt.com)",
+      "symbol": "REKT",
+      "market_cap": 13949218.05692116,
+      "volume_24h": 201078.02646768978,
+      "percent_7d": 0.083120498265,
+      "percent_30d": -26.672328377546
+    },
+    {
+      "rank": 689,
+      "name": "Clearpool",
+      "symbol": "CLEAR",
+      "market_cap": 14019533.572642082,
+      "volume_24h": 1608315.2002904937,
+      "percent_7d": -3.975610399217,
+      "percent_30d": -32.987981855473
+    },
+    {
+      "rank": 690,
+      "name": "Hermez Network",
+      "symbol": "HEZ",
+      "market_cap": 13934113.584876908,
+      "volume_24h": 0.0,
+      "percent_7d": 1.064144892825,
+      "percent_30d": -0.613457253562
+    },
+    {
+      "rank": 691,
+      "name": "Yei Finance",
+      "symbol": "CLO",
+      "market_cap": 13882220.509324975,
+      "volume_24h": 12703966.626161195,
+      "percent_7d": 21.537422544044,
+      "percent_30d": 54.028711947201
+    },
+    {
+      "rank": 692,
+      "name": "DAPPOS",
+      "symbol": "DOS",
+      "market_cap": 13868615.183816737,
+      "volume_24h": 12834697.106726993,
+      "percent_7d": 1.696968999969,
+      "percent_30d": -22.297638029918
+    },
+    {
+      "rank": 693,
+      "name": "Orochi Network",
+      "symbol": "ON",
+      "market_cap": 13852608.687981687,
+      "volume_24h": 4273643.6189238,
+      "percent_7d": 4.67482223014,
+      "percent_30d": -30.570359278251
+    },
+    {
+      "rank": 694,
+      "name": "Cetus Protocol",
+      "symbol": "CETUS",
+      "market_cap": 13718855.31841797,
+      "volume_24h": 14548469.561313357,
+      "percent_7d": 8.222858112748,
+      "percent_30d": -6.765458020286
+    },
+    {
+      "rank": 695,
+      "name": "Aevo",
+      "symbol": "AEVO",
+      "market_cap": 13727749.15527344,
+      "volume_24h": 2643871.981196205,
+      "percent_7d": 5.213348455393,
+      "percent_30d": -6.521639207214
+    },
+    {
+      "rank": 696,
+      "name": "Tether Gold Tokens",
+      "symbol": "XAUT0",
+      "market_cap": 13722095.358905332,
+      "volume_24h": 236388.8550146579,
+      "percent_7d": -1.719553304258,
+      "percent_30d": -1.677645305453
+    },
+    {
+      "rank": 697,
+      "name": "GMT",
+      "symbol": "GMT",
+      "market_cap": 13688060.52187031,
+      "volume_24h": 4322756.508380075,
+      "percent_7d": 1.679778476466,
+      "percent_30d": -15.983819809947
+    },
+    {
+      "rank": 698,
+      "name": "Electroneum",
+      "symbol": "ETN",
+      "market_cap": 13666722.49676633,
+      "volume_24h": 264246.61412795895,
+      "percent_7d": -11.969817846394,
+      "percent_30d": -34.608975965084
+    },
+    {
+      "rank": 699,
+      "name": "Lorenzo Protocol",
+      "symbol": "BANK",
+      "market_cap": 13684437.963147916,
+      "volume_24h": 22611140.72365364,
+      "percent_7d": 21.410368603807,
+      "percent_30d": -1.221129320169
+    },
+    {
+      "rank": 700,
+      "name": "Alphabet Inc. Tokenized Stock (Coinbase)",
+      "symbol": "GOOGLC",
+      "market_cap": 13607089.762334576,
+      "volume_24h": 7245503.241794094,
+      "percent_7d": -2.913221660059,
+      "percent_30d": -5.107093645329
+    },
+    {
+      "rank": 701,
+      "name": "Portal",
+      "symbol": "PORTAL",
+      "market_cap": 13618654.833820967,
+      "volume_24h": 10286565.065179592,
+      "percent_7d": 2.483336837609,
+      "percent_30d": 18.950155341875
+    },
+    {
+      "rank": 702,
+      "name": "BitMine Immersion Technologies Tokenized bStocks",
+      "symbol": "BMNRB",
+      "market_cap": 13532662.697541988,
+      "volume_24h": 3507385.3614748013,
+      "percent_7d": -2.559197610228,
+      "percent_30d": -6.482999915526
+    },
+    {
+      "rank": 703,
+      "name": "QIE Blockchain",
+      "symbol": "QIE",
+      "market_cap": 13497204.344652116,
+      "volume_24h": 10872.007800030453,
+      "percent_7d": 7.214004730732,
+      "percent_30d": -14.191210201656
+    },
+    {
+      "rank": 704,
+      "name": "Smooth Love Potion",
+      "symbol": "SLP",
+      "market_cap": 13490330.191438692,
+      "volume_24h": 1326904.2510255112,
+      "percent_7d": 1.401959304061,
+      "percent_30d": -11.053317538007
+    },
+    {
+      "rank": 705,
+      "name": "Goldgr",
+      "symbol": "GOLDGR",
+      "market_cap": 13442942.91569068,
+      "volume_24h": 0.0,
+      "percent_7d": -2.211820358936,
+      "percent_30d": -2.002141016963
+    },
+    {
+      "rank": 706,
+      "name": "Based",
+      "symbol": "BASED",
+      "market_cap": 13418897.021322973,
+      "volume_24h": 9332468.495499093,
+      "percent_7d": -2.557308766394,
+      "percent_30d": 33.650256048687
+    },
+    {
+      "rank": 707,
+      "name": "CZ's Dog",
+      "symbol": "BROCCOLI",
+      "market_cap": 13319497.496700853,
+      "volume_24h": 3668755.696221561,
+      "percent_7d": 14.637708013006,
+      "percent_30d": 4.037705059469
+    },
+    {
+      "rank": 708,
+      "name": "MYX Finance",
+      "symbol": "MYX",
+      "market_cap": 13264276.143978322,
+      "volume_24h": 5509174.490078781,
+      "percent_7d": 11.449680899014,
+      "percent_30d": -31.18095196921
+    },
+    {
+      "rank": 709,
+      "name": "Cyber",
+      "symbol": "CYBER",
+      "market_cap": 13169479.065546418,
+      "volume_24h": 3224186.531177396,
+      "percent_7d": -1.500437219621,
+      "percent_30d": -15.767998825164
+    },
+    {
+      "rank": 710,
+      "name": "Big Time",
+      "symbol": "BIGTIME",
+      "market_cap": 13181921.831575524,
+      "volume_24h": 12109184.35899438,
+      "percent_7d": 3.494957649238,
+      "percent_30d": -3.536376482172
+    },
+    {
+      "rank": 711,
+      "name": "World Mobile Token",
+      "symbol": "WMTX",
+      "market_cap": 13156164.36509244,
+      "volume_24h": 205779.59661602386,
+      "percent_7d": 1.835709393748,
+      "percent_30d": -3.578385705293
+    },
+    {
+      "rank": 712,
+      "name": "Api3",
+      "symbol": "API3",
+      "market_cap": 13124041.114247853,
+      "volume_24h": 4558994.417170173,
+      "percent_7d": 4.001635106358,
+      "percent_30d": -14.186544535762
+    },
+    {
+      "rank": 713,
+      "name": "BitDCA",
+      "symbol": "BDCA",
+      "market_cap": 13108722.896820875,
+      "volume_24h": 66505.53823078902,
+      "percent_7d": -5.380995422956,
+      "percent_30d": -24.550368975174
+    },
+    {
+      "rank": 714,
+      "name": "ProShares UltraPro Short QQQ tokenized ETF (xStock)",
+      "symbol": "SQQQX",
+      "market_cap": 13047792.139860975,
+      "volume_24h": 60770.790761695076,
+      "percent_7d": 5.761812912294,
+      "percent_30d": -7.737248268946
+    },
+    {
+      "rank": 715,
+      "name": "NeoSoul",
+      "symbol": "DNA",
+      "market_cap": 12891991.18626306,
+      "volume_24h": 9439702.141560994,
+      "percent_7d": 11.180969237331,
+      "percent_30d": -15.599181297126
+    },
+    {
+      "rank": 716,
+      "name": "RZUSD",
+      "symbol": "RZUSD",
+      "market_cap": 12927178.18753132,
+      "volume_24h": 0.0,
+      "percent_7d": 0.00122727332,
+      "percent_30d": 0.27877146735
+    },
+    {
+      "rank": 717,
+      "name": "SATS (Ordinals)",
+      "symbol": "SATS",
+      "market_cap": 12915183.120761916,
+      "volume_24h": 637566.9466729013,
+      "percent_7d": 2.127573919508,
+      "percent_30d": -16.374405576933
+    },
+    {
+      "rank": 718,
+      "name": "Xertra",
+      "symbol": "STRAX",
+      "market_cap": 12874786.922499381,
+      "volume_24h": 465343.3002036961,
+      "percent_7d": 0.04411372104,
+      "percent_30d": -20.979897599321
+    },
+    {
+      "rank": 719,
+      "name": "PolySwarm",
+      "symbol": "NCT",
+      "market_cap": 12797025.377121221,
+      "volume_24h": 470637.1961412615,
+      "percent_7d": 2.580075588242,
+      "percent_30d": -4.862787201364
+    },
+    {
+      "rank": 720,
+      "name": "Verified USD",
+      "symbol": "USDV",
+      "market_cap": 12794867.945514757,
+      "volume_24h": 0.0,
+      "percent_7d": -10.339380369444,
+      "percent_30d": -2.187305045448
+    },
+    {
+      "rank": 721,
+      "name": "Apple tokenized stock (xStock)",
+      "symbol": "AAPLX",
+      "market_cap": 12757380.685359662,
+      "volume_24h": 4980537.598984453,
+      "percent_7d": -1.345108689939,
+      "percent_30d": -4.403254869086
+    },
+    {
+      "rank": 722,
+      "name": "AVA (Travala)",
+      "symbol": "AVA",
+      "market_cap": 12720258.016577939,
+      "volume_24h": 4804934.391820109,
+      "percent_7d": 0.78683242855,
+      "percent_30d": -22.392537167698
+    },
+    {
+      "rank": 723,
+      "name": "MyShell",
+      "symbol": "SHELL",
+      "market_cap": 12686601.500026852,
+      "volume_24h": 6575905.398639497,
+      "percent_7d": -7.60340256378,
+      "percent_30d": -10.072816165102
+    },
+    {
+      "rank": 724,
+      "name": "Ergo",
+      "symbol": "ERG",
+      "market_cap": 12643960.696748765,
+      "volume_24h": 75289.04721831054,
+      "percent_7d": -1.808847377551,
+      "percent_30d": -23.900058339918
+    },
+    {
+      "rank": 725,
+      "name": "Laqira Protocol",
+      "symbol": "LQR",
+      "market_cap": 12525866.52886439,
+      "volume_24h": 355697.9043132668,
+      "percent_7d": -2.549556646731,
+      "percent_30d": 1.315599006575
+    },
+    {
+      "rank": 726,
+      "name": "\u9f99\u867e (Lobster)",
+      "symbol": "\u9f99\u867e",
+      "market_cap": 12477314.691588491,
+      "volume_24h": 3180574.8397528464,
+      "percent_7d": -5.667683725988,
+      "percent_30d": -13.178415206796
+    },
+    {
+      "rank": 727,
+      "name": "WalletConnect Token",
+      "symbol": "WCT",
+      "market_cap": 12451373.73887152,
+      "volume_24h": 7262784.410901572,
+      "percent_7d": 4.991371324851,
+      "percent_30d": -14.364578240574
+    },
+    {
+      "rank": 728,
+      "name": "KernelDAO",
+      "symbol": "KERNEL",
+      "market_cap": 12428194.034610497,
+      "volume_24h": 5572628.191989227,
+      "percent_7d": -10.041211552698,
+      "percent_30d": 5.575362769823
+    },
+    {
+      "rank": 729,
+      "name": "QuarkChain",
+      "symbol": "QKC",
+      "market_cap": 12429463.545407118,
+      "volume_24h": 287806.6936262155,
+      "percent_7d": 1.708117708315,
+      "percent_30d": -12.442369923558
+    },
+    {
+      "rank": 730,
+      "name": "Origin Protocol",
+      "symbol": "OGN",
+      "market_cap": 12397033.251984414,
+      "volume_24h": 2281994.6723528136,
+      "percent_7d": -0.574142563186,
+      "percent_30d": -12.602175229773
+    },
+    {
+      "rank": 731,
+      "name": "Google Tokenized Stock (Reality)",
+      "symbol": "RGOOGL",
+      "market_cap": 12312289.746907013,
+      "volume_24h": 609422.403041428,
+      "percent_7d": -3.457223066162,
+      "percent_30d": -5.436767812455
+    },
+    {
+      "rank": 732,
+      "name": "Taiko",
+      "symbol": "TAIKO",
+      "market_cap": 12312047.784427889,
+      "volume_24h": 2563800.632468839,
+      "percent_7d": -3.278942101738,
+      "percent_30d": -24.765579646556
+    },
+    {
+      "rank": 733,
+      "name": "Invesco QQQ Tokenized Stock (Reality)",
+      "symbol": "RQQQ",
+      "market_cap": 12298792.188738288,
+      "volume_24h": 11302435.050431408,
+      "percent_7d": -1.548788899271,
+      "percent_30d": 1.263741401286
+    },
+    {
+      "rank": 734,
+      "name": "Subsquid",
+      "symbol": "SQD",
+      "market_cap": 12319289.244499093,
+      "volume_24h": 939973.859745335,
+      "percent_7d": -0.417889095245,
+      "percent_30d": -23.656756900544
+    },
+    {
+      "rank": 735,
+      "name": "XSGD",
+      "symbol": "XSGD",
+      "market_cap": 12281087.673777996,
+      "volume_24h": 439754.9792340704,
+      "percent_7d": 0.116467890485,
+      "percent_30d": -0.838741728031
+    },
+    {
+      "rank": 736,
+      "name": "xU3O8",
+      "symbol": "XU3O8",
+      "market_cap": 12240511.514563877,
+      "volume_24h": 473820.7694998691,
+      "percent_7d": -0.723270158295,
+      "percent_30d": -1.089618179794
+    },
+    {
+      "rank": 737,
+      "name": "iShares Core S&P Total US Stock Market Tokenized ETF (Ondo)",
+      "symbol": "ITOTON",
+      "market_cap": 12220847.403459419,
+      "volume_24h": 0.0,
+      "percent_7d": 0.812310466827,
+      "percent_30d": 0.518500449359
+    },
+    {
+      "rank": 738,
+      "name": "Shentu",
+      "symbol": "CTK",
+      "market_cap": 12216424.281977478,
+      "volume_24h": 2149413.1027500825,
+      "percent_7d": 16.210440050742,
+      "percent_30d": 4.688184083588
+    },
+    {
+      "rank": 739,
+      "name": "StablR Euro",
+      "symbol": "EURR",
+      "market_cap": 12072674.894242676,
+      "volume_24h": 72.77601195097118,
+      "percent_7d": -0.039516033345,
+      "percent_30d": -0.129175256726
+    },
+    {
+      "rank": 740,
+      "name": "SPDR Gold Shares Tokenized Stock (Ondo)",
+      "symbol": "GLDON",
+      "market_cap": 12054160.506174792,
+      "volume_24h": 474437.91201720305,
+      "percent_7d": -0.753035448265,
+      "percent_30d": -1.72165276075
+    },
+    {
+      "rank": 741,
+      "name": "TronBank",
+      "symbol": "TBK",
+      "market_cap": 11986681.721201267,
+      "volume_24h": 54465.773832413615,
+      "percent_7d": -4.678187205063,
+      "percent_30d": 56.810400692068
+    },
+    {
+      "rank": 742,
+      "name": "Freedom Dollar",
+      "symbol": "FUSD",
+      "market_cap": 11985790.497081429,
+      "volume_24h": 15809.257665650406,
+      "percent_7d": -0.003258248262,
+      "percent_30d": -0.020179481793
+    },
+    {
+      "rank": 743,
+      "name": "Chia",
+      "symbol": "XCH",
+      "market_cap": 11966942.818893526,
+      "volume_24h": 310441.6218529922,
+      "percent_7d": -0.936443071984,
+      "percent_30d": -3.271955639681
+    },
+    {
+      "rank": 744,
+      "name": "ANyONe Protocol",
+      "symbol": "ANYONE",
+      "market_cap": 11956962.85113414,
+      "volume_24h": 85833.01702130951,
+      "percent_7d": 12.438764851635,
+      "percent_30d": -11.444906836159
+    },
+    {
+      "rank": 745,
+      "name": "Celer Network",
+      "symbol": "CELR",
+      "market_cap": 11865380.021037648,
+      "volume_24h": 1403792.4468190135,
+      "percent_7d": -2.956136097555,
+      "percent_30d": -19.676142840079
+    },
+    {
+      "rank": 746,
+      "name": "Big 5 Core Allocation Portfolio Tokenized Assets (Ondo)",
+      "symbol": "BIG5ON",
+      "market_cap": 11865323.534662087,
+      "volume_24h": 188.26180828922008,
+      "percent_7d": -0.003312891938,
+      "percent_30d": -2.74610983591
+    },
+    {
+      "rank": 747,
+      "name": "Bubblemaps",
+      "symbol": "BMT",
+      "market_cap": 11842274.17846079,
+      "volume_24h": 6526936.716909394,
+      "percent_7d": -17.626176642535,
+      "percent_30d": -10.34299875235
+    },
+    {
+      "rank": 748,
+      "name": "Chromia",
+      "symbol": "CHR",
+      "market_cap": 11805146.45580567,
+      "volume_24h": 1841352.6599054849,
+      "percent_7d": 5.468502450844,
+      "percent_30d": -8.537813799833
+    },
+    {
+      "rank": 749,
+      "name": "Audius",
+      "symbol": "AUDIO",
+      "market_cap": 11747421.827624304,
+      "volume_24h": 5669888.495044024,
+      "percent_7d": -2.328254488692,
+      "percent_30d": -22.793752038715
+    },
+    {
+      "rank": 750,
+      "name": "DOGS",
+      "symbol": "DOGS",
+      "market_cap": 11696379.467046484,
+      "volume_24h": 1902616.1697128979,
+      "percent_7d": 5.061197151423,
+      "percent_30d": -6.294000280567
+    },
+    {
+      "rank": 751,
+      "name": "Mind Network",
+      "symbol": "FHE",
+      "market_cap": 11683262.675358526,
+      "volume_24h": 6039324.786909147,
+      "percent_7d": 13.718576153057,
+      "percent_30d": 29.369574283274
+    },
+    {
+      "rank": 752,
+      "name": "UNS TOKEN",
+      "symbol": "UNS",
+      "market_cap": 11602047.610039094,
+      "volume_24h": 0.0,
+      "percent_7d": -4.986455619372,
+      "percent_30d": -43.079184301771
+    },
+    {
+      "rank": 753,
+      "name": "BugsCoin",
+      "symbol": "BGSC",
+      "market_cap": 11590872.554167088,
+      "volume_24h": 271960.2321829673,
+      "percent_7d": 7.86174913126,
+      "percent_30d": 97.233107016515
+    },
+    {
+      "rank": 754,
+      "name": "Gigachad",
+      "symbol": "GIGA",
+      "market_cap": 11590638.109566167,
+      "volume_24h": 1446320.6847857493,
+      "percent_7d": 0.126947442356,
+      "percent_30d": -6.261300564722
+    },
+    {
+      "rank": 755,
+      "name": "LUCA",
+      "symbol": "LUCA",
+      "market_cap": 11578445.405636804,
+      "volume_24h": 65419.01255616063,
+      "percent_7d": 3.761556344102,
+      "percent_30d": -20.680811479684
+    },
+    {
+      "rank": 756,
+      "name": "Core",
+      "symbol": "CORE",
+      "market_cap": 11574596.900403596,
+      "volume_24h": 3423128.297285384,
+      "percent_7d": 30.002054730078,
+      "percent_30d": -7.058318370587
+    },
+    {
+      "rank": 757,
+      "name": "Solstice",
+      "symbol": "SLX",
+      "market_cap": 11517054.690066045,
+      "volume_24h": 4003257.5386841297,
+      "percent_7d": 5.813031153758,
+      "percent_30d": -24.198967412394
+    },
+    {
+      "rank": 758,
+      "name": "Lucidum Coin",
+      "symbol": "LUCIC",
+      "market_cap": 11494696.806463802,
+      "volume_24h": 15160.10364987094,
+      "percent_7d": 1.36462277701,
+      "percent_30d": -11.278607684733
+    },
+    {
+      "rank": 759,
+      "name": "Animecoin",
+      "symbol": "ANIME",
+      "market_cap": 11479130.22884166,
+      "volume_24h": 2713871.1670252634,
+      "percent_7d": 4.149443771486,
+      "percent_30d": -7.505235175967
+    },
+    {
+      "rank": 760,
+      "name": "\u54c8\u57fa\u7c73",
+      "symbol": "\u54c8\u57fa\u7c73",
+      "market_cap": 11423023.040891018,
+      "volume_24h": 650625.5325417662,
+      "percent_7d": -4.031339753047,
+      "percent_30d": -13.007538233353
+    },
+    {
+      "rank": 761,
+      "name": "Adshares",
+      "symbol": "ADS",
+      "market_cap": 11392229.342797901,
+      "volume_24h": 136641.27307690695,
+      "percent_7d": 5.212946319065,
+      "percent_30d": -13.775241844333
+    },
+    {
+      "rank": 762,
+      "name": "Firo",
+      "symbol": "FIRO",
+      "market_cap": 11376146.753755871,
+      "volume_24h": 135916.5845302342,
+      "percent_7d": -1.162829918886,
+      "percent_30d": -9.136998266001
+    },
+    {
+      "rank": 763,
+      "name": "ResearchCoin",
+      "symbol": "RSC",
+      "market_cap": 11372306.241521811,
+      "volume_24h": 119585.05504594695,
+      "percent_7d": -10.871025544441,
+      "percent_30d": -29.129816453713
+    },
+    {
+      "rank": 764,
+      "name": "Xphere",
+      "symbol": "XP",
+      "market_cap": 11360838.495487064,
+      "volume_24h": 207460.58270012672,
+      "percent_7d": -26.871977628605,
+      "percent_30d": -39.72469185847
+    },
+    {
+      "rank": 765,
+      "name": "ChangeNOW Token",
+      "symbol": "NOW",
+      "market_cap": 11327196.452153293,
+      "volume_24h": 1404.6736122120587,
+      "percent_7d": 3.663750174721,
+      "percent_30d": -0.66826010313
+    },
+    {
+      "rank": 766,
+      "name": "Liquity",
+      "symbol": "LQTY",
+      "market_cap": 11293305.658345934,
+      "volume_24h": 861864.5456522711,
+      "percent_7d": 1.034816183808,
+      "percent_30d": -13.488505272655
+    },
+    {
+      "rank": 767,
+      "name": "Bitlight",
+      "symbol": "LIGHT",
+      "market_cap": 11638300.057054942,
+      "volume_24h": 2299017.5894893794,
+      "percent_7d": 4.345207236581,
+      "percent_30d": 0.281305207247
+    },
+    {
+      "rank": 768,
+      "name": "Coinbase tokenized stock (xStock)",
+      "symbol": "COINX",
+      "market_cap": 11229102.101866193,
+      "volume_24h": 6548531.963720791,
+      "percent_7d": -3.277478979299,
+      "percent_30d": -10.79913133865
+    },
+    {
+      "rank": 769,
+      "name": "ARPA",
+      "symbol": "ARPA",
+      "market_cap": 11224827.50567327,
+      "volume_24h": 3685540.1041414365,
+      "percent_7d": 0.125244180964,
+      "percent_30d": -10.087379223912
+    },
+    {
+      "rank": 770,
+      "name": "Newton Protocol",
+      "symbol": "NEWT",
+      "market_cap": 11179294.711911796,
+      "volume_24h": 3106034.2769910386,
+      "percent_7d": 4.723480408845,
+      "percent_30d": -13.360271808006
+    },
+    {
+      "rank": 771,
+      "name": "Hana Network",
+      "symbol": "HANA",
+      "market_cap": 11183693.708580919,
+      "volume_24h": 1279192.494206963,
+      "percent_7d": -3.690621106968,
+      "percent_30d": -25.199224326463
+    },
+    {
+      "rank": 772,
+      "name": "MetYa",
+      "symbol": "MY",
+      "market_cap": 11155014.22223405,
+      "volume_24h": 1261.3131840063454,
+      "percent_7d": -3.520680717801,
+      "percent_30d": -17.577029278709
+    },
+    {
+      "rank": 773,
+      "name": "Boundless",
+      "symbol": "ZKC",
+      "market_cap": 11152587.62088595,
+      "volume_24h": 8831497.234491609,
+      "percent_7d": 1.434614058393,
+      "percent_30d": -15.928705598028
+    },
+    {
+      "rank": 774,
+      "name": "Intuition",
+      "symbol": "TRUST",
+      "market_cap": 11349572.181319254,
+      "volume_24h": 53532275.7749764,
+      "percent_7d": -20.407248147795,
+      "percent_30d": 14.145997865719
+    },
+    {
+      "rank": 775,
+      "name": "Vow",
+      "symbol": "VOW",
+      "market_cap": 11122307.804520084,
+      "volume_24h": 119932.88199909683,
+      "percent_7d": -1.695760410269,
+      "percent_30d": 0.963874256596
+    },
+    {
+      "rank": 776,
+      "name": "Young",
+      "symbol": "YNG",
+      "market_cap": 11079166.035694329,
+      "volume_24h": 6571.546146587528,
+      "percent_7d": -1.237073916547,
+      "percent_30d": -10.693185881014
+    },
+    {
+      "rank": 777,
+      "name": "Swarm",
+      "symbol": "BZZ",
+      "market_cap": 11029364.78338006,
+      "volume_24h": 109527.7925180468,
+      "percent_7d": 44.72023140779,
+      "percent_30d": 101.446751303922
+    },
+    {
+      "rank": 778,
+      "name": "iShares TIPS Bond Tokenized ETF (Ondo)",
+      "symbol": "TIPON",
+      "market_cap": 10995266.95943532,
+      "volume_24h": 6.04408798587607,
+      "percent_7d": -0.386637522193,
+      "percent_30d": -0.680074322914
+    },
+    {
+      "rank": 779,
+      "name": "Diversified Growth Powered by BlackRock Tokenized Assets (Ondo)",
+      "symbol": "BLKDIGON",
+      "market_cap": 10969125.521748021,
+      "volume_24h": 15108.152044140537,
+      "percent_7d": 0.65397085748,
+      "percent_30d": 0.670188093815
+    },
+    {
+      "rank": 780,
+      "name": "Bonfida",
+      "symbol": "FIDA",
+      "market_cap": 10977061.33553685,
+      "volume_24h": 2218907.399722614,
+      "percent_7d": 4.419781720516,
+      "percent_30d": -14.693643861888
+    },
+    {
+      "rank": 781,
+      "name": "Coinbase Tokenized bStocks",
+      "symbol": "COINB",
+      "market_cap": 10959958.738061655,
+      "volume_24h": 2971733.05732873,
+      "percent_7d": -3.31218414788,
+      "percent_30d": -10.778412567825
+    },
+    {
+      "rank": 782,
+      "name": "iShares MSCI EAFE Tokenized ETF (Ondo)",
+      "symbol": "EFAON",
+      "market_cap": 10757448.856327714,
+      "volume_24h": 7.813706707669537,
+      "percent_7d": 0.874944313415,
+      "percent_30d": -0.499436202319
+    },
+    {
+      "rank": 783,
+      "name": "dKargo",
+      "symbol": "DKA",
+      "market_cap": 10747770.447936252,
+      "volume_24h": 609240.7808283091,
+      "percent_7d": -1.44253646442,
+      "percent_30d": -11.549751299014
+    },
+    {
+      "rank": 784,
+      "name": "USD CoinVertible",
+      "symbol": "USDCV",
+      "market_cap": 10735931.053789752,
+      "volume_24h": 103425518.76069555,
+      "percent_7d": -0.018958625328,
+      "percent_30d": 0.016414555233
+    },
+    {
+      "rank": 785,
+      "name": "aixbt",
+      "symbol": "AIXBT",
+      "market_cap": 10731174.922809783,
+      "volume_24h": 1811483.4685609012,
+      "percent_7d": -0.181993013307,
+      "percent_30d": -13.827694372526
+    },
+    {
+      "rank": 786,
+      "name": "Autonomi",
+      "symbol": "ANT",
+      "market_cap": 10678671.294840721,
+      "volume_24h": 98783.16950775677,
+      "percent_7d": 28.006688780637,
+      "percent_30d": 42.356082133048
+    },
+    {
+      "rank": 787,
+      "name": "Lagrange",
+      "symbol": "LA",
+      "market_cap": 10645005.924442107,
+      "volume_24h": 3817900.006767337,
+      "percent_7d": 1.314280645406,
+      "percent_30d": -19.294596196348
+    },
+    {
+      "rank": 788,
+      "name": "Osaka Protocol",
+      "symbol": "OSAK",
+      "market_cap": 10603950.026681453,
+      "volume_24h": 38362.79899352403,
+      "percent_7d": 6.236583378796,
+      "percent_30d": 13.56953194254
+    },
+    {
+      "rank": 789,
+      "name": "RHEA Finance",
+      "symbol": "RHEA",
+      "market_cap": 10627074.933505505,
+      "volume_24h": 618525.189645018,
+      "percent_7d": 8.363107719946,
+      "percent_30d": -2.729941702103
+    },
+    {
+      "rank": 790,
+      "name": "Perle",
+      "symbol": "PRL",
+      "market_cap": 10595811.848314807,
+      "volume_24h": 18042498.154082887,
+      "percent_7d": 14.929691250202,
+      "percent_30d": -12.050677258119
+    },
+    {
+      "rank": 791,
+      "name": "Dogelon Mars",
+      "symbol": "ELON",
+      "market_cap": 10547749.265770705,
+      "volume_24h": 1627633.0695210253,
+      "percent_7d": -2.860975497561,
+      "percent_30d": -27.942138134085
+    },
+    {
+      "rank": 792,
+      "name": "wojak (wojakcto.com)",
+      "symbol": "WOJAK",
+      "market_cap": 10501064.451203216,
+      "volume_24h": 637592.7667812669,
+      "percent_7d": 0.979077514135,
+      "percent_30d": -11.072483791924
+    },
+    {
+      "rank": 793,
+      "name": "Solend",
+      "symbol": "SLND",
+      "market_cap": 10506976.068727504,
+      "volume_24h": 14.651031787357624,
+      "percent_7d": -32.042801859501,
+      "percent_30d": -32.542598645764
+    },
+    {
+      "rank": 794,
+      "name": "Global Commercial Business",
+      "symbol": "GCB",
+      "market_cap": 10484066.79312516,
+      "volume_24h": 0.0,
+      "percent_7d": 0.396355131059,
+      "percent_30d": -1.165964134139
+    },
+    {
+      "rank": 795,
+      "name": "Super Inu",
+      "symbol": "SI",
+      "market_cap": 10593160.129849322,
+      "volume_24h": 1816274.7486989505,
+      "percent_7d": -1.900408346061,
+      "percent_30d": 5.210267861995
+    },
+    {
+      "rank": 796,
+      "name": "Superform",
+      "symbol": "UP",
+      "market_cap": 10439398.220155098,
+      "volume_24h": 1770304.0696131382,
+      "percent_7d": 0.812848244716,
+      "percent_30d": 0.89039276346
+    },
+    {
+      "rank": 797,
+      "name": "SynFutures",
+      "symbol": "F",
+      "market_cap": 10360422.750973536,
+      "volume_24h": 2543154.1887605246,
+      "percent_7d": 1.507531617605,
+      "percent_30d": -13.768212148731
+    },
+    {
+      "rank": 798,
+      "name": "pippin",
+      "symbol": "PIPPIN",
+      "market_cap": 10363924.160948362,
+      "volume_24h": 2087124.8796567402,
+      "percent_7d": 6.732314430494,
+      "percent_30d": -28.823921530287
+    },
+    {
+      "rank": 799,
+      "name": "MobileCoin",
+      "symbol": "MOB",
+      "market_cap": 10330501.249713723,
+      "volume_24h": 17.446454819315065,
+      "percent_7d": 15.519831352322,
+      "percent_30d": -16.755541570943
+    },
+    {
+      "rank": 800,
+      "name": "MovieBloc",
+      "symbol": "MBL",
+      "market_cap": 10272514.081370236,
+      "volume_24h": 662302.946417592,
+      "percent_7d": -0.888589630387,
+      "percent_30d": -9.058733419931
+    }
+  ]
+}
