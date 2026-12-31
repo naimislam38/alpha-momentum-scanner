@@ -1,18 +1,26 @@
 import os
+import io
 import json
 import time
 import math
 import requests
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 
 # ============================================================
-# ALPHA PRO SCANNER V7.0 - DUAL ENGINE
+# ALPHA PRO SCANNER V7.1 - FOUR ENGINE EDITION
 # BINANCE SPOT + GATE SPOT | ALL ELIGIBLE USDT SPOT PAIRS
-# ENGINE 1: CMC TOP 800 STRONG BUY + BOTTOM REVERSAL (V6.4 LOGIC)
-# ENGINE 2: ALL-MARKET ALTCOIN SMART BUY
+# ENGINE 1: CMC TOP 800 STRONG BUY
+# ENGINE 2: CMC TOP 800 BOTTOM REVERSAL
+# ENGINE 3: ALL-MARKET ALTCOIN SMART BUY
+# ENGINE 4: EARLY PRE-PUMP (GREEN 9/12+) + 4H CHART IMAGE
 # ============================================================
 
-VERSION = "7.0"
+VERSION = "7.1"
 CMC_LIMIT = 800
 BATCH_SIZE_PER_EXCHANGE = 20
 REQUEST_TIMEOUT = 15
@@ -26,7 +34,7 @@ BINANCE_BASE = "https://data-api.binance.vision"
 GATE_BASE = "https://api.gateio.ws/api/v4"
 CMC_BASE = "https://pro-api.coinmarketcap.com"
 
-# Existing Strong BUY / Bottom Reversal settings
+# Existing Strong BUY / Bottom Reversal settings (V7.0 retained)
 SMART_MIN_SCORE = 75
 MIN_VOLUME_RATIO = 1.10
 MAX_RISK_PERCENT = 4.0
@@ -46,9 +54,9 @@ BR_MAX_RSI_1H = 75
 BR_MAX_RSI_4H = 75
 BR_MIN_BTC_RS = 1.00
 
-# New Altcoin Engine settings
-ALT_MIN_SCORE = 70                 # score out of 100
-ALT_MIN_QUOTE_VOLUME_24H = 500_000 # USD-equivalent USDT quote turnover
+# Existing All-Market Altcoin Engine settings
+ALT_MIN_SCORE = 70
+ALT_MIN_QUOTE_VOLUME_24H = 500_000
 ALT_MIN_RVOL_15M = 1.20
 ALT_MIN_RVOL_1H = 1.30
 ALT_MIN_RSI = 40
@@ -58,7 +66,20 @@ ALT_MIN_BTC_RS = -1.00
 ALT_MAX_RISK_PERCENT = 4.0
 ALT_COOLDOWN_HOURS = 6
 
-# Avoid stablecoins, leveraged tokens and common non-spot wrappers.
+# New Early Pre-Pump Engine settings
+PREPUMP_MIN_SCORE = 9                 # GREEN confirmation: 9/12 or higher
+PREPUMP_MIN_QUOTE_VOLUME_24H = 500_000
+PREPUMP_MIN_CHANGE_5M = 0.20
+PREPUMP_MIN_CHANGE_1H = 0.20
+PREPUMP_MIN_RVOL_5M = 1.50
+PREPUMP_MIN_RVOL_5M_TREND = 1.20
+PREPUMP_MIN_RSI = 40
+PREPUMP_MAX_RSI = 85                  # Allows strong momentum; overbought is separately warned
+PREPUMP_SMC_MIN_LEVELS = 2            # At least 2 of PDH / PDL / Equilibrium above
+PREPUMP_COOLDOWN_HOURS = 6
+PREPUMP_MACD_LOOKBACK = 3
+
+# Avoid stablecoins, fiat pairs and common leveraged wrappers.
 EXCLUDED_BASES = {
     "USDT", "USDC", "BUSD", "FDUSD", "TUSD", "USDP", "DAI", "USDE",
     "USDS", "UST", "USTC", "USDD", "EUR", "EURC", "TRY", "BRL", "BIDR",
@@ -157,12 +178,20 @@ def is_leveraged_or_excluded(symbol):
     return any(symbol.endswith(suffix) for suffix in LEVERAGED_SUFFIXES)
 
 
+def pass_text(value):
+    return "PASS" if value else "FAIL"
+
+
+def local_time_text():
+    return (datetime.now(timezone.utc) + timedelta(hours=6)).strftime("%m/%d %H:%M (UTC+6)")
+
+
 # -------------------------- CMC --------------------------
 
 def get_cmc_assets():
     api_key = os.getenv("CMC_API_KEY", "").strip()
     if not api_key:
-        log("CMC_API_KEY missing; CMC metadata and Strong BUY engine will be unavailable, Altcoin engine can still scan.")
+        log("CMC_API_KEY missing; CMC engines unavailable, all-market engines can still scan.")
         return []
 
     cache = load_json(CACHE_FILE, {})
@@ -203,7 +232,6 @@ def build_cmc_map(assets):
     for asset in assets:
         symbol = asset.get("symbol", "")
         counts[symbol] = counts.get(symbol, 0) + 1
-    # Ambiguous CMC symbols are deliberately excluded to avoid wrong rank/fundamental mapping.
     return {a["symbol"]: a for a in assets if a.get("symbol") and counts.get(a["symbol"]) == 1}
 
 
@@ -269,6 +297,19 @@ def ema(values, period):
     return value
 
 
+def ema_series(values, period):
+    if len(values) < period:
+        return [None] * len(values)
+    result = [None] * (period - 1)
+    current = sum(values[:period]) / period
+    result.append(current)
+    multiplier = 2.0 / (period + 1)
+    for item in values[period:]:
+        current = item * multiplier + current * (1 - multiplier)
+        result.append(current)
+    return result
+
+
 def rsi(values, period=14):
     if len(values) < period + 1:
         return None
@@ -288,17 +329,6 @@ def rsi(values, period=14):
 def macd_state(values):
     if len(values) < 40:
         return False, False
-
-    def ema_series(sequence, period):
-        result = [None] * (period - 1)
-        current = sum(sequence[:period]) / period
-        result.append(current)
-        multiplier = 2 / (period + 1)
-        for item in sequence[period:]:
-            current = item * multiplier + current * (1 - multiplier)
-            result.append(current)
-        return result
-
     fast = ema_series(values, 12)
     slow = ema_series(values, 26)
     line = [None if a is None or b is None else a - b for a, b in zip(fast, slow)]
@@ -308,6 +338,45 @@ def macd_state(values):
     return valid[-1] > 0, valid[-1] > valid[-2]
 
 
+def macd_bullish_cross(values, lookback=3):
+    """True when MACD line crosses above its 9-period signal in recent closed candles."""
+    if len(values) < 45:
+        return False
+    fast = ema_series(values, 12)
+    slow = ema_series(values, 26)
+    macd_line = [None if a is None or b is None else a - b for a, b in zip(fast, slow)]
+    start = next((i for i, item in enumerate(macd_line) if item is not None), len(macd_line))
+    valid_line = [item for item in macd_line[start:] if item is not None]
+    if len(valid_line) < 12:
+        return False
+    signal_valid = ema_series(valid_line, 9)
+    pairs = []
+    for line_value, signal_value in zip(valid_line, signal_valid):
+        if signal_value is not None:
+            pairs.append((line_value, signal_value))
+    if len(pairs) < 2:
+        return False
+    recent = pairs[-(lookback + 1):]
+    for previous, current in zip(recent, recent[1:]):
+        if previous[0] <= previous[1] and current[0] > current[1]:
+            return True
+    return False
+
+
+def obv_rising(candles, lookback=5):
+    if len(candles) < lookback + 2:
+        return False
+    obv_values = [0.0]
+    for previous, current in zip(candles, candles[1:]):
+        value = obv_values[-1]
+        if current["close"] > previous["close"]:
+            value += current["volume"]
+        elif current["close"] < previous["close"]:
+            value -= current["volume"]
+        obv_values.append(value)
+    return obv_values[-1] > obv_values[-1 - lookback]
+
+
 def volume_ratio(candles, period=20):
     if len(candles) < period + 1:
         return 0.0
@@ -315,6 +384,19 @@ def volume_ratio(candles, period=20):
     average = sum(safe_float(item.get("quote_volume")) for item in previous) / period
     current = safe_float(candles[-1].get("quote_volume"))
     return current / average if average > 0 else 0.0
+
+
+def five_min_volume_trend(candles, period=20):
+    """Compare the last three completed 5m quote-volume bars with prior 20-bar mean."""
+    if len(candles) < period + 3:
+        return False, 0.0
+    baseline_rows = candles[-(period + 3):-3]
+    last_three = candles[-3:]
+    baseline = sum(x["quote_volume"] for x in baseline_rows) / len(baseline_rows)
+    recent_average = sum(x["quote_volume"] for x in last_three) / 3
+    ratio = recent_average / baseline if baseline > 0 else 0.0
+    above_count = sum(1 for x in last_three if x["quote_volume"] >= baseline)
+    return ratio >= PREPUMP_MIN_RVOL_5M_TREND and above_count >= 2, ratio
 
 
 def candle_lower_wick(candle):
@@ -366,6 +448,7 @@ def normalize_gate_klines(rows):
     result = []
     for row in rows or []:
         try:
+            # Gate candle fields: timestamp, quote volume, close, high, low, open, base volume.
             result.append({
                 "time": int(row[0]), "open": safe_float(row[5]),
                 "high": safe_float(row[3]), "low": safe_float(row[4]),
@@ -449,12 +532,10 @@ def build_all_markets(exchange, valid_pairs, tickers, cmc_map):
         if not base or is_leveraged_or_excluded(base):
             continue
         asset = cmc_map.get(base)
-        # Every market can enter Altcoin scan; CMC metadata is optional.
         markets.append({"asset": asset or {
             "rank": None, "name": base, "symbol": base, "market_cap": 0,
             "volume_24h": ticker["quote_volume"], "percent_7d": 0, "percent_30d": 0
         }, "pair": pair, "ticker": ticker, "cmc_listed": asset is not None})
-    # Highest-liquidity markets are scanned first; rotating offsets cover the rest.
     markets.sort(key=lambda market: market["ticker"]["quote_volume"], reverse=True)
     return markets
 
@@ -586,7 +667,29 @@ def altcoin_score(data):
     return min(100, score)
 
 
-# -------------------------- MARKET ANALYSIS --------------------------
+# -------------------------- EARLY PRE-PUMP ANALYSIS --------------------------
+
+def build_prepump_checks(data):
+    smc_count = sum([data["pdh_above"], data["pdl_above"], data["equilibrium_above"]])
+    return {
+        "5M momentum positive": data["change5"] >= PREPUMP_MIN_CHANGE_5M,
+        "1H momentum positive": data["change1h"] >= PREPUMP_MIN_CHANGE_1H,
+        "5M volume spike": data["vr5"] >= PREPUMP_MIN_RVOL_5M,
+        "MACD bullish cross": data["macd_bull_cross"],
+        "OBV rising": data["obv_rising"],
+        "RSI 5M / 1H acceptable": (
+            data["rsi5"] is not None and data["rsi1"] is not None and
+            PREPUMP_MIN_RSI <= data["rsi5"] <= PREPUMP_MAX_RSI and
+            PREPUMP_MIN_RSI <= data["rsi1"] <= PREPUMP_MAX_RSI
+        ),
+        "EMA 15M bullish": data["ema15_bull"],
+        "EMA 1H bullish": data["ema1_bull"],
+        "EMA 20 (4H) above": data["ema4_20_above"],
+        "Previous 2 completed 15M candles positive": data["two_15m_positive"],
+        "5M quote-volume trend": data["vol5_trend_pass"],
+        "SMC: 2 of 3 levels above": smc_count >= PREPUMP_SMC_MIN_LEVELS
+    }
+
 
 def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
     asset, pair, ticker = market["asset"], market["pair"], market["ticker"]
@@ -597,7 +700,8 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
         "4h": get_klines(exchange, pair, "4h", 80),
         "1d": get_klines(exchange, pair, "1d", 40)
     }
-    insufficient = {tf: len(items) for tf, items in candles.items() if len(items) < 35}
+    required = {"5m": 35, "15m": 35, "1h": 35, "4h": 35, "1d": 20}
+    insufficient = {tf: len(items) for tf, items in candles.items() if len(items) < required[tf]}
     if insufficient:
         log(f"INSUFFICIENT CANDLES | {exchange} {pair} | {insufficient}")
         return None
@@ -610,13 +714,22 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
     close1d = [x["close"] for x in c1d]
 
     rsi5, rsi15, rsi1, rsi4, rsi1d = rsi(close5), rsi(close15), rsi(close1), rsi(close4), rsi(close1d)
-    ema15_20, ema1_20 = ema(close15, 20), ema(close1, 20)
-    ema1_50, ema4_50 = ema(close1, 50), ema(close4, 50)
+    ema15_20 = ema(close15, 20)
+    ema1_20 = ema(close1, 20)
+    ema1_50 = ema(close1, 50)
+    ema4_20 = ema(close4, 20)
+    ema4_50 = ema(close4, 50)
+
     ema15_bull = ema15_20 is not None and close15[-1] > ema15_20
+    ema1_bull = ema1_20 is not None and close1[-1] > ema1_20
+    ema4_20_above = ema4_20 is not None and ticker["last"] > ema4_20
     mtf = (ema1_50 is not None and ema4_50 is not None and ema15_20 is not None
            and close1[-1] > ema1_50 and close4[-1] > ema4_50 and close15[-1] > ema15_20)
+
     vr5, vr15, vr1, vr4, vr1d = (volume_ratio(c5), volume_ratio(c15), volume_ratio(c1),
                                   volume_ratio(c4), volume_ratio(c1d))
+    vol5_trend_pass, vol5_trend_ratio = five_min_volume_trend(c5)
+
     reversal = ((c5[-1]["close"] > c5[-1]["open"] and candle_lower_wick(c5[-1]) >= 0.25)
                 or (c15[-1]["close"] > c15[-1]["open"] and candle_lower_wick(c15[-1]) >= 0.25))
     structure = market_structure(c15)
@@ -624,13 +737,29 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
     flow = orderbook_and_flow(exchange, pair)
     fundamentals = fundamental_score(asset) if market["cmc_listed"] else 0
 
-    change7 = (close1d[-1] / close1d[-8] - 1) * 100 if close1d[-8] else safe_float(asset.get("percent_7d"))
+    change7 = (close1d[-1] / close1d[-8] - 1) * 100 if len(close1d) >= 8 and close1d[-8] else safe_float(asset.get("percent_7d"))
     change1h = (close1[-1] / close1[-2] - 1) * 100 if close1[-2] else 0.0
     change5 = (close5[-1] / close5[-2] - 1) * 100 if close5[-2] else 0.0
     macd1_above, macd1_rising = macd_state(close1)
     macdD_above, macdD_rising = macd_state(close1d)
+    macd_bull_cross = macd_bullish_cross(close15, PREPUMP_MACD_LOOKBACK)
+    obv_is_up = obv_rising(c15, 5)
     btc_rs = ticker["change24"] - btc_change
     lower_wick = max(candle_lower_wick(c5[-1]), candle_lower_wick(c15[-1]))
+
+    # Previous 24h range from six completed 4H candles, excluding the latest closed 4H candle.
+    previous_24h = c4[-7:-1]
+    pdh = max(item["high"] for item in previous_24h)
+    pdl = min(item["low"] for item in previous_24h)
+    equilibrium = (pdh + pdl) / 2.0
+    pdh_above = ticker["last"] > pdh
+    pdl_above = ticker["last"] > pdl
+    equilibrium_above = ticker["last"] > equilibrium
+
+    # Break of the highest high of the last seven completed daily candles.
+    seven_day_high = max(item["high"] for item in c1d[-7:])
+    breaking_7d_high = ticker["last"] > seven_day_high
+    two_15m_positive = all(item["close"] > item["open"] for item in c15[-2:])
 
     ranges = [item["high"] - item["low"] for item in c15[-14:]]
     atr = sum(ranges) / len(ranges) if ranges else ticker["last"] * 0.02
@@ -647,17 +776,25 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
         "change5": change5, "change1h": change1h, "change24": ticker["change24"], "change7": change7,
         "vr5": vr5, "vr15": vr15, "vr1": vr1, "vr4": vr4, "vr1d": vr1d,
         "rsi5": rsi5, "rsi15": rsi15, "rsi1": rsi1, "rsi4": rsi4, "rsi1d": rsi1d,
-        "ema15_bull": ema15_bull, "mtf": mtf, "structure": structure, "reversal": reversal,
+        "ema15_bull": ema15_bull, "ema1_bull": ema1_bull, "ema4_20_above": ema4_20_above,
+        "mtf": mtf, "structure": structure, "reversal": reversal,
         "near_zone": near_zone, "macd1_above": macd1_above, "macd1_rising": macd1_rising,
         "macdD_above": macdD_above, "macdD_rising": macdD_rising,
+        "macd_bull_cross": macd_bull_cross, "obv_rising": obv_is_up,
         "lower_wick": lower_wick, "btc_rs": btc_rs, "btc_state": btc_state,
         "btc_dominance": btc_dominance, "fundamentals": fundamentals, "flow": flow,
         "support": support, "fib382": fib382, "entry": entry, "stop": stop,
         "tp1": tp1, "tp2": tp2, "risk": risk,
-        "close1_above_ema20": ema1_20 is not None and close1[-1] > ema1_20
+        "close1_above_ema20": ema1_20 is not None and close1[-1] > ema1_20,
+        "pdh": pdh, "pdl": pdl, "equilibrium": equilibrium,
+        "pdh_above": pdh_above, "pdl_above": pdl_above, "equilibrium_above": equilibrium_above,
+        "seven_day_high": seven_day_high, "breaking_7d_high": breaking_7d_high,
+        "two_15m_positive": two_15m_positive,
+        "vol5_trend_pass": vol5_trend_pass, "vol5_trend_ratio": vol5_trend_ratio,
+        "chart_candles_4h": c4[-50:]
     }
 
-    # Engine 1: only CMC Top 800 assets, preserving existing Strong BUY rules.
+    # Engine 1: CMC Top 800 Strong BUY.
     data["score"] = smart_buy_score(data)
     btc_smart_ok = (btc_state in ("BULLISH", "NEUTRAL") or
                     (btc_state == "BEARISH" and btc_rs >= BR_MIN_BTC_RS))
@@ -674,6 +811,7 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
     }
     data["smart_pass"] = market["cmc_listed"] and all(data["smart_checks"].values())
 
+    # Engine 2: CMC Top 800 Bottom Reversal.
     data["br_score"] = sum([
         change7 <= BR_MIN_7D_CHANGE, change1h >= BR_MIN_1H_CHANGE,
         vr1 >= BR_MIN_1H_RVOL, vr4 >= BR_MIN_4H_RVOL, vr1d >= BR_MIN_1D_RVOL,
@@ -687,7 +825,7 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
     data["br_checks"] = bottom_checks(data)
     data["br_pass"] = market["cmc_listed"] and all(data["br_checks"].values()) and data["br_score"] >= BR_MIN_SCORE
 
-    # Engine 2: all eligible exchange USDT pairs, independent of CMC rank.
+    # Engine 3: all eligible exchange USDT pairs, independent of CMC rank.
     data["alt_score"] = altcoin_score(data)
     data["alt_checks"] = {
         "Score >=70": data["alt_score"] >= ALT_MIN_SCORE,
@@ -702,6 +840,15 @@ def analyze_market(exchange, market, btc_state, btc_change, btc_dominance):
         "BTC data available": btc_state != "UNKNOWN"
     }
     data["alt_pass"] = all(data["alt_checks"].values())
+
+    # Engine 4: Early Pre-Pump. Exactly 12 scored checks; 9/12+ is GREEN.
+    data["prepump_checks"] = build_prepump_checks(data)
+    data["prepump_score"] = sum(1 for passed in data["prepump_checks"].values() if passed)
+    data["prepump_pass"] = (
+        data["prepump_score"] >= PREPUMP_MIN_SCORE and
+        data["quote_volume"] >= PREPUMP_MIN_QUOTE_VOLUME_24H and
+        btc_state != "UNKNOWN"
+    )
     return data
 
 
@@ -779,6 +926,150 @@ def altcoin_message(data):
     )
 
 
+def prepump_message(data):
+    checks = data["prepump_checks"]
+    smc_count = sum([data["pdh_above"], data["pdl_above"], data["equilibrium_above"]])
+    breakout_text = "Breaking 7D High" if data["breaking_7d_high"] else "7D High not broken"
+    rsi_warning = "⚠️ RSI elevated; avoid chasing an extended candle.\n" if (data["rsi5"] or 0) >= 75 or (data["rsi1"] or 0) >= 75 else ""
+    lines = [
+        f"🎯 Confirmation: 🟢 GREEN — STRONG BULLISH ({data['prepump_score']}/12)",
+        "🚀 EARLY PRE-PUMP",
+        f"{data['pair']} {data['change24']:+.2f}% (24H)",
+        "━━━━━━━━━━━━━━━━━━",
+        f"📈 Early Momentum · Potential Pre-Pump · {breakout_text}",
+        f"5m {data['change5']:+.2f}% | 1h {data['change1h']:+.2f}% | Vol {data['vr5']:.2f}x",
+        f"📐 MACD {'Bullish Cross' if data['macd_bull_cross'] else 'No recent cross'} | OBV {'Rising' if data['obv_rising'] else 'Not rising'}",
+        f"📊 RSI {fmt_indicator(data['rsi5'])} | RSI 1H {fmt_indicator(data['rsi1'])}",
+        f"📈 EMA 15m {'Bullish' if data['ema15_bull'] else 'Not bullish'} | EMA 1h {'Bullish' if data['ema1_bull'] else 'Not bullish'}",
+        f"📈 EMA 20 (4H): {'ABOVE' if data['ema4_20_above'] else 'BELOW'}",
+        "🧪 TWO MOMENTUM CHECKS",
+        f"• Previous 2 completed 15M positive close: {pass_text(data['two_15m_positive'])}",
+        f"• 5M quote-volume trend (3 completed candles): {pass_text(data['vol5_trend_pass'])} ({data['vol5_trend_ratio']:.2f}x)",
+        "🧭 SMC CONFIRMATION",
+        f"• PDH (4H): {'ABOVE' if data['pdh_above'] else 'BELOW'}",
+        f"• PDL (4H): {'ABOVE' if data['pdl_above'] else 'BELOW'}",
+        f"• EQUILIBRIUM (4H): {'ABOVE' if data['equilibrium_above'] else 'BELOW'} ({smc_count}/3)",
+        f"🧭 7D High: {breakout_text}",
+        f"📉 Long Lower Wick: {data['lower_wick']*100:.1f}%",
+        "━━━━━━━━━━━━━━━━━━",
+        "🧾 12-CHECK BREAKDOWN"
+    ]
+    for name, passed in checks.items():
+        lines.append(f"{'✅' if passed else '▫️'} {name}: {pass_text(passed)}")
+    lines.extend([
+        "━━━━━━━━━━━━━━━━━━",
+        f"💰 Price: {fmt_price(data['price'])} | 24H Volume: ${data['quote_volume']:,.0f}",
+        f"🏦 Exchange: {data['exchange']} Spot | BTC: {data['btc_state']}",
+        rsi_warning.rstrip(),
+        "🤖 Early screening conditions detected. Wait for price action and resistance confirmation.",
+        "⚠️ Informational only. Manage entry and stop-loss risk.",
+        f"⏱ {local_time_text()}"
+    ])
+    return "\n".join(line for line in lines if line)
+
+
+def prepump_photo_caption(data):
+    breakout_text = "Breaking 7D High" if data["breaking_7d_high"] else "7D High not broken"
+    return (
+        f"🟢 GREEN — STRONG BULLISH ({data['prepump_score']}/12)\n"
+        f"🚀 EARLY PRE-PUMP | {data['pair']}\n"
+        f"{data['change24']:+.2f}% (24H) | 5M {data['change5']:+.2f}% | 1H {data['change1h']:+.2f}%\n"
+        f"Volume {data['vr5']:.2f}x | MACD {'Bullish Cross' if data['macd_bull_cross'] else 'No cross'} | OBV {'Rising' if data['obv_rising'] else 'Flat'}\n"
+        f"{breakout_text} | {data['exchange']} Spot | 4H Chart"
+    )[:1024]
+
+
+# -------------------------- CHART IMAGE --------------------------
+
+def create_4h_chart(data):
+    candles = data.get("chart_candles_4h", [])
+    if len(candles) < 25:
+        raise ValueError("Not enough 4H candles to render chart")
+
+    closes = [item["close"] for item in candles]
+    ema_values = ema_series(closes, 20)
+    x_values = list(range(len(candles)))
+
+    fig, (ax_price, ax_volume) = plt.subplots(
+        2, 1, figsize=(13, 8), sharex=True,
+        gridspec_kw={"height_ratios": [4, 1]},
+        facecolor="#07111f"
+    )
+    for axis in (ax_price, ax_volume):
+        axis.set_facecolor("#07111f")
+        axis.tick_params(colors="#cbd5e1", labelsize=8)
+        for spine in axis.spines.values():
+            spine.set_color("#233247")
+        axis.grid(True, color="#263548", alpha=0.55, linewidth=0.6)
+
+    for index, candle in enumerate(candles):
+        rising = candle["close"] >= candle["open"]
+        color = "#16c784" if rising else "#ea3943"
+        ax_price.vlines(index, candle["low"], candle["high"], color=color, linewidth=1.2, zorder=2)
+        body_low = min(candle["open"], candle["close"])
+        body_height = abs(candle["close"] - candle["open"])
+        min_height = max(abs(candle["close"]) * 0.00002, 1e-10)
+        rect = Rectangle(
+            (index - 0.31, body_low), 0.62, max(body_height, min_height),
+            facecolor=color, edgecolor=color, linewidth=0.7, zorder=3
+        )
+        ax_price.add_patch(rect)
+        ax_volume.bar(index, candle["quote_volume"], color=color, width=0.68, alpha=0.95)
+
+    ema_x = [x for x, value in zip(x_values, ema_values) if value is not None]
+    ema_y = [value for value in ema_values if value is not None]
+    if ema_x:
+        ax_price.plot(ema_x, ema_y, color="#f5d442", linewidth=2.0, label="EMA 20", zorder=4)
+        ax_price.legend(loc="upper left", facecolor="#101d2d", edgecolor="#34445a", labelcolor="white", fontsize=8)
+
+    ax_price.set_title(
+        f"{data['pair']}  |  {data['exchange']}  |  4H\nCANDLESTICK + EMA 20 + VOLUME",
+        color="white", fontsize=11, fontweight="bold", loc="left", pad=12
+    )
+    ax_price.set_ylabel("Price", color="#cbd5e1", fontsize=8)
+    ax_volume.set_ylabel("Volume", color="#cbd5e1", fontsize=8)
+    ax_volume.set_xlabel("Last 50 completed 4H candles", color="#cbd5e1", fontsize=8)
+    ax_volume.set_xlim(-0.8, len(candles) - 0.2)
+    ax_price.margins(y=0.12)
+    ax_volume.margins(y=0.15)
+    fig.tight_layout(pad=2.0)
+
+    output = io.BytesIO()
+    fig.savefig(output, format="png", dpi=150, facecolor=fig.get_facecolor(), bbox_inches="tight")
+    plt.close(fig)
+    output.seek(0)
+    return output
+
+
+def send_prepump_alert(data):
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        log("Telegram secrets missing; cannot send Early Pre-Pump alert.")
+        return False
+
+    photo_sent = False
+    try:
+        chart = create_4h_chart(data)
+        response = SESSION.post(
+            f"https://api.telegram.org/bot{token}/sendPhoto",
+            data={"chat_id": chat_id, "caption": prepump_photo_caption(data)},
+            files={"photo": (f"{data['pair']}_4h.png", chart.getvalue(), "image/png")},
+            timeout=REQUEST_TIMEOUT
+        )
+        response.raise_for_status()
+        result = response.json()
+        photo_sent = bool(result.get("ok"))
+        if not photo_sent:
+            log(f"TELEGRAM PHOTO ERROR: {result}")
+    except Exception as exc:
+        log(f"CHART / PHOTO SEND FAILED | {data['pair']} | {exc}")
+
+    # Full details are sent as a separate message to avoid Telegram photo-caption length limits.
+    text_sent = send_telegram(prepump_message(data))
+    return photo_sent or text_sent
+
+
 # -------------------------- ALERT STATE --------------------------
 
 def can_alert(state, key, cooldown_hours=COOLDOWN_HOURS):
@@ -793,7 +1084,7 @@ def mark_alert(state, key):
 # -------------------------- MAIN --------------------------
 
 def main():
-    log(f"ALPHA PRO SCANNER V{VERSION} starting | DUAL ENGINE")
+    log(f"ALPHA PRO SCANNER V{VERSION} starting | FOUR ENGINES")
     cmc_assets = get_cmc_assets()
     cmc_map = build_cmc_map(cmc_assets)
 
@@ -804,9 +1095,10 @@ def main():
     state = load_json(STATE_FILE, {})
     state.setdefault("alerts", {})
     state.setdefault("offsets", {})
-    stats = {"scanned": 0, "errors": 0, "strong": 0, "bottom": 0, "altcoin": 0, "cooldown": 0}
+    stats = {"scanned": 0, "errors": 0, "strong": 0, "bottom": 0, "altcoin": 0,
+             "prepump": 0, "cooldown": 0}
     errors_by_exchange = {"BINANCE": 0, "GATE": 0}
-    smart_failures, bottom_failures, alt_failures = {}, {}, {}
+    smart_failures, bottom_failures, alt_failures, prepump_failures = {}, {}, {}, {}
 
     for exchange in ("BINANCE", "GATE"):
         log(f"Loading {exchange} complete USDT Spot universe...")
@@ -834,7 +1126,6 @@ def main():
                     errors_by_exchange[exchange] += 1
                     continue
 
-                # Log Strong BUY failures only for CMC-matched assets.
                 if data["cmc_listed"]:
                     for name, passed in data["smart_checks"].items():
                         if not passed:
@@ -846,6 +1137,9 @@ def main():
                 for name, passed in data["alt_checks"].items():
                     if not passed:
                         alt_failures[name] = alt_failures.get(name, 0) + 1
+                for name, passed in data["prepump_checks"].items():
+                    if not passed:
+                        prepump_failures[name] = prepump_failures.get(name, 0) + 1
 
                 if data["smart_pass"]:
                     key = f"STRONG:{exchange}:{data['pair']}"
@@ -877,6 +1171,16 @@ def main():
                     else:
                         stats["cooldown"] += 1
 
+                if data["prepump_pass"]:
+                    key = f"PREPUMP:{exchange}:{data['pair']}"
+                    if can_alert(state, key, PREPUMP_COOLDOWN_HOURS):
+                        if send_prepump_alert(data):
+                            mark_alert(state, key)
+                            stats["prepump"] += 1
+                            log(f"EARLY PRE-PUMP GREEN SENT: {exchange} {data['pair']} score={data['prepump_score']}/12")
+                    else:
+                        stats["cooldown"] += 1
+
             except Exception as exc:
                 stats["errors"] += 1
                 errors_by_exchange[exchange] += 1
@@ -886,7 +1190,8 @@ def main():
     log(
         f"RUN SUMMARY | scanned={stats['scanned']} errors={stats['errors']} "
         f"strong_buy={stats['strong']} bottom_reversal={stats['bottom']} "
-        f"altcoin_buy={stats['altcoin']} cooldown_blocked={stats['cooldown']}"
+        f"altcoin_buy={stats['altcoin']} early_prepump={stats['prepump']} "
+        f"cooldown_blocked={stats['cooldown']}"
     )
     log(f"EXCHANGE ERRORS | BINANCE={errors_by_exchange['BINANCE']} GATE={errors_by_exchange['GATE']}")
     if smart_failures:
@@ -898,6 +1203,9 @@ def main():
     if alt_failures:
         top = sorted(alt_failures.items(), key=lambda item: item[1], reverse=True)[:12]
         log("ALTCOIN FILTER FAILURES | " + " | ".join(f"{name}={count}" for name, count in top))
+    if prepump_failures:
+        top = sorted(prepump_failures.items(), key=lambda item: item[1], reverse=True)[:12]
+        log("PRE-PUMP FILTER FAILURES | " + " | ".join(f"{name}={count}" for name, count in top))
 
 
 if __name__ == "__main__":
