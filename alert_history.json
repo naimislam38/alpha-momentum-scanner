@@ -46,7 +46,7 @@
     "STRONG:BINANCE:SCUSDT": 1798833238
   },
   "offsets": {
-    "BINANCE": 528,
-    "GATE": 1060
+    "BINANCE": 16,
+    "GATE": 1080
   }
 }
